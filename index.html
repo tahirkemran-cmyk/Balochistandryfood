@@ -209,7 +209,7 @@ const T = {
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
     closeDay: 'Close day (cash check)', phoneCode: 'Phone', closings: 'Day closings', since: 'Since', openingCash: 'Cash in drawer at start',
     expected: 'Should be in drawer', countedCash: 'Counted cash in drawer', leftInDrawer: 'Cash left in drawer for next day', sameAsCounted: 'Same as counted',
-    ownerPhone: "Owner's WhatsApp number (for the daily summary)", saveSend: 'Save & send to owner', counted: 'counted',
+    ownerPhone: "Owner's WhatsApp number with country code (e.g. +92 300 1234567 or +31 6 12345678)", saveSend: 'Save & send to owner', counted: 'counted',
     cashOk: 'Cash is correct', cashShort: 'Cash is short', cashOver: 'Cash is more than expected',
     advice: 'Buying advice', buyFor: 'Buy stock for', days: 'days', daysLeft: 'days of stock left', day: 'day', outNow: 'Out of stock',
     orderList: 'order list', allStocked: 'Enough stock of everything that sells.',
@@ -261,7 +261,7 @@ const T = {
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
     closeDay: 'دن بند کریں (نقد چیک)', phoneCode: 'فون', closings: 'دن کا حساب', since: 'سے', openingCash: 'شروع میں دراز میں نقد',
     expected: 'دراز میں ہونے چاہئیں', countedCash: 'گنی ہوئی نقد رقم', leftInDrawer: 'اگلے دن کے لیے دراز میں چھوڑی رقم', sameAsCounted: 'گنی ہوئی رقم جتنی',
-    ownerPhone: 'مالک کا واٹس ایپ نمبر (روزانہ رپورٹ کے لیے)', saveSend: 'محفوظ کریں اور مالک کو بھیجیں', counted: 'گنا',
+    ownerPhone: 'مالک کا واٹس ایپ نمبر ملکی کوڈ کے ساتھ (مثلاً +92 300 1234567)', saveSend: 'محفوظ کریں اور مالک کو بھیجیں', counted: 'گنا',
     cashOk: 'نقد پورا ہے', cashShort: 'نقد کم ہے', cashOver: 'نقد زیادہ ہے',
     advice: 'خریداری مشورہ', buyFor: 'کتنے دن کا مال', days: 'دن', daysLeft: 'دن کا مال باقی', day: 'دن', outNow: 'مال ختم',
     orderList: 'آرڈر لسٹ', allStocked: 'بکنے والی ہر چیز کا کافی مال موجود ہے۔',
@@ -276,7 +276,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '1.8.0';
+const VERSION = '1.8.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -310,14 +310,22 @@ function custBalance(id) {
   return ledger.filter(l => l.custId === id).reduce((s, l) => s + (l.type === 'udhaar' ? l.amount : -l.amount), 0);
 }
 function waNumber(phone) {
-  let p = String(phone || '').replace(/\D/g, '');
-  if (p.startsWith('00')) p = p.slice(2);
-  if (p.startsWith('0')) p = '92' + p.slice(1);
-  return p;
+  const raw = String(phone || '').trim();
+  let p = raw.replace(/\D/g, '');
+  if (!p) return '';
+  if (raw.startsWith('+')) return p;                    // already international
+  if (p.startsWith('00')) return p.slice(2);            // 0092..., 0031...
+  if (/^03\d{9}$/.test(p)) return '92' + p.slice(1);   // Pakistan mobile 03xx-xxxxxxx
+  if (/^06\d{8}$/.test(p)) return '31' + p.slice(1);   // Netherlands mobile 06-xxxxxxxx
+  if (/^3\d{9}$/.test(p)) return '92' + p;             // Pakistan without leading 0
+  return p;                                            // assume it already has a country code
 }
 function openWA(phone, text) {
   const n = waNumber(phone);
-  window.open('https://wa.me/' + (n || '') + '?text=' + encodeURIComponent(text), '_blank');
+  const url = 'https://api.whatsapp.com/send?' + (n ? 'phone=' + n + '&' : '') + 'text=' + encodeURIComponent(text);
+  // In an installed app a new window can be blocked; then open WhatsApp in the same window.
+  const w = window.open(url, '_blank');
+  if (!w) location.href = url;
 }
 
 /* ================= MODAL ================= */

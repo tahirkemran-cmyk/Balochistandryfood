@@ -170,7 +170,14 @@ const T = {
     synced: 'Everything saved online', pendingSync: 'Waiting for internet — sales are kept on the phone', offline: 'No internet — working offline',
     uploadAsk: 'This phone has bills or customers that are not online yet. Add them to the online data?',
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
-    loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.'
+    loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
+    printer: 'Receipt printer', btDirect: 'Bluetooth', systemPrint: 'Phone print', connectPrinter: 'Connect printer',
+    connected: 'Connected', notConnected: 'No printer connected yet', lastPrinter: 'Printer', paper: 'Paper width',
+    autoPrint: 'Print automatically after every sale', testPrint: 'Test print',
+    btInfo: 'Switch the printer on, then tap "Connect printer" and choose it from the list. Works in Chrome on Android.',
+    rawbtInfo: 'For printers that do not show up with Bluetooth: install the free "RawBT" app from the Play Store, pair the printer in RawBT, then print from here.',
+    printFail: 'Printing failed. Is the printer on and close by?', noBtBrowser: 'This browser cannot use Bluetooth (for example on iPhone). Use Chrome on Android, or choose "Phone print".',
+    noChar: 'This printer did not accept the connection. Try the RawBT option.'
   },
   ur: {
     sell: 'فروخت', stock: 'مال', khata: 'کھاتہ', reports: 'حساب', settings: 'ترتیبات',
@@ -208,11 +215,18 @@ const T = {
     synced: 'سب کچھ آن لائن محفوظ ہے', pendingSync: 'انٹرنیٹ کا انتظار — فروخت فون میں محفوظ ہے', offline: 'انٹرنیٹ نہیں — آف لائن کام جاری',
     uploadAsk: 'اس فون پر کچھ بل یا گاہک ہیں جو ابھی آن لائن نہیں۔ انہیں آن لائن ڈیٹا میں شامل کریں؟',
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
-    loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔'
+    loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
+    printer: 'رسید پرنٹر', btDirect: 'بلوٹوتھ', systemPrint: 'فون پرنٹ', connectPrinter: 'پرنٹر جوڑیں',
+    connected: 'جڑا ہوا', notConnected: 'ابھی کوئی پرنٹر نہیں جڑا', lastPrinter: 'پرنٹر', paper: 'کاغذ کی چوڑائی',
+    autoPrint: 'ہر فروخت کے بعد خود بخود پرنٹ کریں', testPrint: 'ٹیسٹ پرنٹ',
+    btInfo: 'پرنٹر آن کریں، پھر "پرنٹر جوڑیں" دبائیں اور فہرست سے منتخب کریں۔ اینڈرائیڈ پر کروم میں چلتا ہے۔',
+    rawbtInfo: 'اگر پرنٹر بلوٹوتھ فہرست میں نظر نہ آئے: پلے اسٹور سے مفت "RawBT" ایپ انسٹال کریں، اس میں پرنٹر جوڑیں، پھر یہاں سے پرنٹ کریں۔',
+    printFail: 'پرنٹ نہیں ہوا۔ کیا پرنٹر آن اور قریب ہے؟', noBtBrowser: 'یہ براؤزر بلوٹوتھ استعمال نہیں کر سکتا (مثلاً آئی فون)۔ اینڈرائیڈ پر کروم استعمال کریں یا "فون پرنٹ" منتخب کریں۔',
+    noChar: 'اس پرنٹر نے کنکشن قبول نہیں کیا۔ RawBT آزمائیں۔'
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -455,17 +469,21 @@ function completeSale() {
   cart = []; store('cart', cart);
   closeModal(); render();
   showReceipt(sale.id);
+  if (settings.autoPrint && (settings.printMode === 'bt' || settings.printMode === 'rawbt')) printReceipt(sale.id);
 }
 
 /* ================= RECEIPT ================= */
-function receiptText(s) {
-  const W = 32;
+function receiptText(s, noHeader) {
+  const W = settings.cols || 32;
   const line = '-'.repeat(W);
   const lr = (a, b) => { a = String(a); b = String(b); const sp = W - a.length - b.length; return sp > 0 ? a + ' '.repeat(sp) + b : a + '\n' + ' '.repeat(Math.max(W - b.length, 0)) + b; };
   const center = x => { x = String(x); const p = Math.max(Math.floor((W - x.length) / 2), 0); return ' '.repeat(p) + x; };
-  let out = [center(settings.shopName)];
-  if (settings.address) out.push(center(settings.address));
-  if (settings.phone) out.push(center('Tel: ' + settings.phone));
+  let out = [];
+  if (!noHeader) {
+    out.push(center(settings.shopName));
+    if (settings.address) out.push(center(settings.address));
+    if (settings.phone) out.push(center('Tel: ' + settings.phone));
+  }
   out.push(line, lr('Bill #' + s.no, fmtDate(s.date)));
   const c = s.custId ? cust(s.custId) : null;
   if (c) out.push('Customer: ' + c.name);
@@ -500,9 +518,121 @@ function showReceipt(id) {
     <div class="actions"><button class="btn sec" onclick="closeModal()">${t('close')}</button></div>
     <div class="actions"><button class="btn red sm" onclick="deleteSale('${s.id}')">${t('deleteSale')}</button></div>`);
 }
-function printReceipt(id) {
-  $('#printArea').textContent = receiptText(sales.find(x => x.id === id));
-  window.print();
+async function printReceipt(id) {
+  const s = sales.find(x => x.id === id); if (!s) return;
+  const mode = settings.printMode || 'system';
+  try {
+    if (mode === 'bt') { toast('🖨 …'); await btSend(escposReceipt(s)); toast('✓ ' + t('print')); }
+    else if (mode === 'rawbt') rawbtSend(escposReceipt(s));
+    else { $('#printArea').textContent = receiptText(s); window.print(); }
+  } catch (e) { printError(e); }
+}
+
+/* ================= RECEIPT PRINTER (ESC/POS) ================= */
+const BT_SERVICES = [
+  '000018f0-0000-1000-8000-00805f9b34fb', '0000ff00-0000-1000-8000-00805f9b34fb', '0000ffe0-0000-1000-8000-00805f9b34fb',
+  '0000ae30-0000-1000-8000-00805f9b34fb', '0000fee7-0000-1000-8000-00805f9b34fb', '0000ae00-0000-1000-8000-00805f9b34fb',
+  '0000ff12-0000-1000-8000-00805f9b34fb', '0000fff0-0000-1000-8000-00805f9b34fb',
+  '49535343-fe7d-4ae5-8fa9-9fafd205e455', 'e7810a71-73ae-499d-8c15-faa9aef0c3f2'
+];
+const BT = { device: null, ch: null };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const ascii = x => String(x).replace(/[^\x20-\x7E\n]+/g, '').replace(/ +\n/g, '\n');
+
+function escposReceipt(s) {
+  const b = [];
+  const txt = x => { for (const ch of ascii(x)) b.push(ch.charCodeAt(0)); };
+  b.push(0x1B, 0x40);                 // reset
+  b.push(0x1B, 0x61, 0x01);           // center
+  b.push(0x1B, 0x21, 0x10); txt(settings.shopName + '\n'); // double height
+  b.push(0x1B, 0x21, 0x00);
+  if (settings.address) txt(settings.address + '\n');
+  if (settings.phone) txt('Tel: ' + settings.phone + '\n');
+  b.push(0x1B, 0x61, 0x00);           // left
+  txt(receiptText(s, true) + '\n');
+  b.push(0x0A, 0x0A, 0x0A, 0x0A);
+  b.push(0x1D, 0x56, 0x42, 0x00);     // cut (ignored by printers without cutter)
+  return new Uint8Array(b);
+}
+function escposTest() {
+  const W = settings.cols || 32;
+  const b = [0x1B, 0x40, 0x1B, 0x61, 0x01, 0x1B, 0x21, 0x10];
+  const txt = x => { for (const ch of ascii(x)) b.push(ch.charCodeAt(0)); };
+  txt(settings.shopName + '\n'); b.push(0x1B, 0x21, 0x00);
+  txt('Printer test OK\n' + '-'.repeat(W) + '\n' + '1234567890'.repeat(Math.ceil(W / 10)).slice(0, W) + '\n\n\n\n');
+  b.push(0x1D, 0x56, 0x42, 0x00);
+  return new Uint8Array(b);
+}
+async function btConnect(pick) {
+  if (!navigator.bluetooth) throw new Error('nobt');
+  if (!pick && BT.ch && BT.device && BT.device.gatt.connected) return BT.ch;
+  let dev = pick ? null : BT.device;
+  if (!dev && !pick && navigator.bluetooth.getDevices && settings.btId) {
+    try { dev = (await navigator.bluetooth.getDevices()).find(d => d.id === settings.btId) || null; } catch (e) { dev = null; }
+  }
+  if (!dev) dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: BT_SERVICES });
+  BT.device = dev; BT.ch = null;
+  const server = await dev.gatt.connect();
+  const services = await server.getPrimaryServices();
+  for (const sv of services) {
+    let chs = []; try { chs = await sv.getCharacteristics(); } catch (e) { continue; }
+    const c = chs.find(c => c.properties.writeWithoutResponse) || chs.find(c => c.properties.write);
+    if (c) { BT.ch = c; break; }
+  }
+  if (!BT.ch) throw new Error('nochar');
+  settings.btId = dev.id; settings.btName = dev.name || 'Printer'; store('settings', settings);
+  dev.addEventListener('gattserverdisconnected', () => { BT.ch = null; }, { once: true });
+  return BT.ch;
+}
+async function btSend(bytes) {
+  const ch = await btConnect(false);
+  const n = 20;
+  for (let i = 0; i < bytes.length; i += n) {
+    const part = bytes.slice(i, i + n);
+    if (ch.properties.writeWithoutResponse) { await ch.writeValueWithoutResponse(part); await sleep(10); }
+    else await ch.writeValue(part);
+  }
+}
+function rawbtSend(bytes) {
+  let bin = ''; bytes.forEach(x => bin += String.fromCharCode(x));
+  location.href = 'rawbt:base64,' + btoa(bin);
+}
+function printError(e) {
+  console.error(e);
+  if (e && e.name === 'NotFoundError') return; // user closed the printer list
+  const m = e && e.message;
+  if (m === 'nobt') alert(t('noBtBrowser'));
+  else if (m === 'nochar') alert(t('noChar'));
+  else alert(t('printFail') + '\n(' + (m || e) + ')');
+}
+async function printerConnect() {
+  try { await btConnect(true); toast('✓ ' + (settings.btName || '')); render(); } catch (e) { printError(e); }
+}
+async function printerTest() {
+  try {
+    if (settings.printMode === 'rawbt') rawbtSend(escposTest());
+    else if (settings.printMode === 'bt') { await btSend(escposTest()); toast('✓'); }
+    else { $('#printArea').textContent = settings.shopName + '\nPrinter test OK'; window.print(); }
+  } catch (e) { printError(e); }
+}
+function setPrint(k, v) { settings[k] = v; store('settings', settings); render(); }
+function printerCard() {
+  const mode = settings.printMode || 'system';
+  const connected = BT.device && BT.device.gatt.connected;
+  return `<div class="card"><h2 style="margin-top:0">🖨 ${t('printer')}</h2>
+    <div class="seg">
+      <button class="${mode === 'bt' ? 'on' : ''}" onclick="setPrint('printMode','bt')">${t('btDirect')}</button>
+      <button class="${mode === 'rawbt' ? 'on' : ''}" onclick="setPrint('printMode','rawbt')">RawBT</button>
+      <button class="${mode === 'system' ? 'on' : ''}" onclick="setPrint('printMode','system')">${t('systemPrint')}</button>
+    </div>
+    ${mode === 'bt' ? `<p class="muted" style="font-size:14px">${t('btInfo')}</p>
+      <p>${connected ? '✓ ' + t('connected') + ': <b>' + esc(settings.btName || '') + '</b>' : settings.btName ? t('lastPrinter') + ': <b>' + esc(settings.btName) + '</b>' : t('notConnected')}</p>
+      <button class="btn block" onclick="printerConnect()">🔗 ${t('connectPrinter')}</button>` : ''}
+    ${mode === 'rawbt' ? `<p class="muted" style="font-size:14px">${t('rawbtInfo')}</p>` : ''}
+    <label>${t('paper')}</label>
+    <div class="seg"><button class="${(settings.cols || 32) === 32 ? 'on' : ''}" onclick="setPrint('cols',32)">58 mm</button><button class="${settings.cols === 48 ? 'on' : ''}" onclick="setPrint('cols',48)">80 mm</button></div>
+    ${mode !== 'system' ? `<label style="display:flex;gap:10px;align-items:center;color:inherit;font-size:16px"><input type="checkbox" style="width:22px;height:22px" ${settings.autoPrint ? 'checked' : ''} onchange="setPrint('autoPrint',this.checked)"> ${t('autoPrint')}</label>` : ''}
+    <button class="btn sec block" style="margin-top:10px" onclick="printerTest()">${t('testPrint')}</button></div>`;
 }
 function deleteSale(id) {
   if (!confirm(t('sure'))) return;
@@ -748,6 +878,7 @@ function viewSettings() {
       <div class="seg"><button class="${settings.lang === 'ur' ? 'on' : ''}" onclick="settings.lang='ur';store('settings',settings);render()">اردو</button><button class="${settings.lang === 'en' ? 'on' : ''}" onclick="settings.lang='en';store('settings',settings);render()">English</button></div>
     </div>
     ${cloudCard()}
+    ${printerCard()}
     <div class="card"><h2 style="margin-top:0">${t('shopInfo')}</h2>
       <label>${t('shopName')}</label><input id="sName" value="${esc(settings.shopName)}">
       <label>${t('address')}</label><input id="sAddr" value="${esc(settings.address)}">

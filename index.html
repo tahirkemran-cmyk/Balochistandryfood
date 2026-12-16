@@ -110,7 +110,19 @@ const CATALOG = [
   { id: 'cat-golden-badam', name: 'Golden Badam', nameUr: 'گولڈن بادام', sell: 1800, paoPrice: 450, buy: 1275 },
   { id: 'cat-badam-giri-bari', name: 'Badam Giri (Bari)', nameUr: 'بادام گری (بڑی)', sell: 3500, paoPrice: 880, buy: 3250 },
   { id: 'cat-badam-giri', name: 'Badam Giri', nameUr: 'بادام گری', sell: 3400, paoPrice: 850, buy: 3150 },
-  { id: 'cat-australia-giri-badam', name: 'Australia Giri Badam', nameUr: 'آسٹریلیا گری بادام', sell: 3600, paoPrice: 900, buy: 3250 }
+  { id: 'cat-australia-giri-badam', name: 'Australia Giri Badam', nameUr: 'آسٹریلیا گری بادام', sell: 3600, paoPrice: 900, buy: 3250 },
+  { id: 'cat-pumpkin-seeds', name: 'Pumpkin Seeds', nameUr: 'کدو کے بیج', sell: 1800, paoPrice: 450, buy: 1500 },
+  { id: 'cat-irani-mewa', name: 'Irani Mewa', nameUr: 'ایرانی میوہ', sell: 1200, paoPrice: 300, buy: 880 },
+  { id: 'cat-khopra-slice', name: 'Khopra Slice', nameUr: 'کھوپرا سلائس', sell: 1200, paoPrice: 300, buy: 950 },
+  { id: 'cat-sabz-qahwa', name: 'Sabz Qahwa', nameUr: 'سبز قہوہ', sell: 1000, paoPrice: 250, buy: 750 },
+  { id: 'cat-rabi-khajoor', name: 'Rabi Khajoor', nameUr: 'ربیع کھجور', sell: 800, buy: 570 },
+  { id: 'cat-giri-akhrot-white', name: 'Giri Akhrot (White)', nameUr: 'گری اخروٹ (سفید)', sell: 2800, paoPrice: 700, buy: 2150 },
+  { id: 'cat-giri-akhrot-desi', name: 'Giri Akhrot (Desi)', nameUr: 'گری اخروٹ (دیسی)', sell: 2400, paoPrice: 600, buy: 1550 },
+  { id: 'cat-kali-mirch', name: 'Kali Mirch', nameUr: 'کالی مرچ', sell: 2400, paoPrice: 600, buy: 2150 },
+  { id: 'cat-sago-dana', name: 'Sago Dana', nameUr: 'ساگو دانہ', sell: 600, paoPrice: 150, buy: 375 },
+  { id: 'cat-china-kishmish', name: 'China Kishmish', nameUr: 'چائنہ کشمش', sell: 1200, paoPrice: 300, buy: 900 },
+  { id: 'cat-qandahari-kishmish', name: 'Qandahari Kishmish', nameUr: 'قندھاری کشمش', sell: 1200, paoPrice: 300, buy: 870 },
+  { id: 'cat-irani-khajoor', name: 'Irani Khajoor', nameUr: 'ایرانی کھجور', sell: 660, buy: 390 }
 ];
 // Old starter items (removed from the shop by catalog version 2)
 const OLD_SEED = [
@@ -237,7 +249,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '1.5.0';
+const VERSION = '1.6.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1055,7 +1067,7 @@ async function cloudStart(u) {
   }, e => console.error(e)));
 }
 // One-time product list update (runs once for the whole shop, from whichever phone is online first).
-const CATALOG_V = 2;
+const CATALOG_V = 3;
 
 function maybeCatalog() {
   if (!CLOUD.on || !CLOUD.sLoaded || !CLOUD.pLoaded || CLOUD.catV >= CATALOG_V || CLOUD.catBusy) return;

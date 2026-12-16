@@ -222,6 +222,7 @@ const T = {
     uploadAsk: 'This phone has bills or customers that are not online yet. Add them to the online data?',
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
+    deletePurchaseAsk: 'Delete this purchase? The quantity is taken off the stock again.',
     closeDay: 'Close day (cash check)', phoneCode: 'Phone', closings: 'Day closings', since: 'Since', openingCash: 'Cash in drawer at start',
     expected: 'Should be in drawer', countedCash: 'Counted cash in drawer', leftInDrawer: 'Cash left in drawer for next day', sameAsCounted: 'Same as counted',
     ownerPhone: "Owner's WhatsApp number with country code (e.g. +92 300 1234567 or +31 6 12345678)", saveSend: 'Save & send to owner', counted: 'counted',
@@ -274,6 +275,7 @@ const T = {
     uploadAsk: 'اس فون پر کچھ بل یا گاہک ہیں جو ابھی آن لائن نہیں۔ انہیں آن لائن ڈیٹا میں شامل کریں؟',
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
+    deletePurchaseAsk: 'یہ خریداری حذف کریں؟ مقدار اسٹاک سے واپس نکال دی جائے گی۔',
     closeDay: 'دن بند کریں (نقد چیک)', phoneCode: 'فون', closings: 'دن کا حساب', since: 'سے', openingCash: 'شروع میں دراز میں نقد',
     expected: 'دراز میں ہونے چاہئیں', countedCash: 'گنی ہوئی نقد رقم', leftInDrawer: 'اگلے دن کے لیے دراز میں چھوڑی رقم', sameAsCounted: 'گنی ہوئی رقم جتنی',
     ownerPhone: 'مالک کا واٹس ایپ نمبر ملکی کوڈ کے ساتھ (مثلاً +92 300 1234567)', saveSend: 'محفوظ کریں اور مالک کو بھیجیں', counted: 'گنا',
@@ -291,7 +293,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '1.9.2';
+const VERSION = '1.9.3';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -931,7 +933,7 @@ function savePurchase(id) {
   if (pr > 0) p.buy = old > 0 && p.buy > 0 ? +((old * p.buy + q * pr) / (old + q)).toFixed(2) : pr;
   p.stock = +(p.stock + q).toFixed(4);
   dbUpdate('products', id, { buy: p.buy || 0 }); dbStock(id, q);
-  const pu = { id: uid(), date: new Date().toISOString(), pid: id, name: p.name, qty: q, price: pr, total: q * pr, supplier: $('#puSup').value.trim() };
+  const pu = { id: uid(), date: new Date().toISOString(), pid: id, name: p.name, qty: q, price: pr, total: q * pr, supplier: $('#puSup').value.trim(), device: settings.device || '' };
   purchases.push(pu); dbPut('purchases', pu);
   closeModal(); render(); toast(t('saved'));
 }
@@ -1076,6 +1078,8 @@ function viewReports() {
     <div class="card list">${top.map(x => `<div class="it"><div class="grow"><b>${esc(x.name)}</b><small><span class="ltr">${x.unit === 'pc' ? (+x.qty.toFixed(2)) + ' pcs' : fmtKg(x.qty)}</span> · ${t('profit')} <span class="ltr">${money(x.prof)}</span></small></div><span class="amt ltr">${money(x.rev)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
     <div class="row" style="justify-content:space-between"><h2 style="flex:1">${t('expenses')}</h2><button class="btn sm" style="flex:0 0 auto" onclick="expenseForm()">${t('addExpense')}</button></div>
     <div class="card list">${E.slice().reverse().map(e => `<div class="it"><div class="grow"><b>${esc(e.desc)}</b><small class="ltr">${fmtDate(e.date)}</small></div><span class="amt ltr">${money(e.amount)}</span><button class="btn sec sm" onclick="deleteExpense('${e.id}')">✕</button></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
+    <h2>📦 ${t('purchases')}</h2>
+    <div class="card list">${PU.slice().sort((a, b) => b.date.localeCompare(a.date)).map(x => { const pp = prod(x.pid); return `<div class="it"><div class="grow"><b>${esc(pp ? pname(pp) : x.name)}</b><small><span class="ltr">${fmtDate(x.date)}</span> · <span class="ltr">${pp && pp.unit === 'pc' ? x.qty + ' pcs' : fmtKg(x.qty)} × ${money(x.price)}</span>${x.supplier ? ' · ' + esc(x.supplier) : ''}${x.device ? ' · ' + t('phoneCode') + ' ' + esc(x.device) : ''}</small></div><span class="amt ltr">${money(x.total)}</span><button class="btn sec sm" onclick="deletePurchase('${x.id}')">✕</button></div>`; }).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
     <h2>🔒 ${t('closings')}</h2>
     <div class="card list">${closings.filter(inR).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30).map(c => `<div class="it" onclick="showClosing('${c.id}')"><div class="grow"><b>${t('phoneCode')} ${esc(c.device)} · <span class="ltr">${fmtDate(c.date)}</span></b><small>${t('sales')} <span class="ltr">${money(c.sales)}</span> · ${t('counted')} <span class="ltr">${money(c.counted)}</span></small></div><span class="amt ltr ${Math.abs(c.diff) < 1 ? 'pos' : 'neg'}">${c.diff > 0 ? '+' : ''}${money(c.diff)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
     <h2>${t('recentSales')}</h2>
@@ -1091,6 +1095,14 @@ function saveExpense() {
   const a = num($('#exAmt').value); if (a <= 0) { toast(t('invalid')); return; }
   const ex = { id: uid(), date: new Date().toISOString(), desc: $('#exDesc').value.trim() || t('expenses'), amount: a, device: settings.device || '' };
   expenses.push(ex); dbPut('expenses', ex); closeModal(); render(); toast(t('saved'));
+}
+function deletePurchase(id) {
+  const x = purchases.find(p => p.id === id); if (!x) return;
+  if (!confirm(t('deletePurchaseAsk'))) return;
+  const p = prod(x.pid);
+  if (p) { p.stock = +(p.stock - x.qty).toFixed(4); dbStock(p.id, -x.qty); }
+  purchases = purchases.filter(q => q.id !== id); dbDel('purchases', id);
+  render(); toast('✓');
 }
 function deleteExpense(id) { if (!confirm(t('sure'))) return; expenses = expenses.filter(e => e.id !== id); dbDel('expenses', id); render(); }
 

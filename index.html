@@ -104,7 +104,16 @@ const store = (k, v) => localStorage.setItem(P + k, JSON.stringify(v));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 const DEF_SETTINGS = { lang: 'ur', shopName: 'Balochistan Dry Food', address: '', phone: '', footer: 'Shukriya! Dobara tashreef layein.', paoG: 250, seerG: 1000, lastBackup: null };
-const SEED = [
+const CATALOG = [
+  { id: 'cat-china-badam', name: 'China Badam (Sabit)', nameUr: 'چائنہ بادام (ثابت)', sell: 1600, paoPrice: 400, buy: 1250 },
+  { id: 'cat-kaghazi-badam', name: 'Kaghazi Badam', nameUr: 'کاغذی بادام', sell: 2200, paoPrice: 550, buy: 1850 },
+  { id: 'cat-golden-badam', name: 'Golden Badam', nameUr: 'گولڈن بادام', sell: 1800, paoPrice: 450, buy: 1275 },
+  { id: 'cat-badam-giri-bari', name: 'Badam Giri (Bari)', nameUr: 'بادام گری (بڑی)', sell: 3500, paoPrice: 880, buy: 3250 },
+  { id: 'cat-badam-giri', name: 'Badam Giri', nameUr: 'بادام گری', sell: 3400, paoPrice: 850, buy: 3150 },
+  { id: 'cat-australia-giri-badam', name: 'Australia Giri Badam', nameUr: 'آسٹریلیا گری بادام', sell: 3600, paoPrice: 900, buy: 3250 }
+];
+// Old starter items (removed from the shop by catalog version 2)
+const OLD_SEED = [
   ['Badam (Almonds)', 'بادام'], ['Kaju (Cashew)', 'کاجو'], ['Pista (Pistachio)', 'پستہ'],
   ['Akhrot (Walnut)', 'اخروٹ'], ['Kishmish (Raisins)', 'کشمش'], ['Anjeer (Figs)', 'انجیر'],
   ['Khajoor (Dates)', 'کھجور'], ['Chilgoza (Pine nuts)', 'چلغوزہ'], ['Mungphali (Peanuts)', 'مونگ پھلی'],
@@ -115,7 +124,7 @@ let settings = Object.assign({}, DEF_SETTINGS, load('settings', {}));
 if (!settings.device) { settings.device = 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]; store('settings', settings); }
 let products = load('products', null);
 if (!products) {
-  products = SEED.map(([n, u]) => ({ id: uid(), name: n, nameUr: u, unit: 'kg', sell: 0, buy: 0, stock: 0, min: 2 }));
+  products = CATALOG.map(c => ({ unit: 'kg', stock: 0, min: 2, ...c }));
   store('products', products);
 }
 let customers = load('customers', []);
@@ -228,7 +237,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '1.4.0';
+const VERSION = '1.5.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1046,25 +1055,19 @@ async function cloudStart(u) {
   }, e => console.error(e)));
 }
 // One-time product list update (runs once for the whole shop, from whichever phone is online first).
-const CATALOG_V = 1;
-const CATALOG = [
-  { id: 'cat-china-badam', name: 'China Badam (Sabit)', nameUr: 'چائنہ بادام (ثابت)', sell: 1600, paoPrice: 400, buy: 1250 },
-  { id: 'cat-kaghazi-badam', name: 'Kaghazi Badam', nameUr: 'کاغذی بادام', sell: 2200, paoPrice: 550, buy: 1850 },
-  { id: 'cat-golden-badam', name: 'Golden Badam', nameUr: 'گولڈن بادام', sell: 1800, paoPrice: 450, buy: 1275 },
-  { id: 'cat-badam-giri-bari', name: 'Badam Giri (Bari)', nameUr: 'بادام گری (بڑی)', sell: 3500, paoPrice: 880, buy: 3250 },
-  { id: 'cat-badam-giri', name: 'Badam Giri', nameUr: 'بادام گری', sell: 3400, paoPrice: 850, buy: 3150 },
-  { id: 'cat-australia-giri-badam', name: 'Australia Giri Badam', nameUr: 'آسٹریلیا گری بادام', sell: 3600, paoPrice: 900, buy: 3250 }
-];
+const CATALOG_V = 2;
+
 function maybeCatalog() {
   if (!CLOUD.on || !CLOUD.sLoaded || !CLOUD.pLoaded || CLOUD.catV >= CATALOG_V || CLOUD.catBusy) return;
   CLOUD.catBusy = true;
   CATALOG.forEach(c => {
     const ex = prod(c.id);
-    if (ex) { Object.assign(ex, c); dbUpdate('products', c.id, c); }
-    else { const np = { unit: 'kg', stock: 0, min: 2, ...c }; products.push(np); dbPut('products', np); }
+    if (!ex) { const np = { unit: 'kg', stock: 0, min: 2, ...c }; products.push(np); dbPut('products', np); }
+    else if (CLOUD.catV < 1) { Object.assign(ex, c); dbUpdate('products', c.id, c); }
   });
-  // remove the old generic almond item from the starter list
-  products.filter(p => p.name === 'Badam (Almonds)').forEach(p => { products = products.filter(x => x.id !== p.id); dbDel('products', p.id); });
+  // remove all old starter items
+  const oldNames = new Set(OLD_SEED.map(x => x[0]));
+  products.filter(p => oldNames.has(p.name)).forEach(p => { products = products.filter(x => x.id !== p.id); dbDel('products', p.id); });
   CLOUD.catV = CATALOG_V;
   CLOUD.m.setDoc(sref(), { catalogV: CATALOG_V }, { merge: true }).catch(cerr);
   scheduleRender();

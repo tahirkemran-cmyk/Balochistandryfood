@@ -142,8 +142,9 @@ const CATALOG = [
   { id: 'cat-pista-maghz', name: 'Pista Maghz', nameUr: 'پستہ مغز', sell: 10500, buy: 9400 },
   { id: 'cat-khubani-gol', name: 'Khubani Gol', nameUr: 'خوبانی گول', sell: 1000, paoPrice: 250, buy: 650 },
   { id: 'cat-pista-sulphur', name: 'Pista Sulphur', nameUr: 'پستہ سلفر', sell: 1400, buy: 1200 },
-  { id: 'cat-singharkhani-1', name: 'Singharkhani No. 1 (Naya)', nameUr: 'سنگھارخانی نمبر 1 (نیا)', sell: 1400, buy: 400 },
-  { id: 'cat-singharkhani-2', name: 'Singharkhani No. 2', nameUr: 'سنگھارخانی نمبر 2', sell: 1200, paoPrice: 300, buy: 1100 },
+  { id: 'cat-singharkhani-1', name: 'Sundarkhani No. 1 (Naya)', nameUr: 'سندر خانی نمبر 1 (نیا)', sell: 1400, buy: 400 },
+  { id: 'cat-sundarkhani-nimko', name: 'Sundarkhani (Nimko wali)', nameUr: 'سندر خانی (نمکو والی)', sell: 0, buy: 0 },
+  { id: 'cat-singharkhani-2', name: 'Sundarkhani No. 2', nameUr: 'سندر خانی نمبر 2', sell: 1200, paoPrice: 300, buy: 1100 },
   { id: 'cat-noor-rewri', name: 'Noor Rewri', nameUr: 'نور ریوڑی', sell: 800, buy: 650 },
   { id: 'cat-noor-rewri-gol', name: 'Noor Rewri (Gol Wali)', nameUr: 'نور ریوڑی (گول والی)', sell: 1200, buy: 950 },
   { id: 'cat-nimko', name: 'Nimko', nameUr: 'نمکو', sell: 1600, buy: 450 },
@@ -290,7 +291,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '1.9.0';
+const VERSION = '1.9.2';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1251,7 +1252,9 @@ async function cloudStart(u) {
   }, e => console.error(e)));
 }
 // One-time product list update (runs once for the whole shop, from whichever phone is online first).
-const CATALOG_V = 5;
+const CATALOG_V = 7;
+// Name corrections applied once (only the name changes, prices and stock stay)
+const RENAMES = { 6: ['cat-singharkhani-1', 'cat-singharkhani-2'] };
 
 function maybeCatalog() {
   if (!CLOUD.on || !CLOUD.sLoaded || !CLOUD.pLoaded || CLOUD.catV >= CATALOG_V || CLOUD.catBusy) return;
@@ -1260,6 +1263,10 @@ function maybeCatalog() {
     const ex = prod(c.id);
     if (!ex) { const np = { unit: 'kg', stock: 0, min: 2, ...c }; products.push(np); dbPut('products', np); }
     else if (CLOUD.catV < 1) { Object.assign(ex, c); dbUpdate('products', c.id, c); }
+  });
+  Object.entries(RENAMES).forEach(([v, ids]) => {
+    if (CLOUD.catV >= +v) return;
+    ids.forEach(id => { const c = CATALOG.find(x => x.id === id), ex = prod(id); if (c && ex) { ex.name = c.name; ex.nameUr = c.nameUr; dbUpdate('products', id, { name: c.name, nameUr: c.nameUr }); } });
   });
   // remove all old starter items
   const oldNames = new Set(OLD_SEED.map(x => x[0]));

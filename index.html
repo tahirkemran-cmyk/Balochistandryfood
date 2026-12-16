@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b3a1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Balochistan Dry Food</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--brown:#5b3a1e;--brown2:#7a5230;--cream:#fbf6ee;--card:#fff;--line:#e8dccb;--green:#2e7d32;--red:#c62828;--amber:#b26a00;--muted:#7d6b5a;--nav:64px;--bar:62px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:#2b1d10;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic","Noto Nastaliq Urdu",sans-serif;font-size:16px}
+body[dir=rtl]{font-size:17px}
+header{position:sticky;top:0;z-index:20;background:var(--brown);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top))}
+header h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 11px;font-size:15px}
+main{padding:12px;padding-bottom:calc(var(--nav) + var(--bar) + 24px);max-width:820px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);display:flex;z-index:30}
+nav button{flex:1;border:0;background:none;font-size:13px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button .ic{font-size:22px}
+nav button.on{color:var(--brown);font-weight:700}
+.billbar{position:fixed;left:8px;right:8px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 8px);height:var(--bar);background:var(--green);color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:18px;font-weight:700;z-index:25;box-shadow:0 4px 14px rgba(0,0,0,.2);border:0;width:auto}
+.billbar.empty{background:#b9a995}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit}
+input:focus,select:focus{outline:2px solid var(--brown2);border-color:transparent}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;background:var(--brown);color:#fff;cursor:pointer}
+.btn.sec{background:#efe4d4;color:var(--brown)}
+.btn.green{background:var(--green)}
+.btn.red{background:var(--red)}
+.btn.wa{background:#25d366}
+.btn.block{width:100%}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:start;font:inherit;color:inherit;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.tile b{font-size:17px}
+.tile .pr{color:var(--green);font-weight:700}
+.tile .st{font-size:13px;color:var(--muted)}
+.tile.low .st{color:var(--red);font-weight:600}
+.tile.np .pr{color:var(--amber)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.list .it{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.list .it:last-child{border-bottom:0}
+.it .grow{flex:1;min-width:0}
+.it small{color:var(--muted);display:block}
+.amt{font-weight:700;white-space:nowrap}
+.pos{color:var(--green)}.neg{color:var(--red)}.warn{color:var(--amber)}
+.muted{color:var(--muted)}
+h2{font-size:18px;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat small{color:var(--muted);display:block;font-size:13px}
+.stat b{font-size:19px}
+.stat.big{grid-column:1/-1;background:var(--brown);color:#fff;border:0}
+.stat.big small{color:#f0e3d0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 13px;font:inherit;font-size:14px;color:inherit}
+.chip.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.seg{display:flex;background:#efe4d4;border-radius:12px;padding:4px;gap:4px;margin:8px 0}
+.seg button{flex:1;border:0;background:none;padding:10px 4px;border-radius:9px;font:inherit;font-size:15px;color:var(--brown)}
+.seg button.on{background:#fff;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.preview{background:#f3ecdf;border-radius:12px;padding:12px;margin:10px 0;font-size:18px;text-align:center}
+.preview b{font-size:24px;color:var(--green);display:block}
+.overlay{position:fixed;inset:0;background:rgba(30,18,8,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:var(--cream);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.modal h3{margin:0 0 6px;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.modal h3 .x{border:0;background:#efe4d4;border-radius:50%;width:36px;height:36px;font-size:18px;color:var(--brown)}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.actions .btn{flex:1}
+.receipt{font-family:ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px dashed #bbb;padding:12px;white-space:pre-wrap;font-size:13px;direction:ltr;text-align:left;line-height:1.35}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(70px + env(safe-area-inset-top));background:#2b1d10;color:#fff;padding:10px 16px;border-radius:20px;z-index:60;font-size:15px}
+.banner{background:#fff4e0;border:1px solid #f0c987;color:#7a4b00;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:28px 0}
+.ltr{direction:ltr;unicode-bidi:isolate}
+#printArea{display:none}
+@media print{body>*{display:none!important}#printArea{display:block!important;font-family:monospace;white-space:pre-wrap;font-size:12px;width:58mm}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Balochistan Dry Food</h1>
+  <button id="installBtn" hidden></button>
+  <button id="langBtn" onclick="toggleLang()">EN</button>
+</header>
+<main id="view"></main>
+<button id="billbar" class="billbar empty" onclick="openBill()"></button>
+<nav id="nav"></nav>
+<div id="printArea"></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script>
+'use strict';
+/* ================= DATA ================= */
+const P = 'bdf_';
+const load = (k, d) => { try { const v = localStorage.getItem(P + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const store = (k, v) => localStorage.setItem(P + k, JSON.stringify(v));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+const DEF_SETTINGS = { lang: 'ur', shopName: 'Balochistan Dry Food', address: '', phone: '', footer: 'Shukriya! Dobara tashreef layein.', paoG: 250, seerG: 1000, lastBackup: null };
+const SEED = [
+  ['Badam (Almonds)', 'بادام'], ['Kaju (Cashew)', 'کاجو'], ['Pista (Pistachio)', 'پستہ'],
+  ['Akhrot (Walnut)', 'اخروٹ'], ['Kishmish (Raisins)', 'کشمش'], ['Anjeer (Figs)', 'انجیر'],
+  ['Khajoor (Dates)', 'کھجور'], ['Chilgoza (Pine nuts)', 'چلغوزہ'], ['Mungphali (Peanuts)', 'مونگ پھلی'],
+  ['Khubani (Apricot)', 'خوبانی']
+];
+
+let settings = Object.assign({}, DEF_SETTINGS, load('settings', {}));
+let products = load('products', null);
+if (!products) {
+  products = SEED.map(([n, u]) => ({ id: uid(), name: n, nameUr: u, unit: 'kg', sell: 0, buy: 0, stock: 0, min: 2 }));
+  store('products', products);
+}
+let customers = load('customers', []);
+let ledger = load('ledger', []);      // {id,custId,date,type:'udhaar'|'payment',amount,saleId,note}
+let sales = load('sales', []);
+let purchases = load('purchases', []);
+let expenses = load('expenses', []);
+let counter = load('counter', 0);
+let cart = load('cart', []);
+
+function saveAll() {
+  store('settings', settings); store('products', products); store('customers', customers);
+  store('ledger', ledger); store('sales', sales); store('purchases', purchases);
+  store('expenses', expenses); store('counter', counter); store('cart', cart);
+}
+
+/* ================= TEXT ================= */
+const T = {
+  en: {
+    sell: 'Sell', stock: 'Stock', khata: 'Khata', reports: 'Hisaab', settings: 'Settings',
+    search: 'Search…', noPrice: 'No price', gram: 'gram', kg: 'kg', pao: 'pao', seer: 'seer', rs: 'Rupees', pcs: 'pcs',
+    qty: 'Quantity', addToBill: 'Add to bill', bill: 'Bill', items: 'items', emptyBill: 'Bill is empty — tap a product',
+    total: 'Total', subtotal: 'Subtotal', discount: 'Discount', cash: 'Cash', credit: 'Udhaar (Khata)',
+    customer: 'Customer', newCustomer: '+ New customer', chooseCustomer: 'Choose customer…',
+    received: 'Cash received', change: 'Change to return', paidNow: 'Paid now', udhaar: 'Udhaar',
+    confirmSale: 'Complete sale', clear: 'Clear bill', receipt: 'Receipt', print: 'Print', whatsapp: 'WhatsApp', close: 'Close',
+    lowStock: 'Low stock', notEnough: 'Stock is less than this quantity', inStock: 'In stock',
+    addProduct: '+ Add product', editProduct: 'Edit product', nameEn: 'Name (English / Roman)', nameUr: 'Name (Urdu)',
+    unit: 'Sold by', perKgUnit: 'Weight (per kg)', perPcUnit: 'Piece / packet', salePrice: 'Sale price', buyPrice: 'Purchase price',
+    perKg: 'per kg', perPc: 'per piece', minStock: 'Low-stock warning at', save: 'Save', cancel: 'Cancel', delete: 'Delete', edit: 'Edit',
+    purchase: 'Stock in (purchase)', supplier: 'Supplier', priceUnit: 'Purchase price per kg / piece', totalCost: 'Total cost',
+    adjust: 'Correct stock', newStock: 'Actual stock now', margin: 'margin', profitPerKg: 'profit',
+    customers: 'Customers', addCustomer: '+ Add customer', name: 'Name', phone: 'Phone', balance: 'Balance',
+    totalOutstanding: 'Total udhaar outstanding', payment: 'Payment received', addUdhaar: 'Add udhaar', note: 'Note',
+    reminder: 'Reminder', today: 'Today', yesterday: 'Yesterday', days7: '7 days', month: 'This month', all: 'All',
+    sales: 'Sales', profit: 'Gross profit', expenses: 'Expenses', net: 'Net profit', cashIn: 'Cash in hand',
+    udhaarGiven: 'Udhaar given', collected: 'Udhaar collected', purchases: 'Stock purchased', nSales: 'Bills',
+    topProducts: 'Best sellers', recentSales: 'Bills', addExpense: '+ Add expense', description: 'Description', amount: 'Amount',
+    language: 'Language', shopName: 'Shop name', address: 'Address', footer: 'Receipt bottom text',
+    paoG: '1 pao = how many grams', seerG: '1 seer = how many grams', backup: 'Backup',
+    makeBackup: 'Download backup', restore: 'Restore backup', resetAll: 'Delete all data',
+    backupOld: 'Make a backup! Last backup was more than 7 days ago.', neverBackup: 'No backup made yet — go to Settings → Backup.',
+    sure: 'Are you sure?', restored: 'Backup restored', saved: 'Saved', install: 'Install',
+    deleteSale: 'Delete bill (stock goes back)', date: 'Date', nothing: 'Nothing yet', priceMissing: 'Set a price for this product first.',
+    setPrice: 'Set price', noCust: 'Choose or add a customer for udhaar', shopInfo: 'Shop details', units: 'Units',
+    from: 'From', to: 'To', billNo: 'Bill', invalid: 'Enter a valid number', restoreAsk: 'This replaces ALL current data with the backup. Continue?',
+    resetAsk: 'Delete ALL products, sales, khata and settings? This cannot be undone.', remove: 'Remove',
+    stockValue: 'Stock value (purchase price)', history: 'History', payments: 'Payments', allPaid: 'All paid',
+    owes: 'owes you', sold: 'sold', version: 'Version'
+  },
+  ur: {
+    sell: 'فروخت', stock: 'مال', khata: 'کھاتہ', reports: 'حساب', settings: 'ترتیبات',
+    search: 'تلاش کریں…', noPrice: 'قیمت نہیں', gram: 'گرام', kg: 'کلو', pao: 'پاؤ', seer: 'سیر', rs: 'روپے', pcs: 'عدد',
+    qty: 'مقدار', addToBill: 'بل میں ڈالیں', bill: 'بل', items: 'چیزیں', emptyBill: 'بل خالی ہے — کوئی چیز دبائیں',
+    total: 'کل رقم', subtotal: 'رقم', discount: 'رعایت', cash: 'نقد', credit: 'ادھار (کھاتہ)',
+    customer: 'گاہک', newCustomer: '+ نیا گاہک', chooseCustomer: 'گاہک منتخب کریں…',
+    received: 'وصول شدہ نقد', change: 'واپس دینے ہیں', paidNow: 'ابھی ادا کیے', udhaar: 'ادھار',
+    confirmSale: 'فروخت مکمل کریں', clear: 'بل صاف کریں', receipt: 'رسید', print: 'پرنٹ', whatsapp: 'واٹس ایپ', close: 'بند کریں',
+    lowStock: 'مال کم ہے', notEnough: 'اسٹاک اس مقدار سے کم ہے', inStock: 'اسٹاک',
+    addProduct: '+ نئی چیز', editProduct: 'چیز تبدیل کریں', nameEn: 'نام (انگریزی / رومن)', nameUr: 'نام (اردو)',
+    unit: 'کیسے بکتا ہے', perKgUnit: 'وزن (فی کلو)', perPcUnit: 'عدد / پیکٹ', salePrice: 'فروخت قیمت', buyPrice: 'خرید قیمت',
+    perKg: 'فی کلو', perPc: 'فی عدد', minStock: 'کم اسٹاک کی وارننگ', save: 'محفوظ کریں', cancel: 'منسوخ', delete: 'حذف کریں', edit: 'تبدیل',
+    purchase: 'مال آیا (خریداری)', supplier: 'سپلائر', priceUnit: 'خرید قیمت فی کلو / عدد', totalCost: 'کل لاگت',
+    adjust: 'اسٹاک درست کریں', newStock: 'اصل اسٹاک ابھی', margin: 'منافع', profitPerKg: 'منافع',
+    customers: 'گاہک', addCustomer: '+ نیا گاہک', name: 'نام', phone: 'فون', balance: 'بقایا',
+    totalOutstanding: 'کل ادھار باقی', payment: 'وصولی', addUdhaar: 'ادھار لکھیں', note: 'نوٹ',
+    reminder: 'یاد دہانی', today: 'آج', yesterday: 'گزشتہ کل', days7: '7 دن', month: 'اس مہینے', all: 'سب',
+    sales: 'فروخت', profit: 'منافع', expenses: 'اخراجات', net: 'خالص منافع', cashIn: 'ہاتھ میں نقد',
+    udhaarGiven: 'ادھار دیا', collected: 'ادھار وصول', purchases: 'مال خریدا', nSales: 'بل',
+    topProducts: 'سب سے زیادہ بکنے والی', recentSales: 'بل', addExpense: '+ خرچہ لکھیں', description: 'تفصیل', amount: 'رقم',
+    language: 'زبان', shopName: 'دکان کا نام', address: 'پتہ', footer: 'رسید کے نیچے لکھائی',
+    paoG: '1 پاؤ = کتنے گرام', seerG: '1 سیر = کتنے گرام', backup: 'بیک اپ',
+    makeBackup: 'بیک اپ ڈاؤن لوڈ کریں', restore: 'بیک اپ بحال کریں', resetAll: 'سارا ڈیٹا حذف کریں',
+    backupOld: 'بیک اپ بنائیں! آخری بیک اپ 7 دن سے پرانا ہے۔', neverBackup: 'ابھی تک کوئی بیک اپ نہیں — ترتیبات ← بیک اپ',
+    sure: 'کیا آپ کو یقین ہے؟', restored: 'بیک اپ بحال ہو گیا', saved: 'محفوظ ہو گیا', install: 'انسٹال',
+    deleteSale: 'بل حذف کریں (مال واپس)', date: 'تاریخ', nothing: 'ابھی کچھ نہیں', priceMissing: 'پہلے اس چیز کی قیمت لکھیں۔',
+    setPrice: 'قیمت لکھیں', noCust: 'ادھار کے لیے گاہک منتخب کریں', shopInfo: 'دکان کی معلومات', units: 'پیمانے',
+    from: 'سے', to: 'تک', billNo: 'بل', invalid: 'درست نمبر لکھیں', restoreAsk: 'یہ سارا موجودہ ڈیٹا بیک اپ سے بدل دے گا۔ جاری رکھیں؟',
+    resetAsk: 'ساری چیزیں، فروخت، کھاتہ اور ترتیبات حذف کریں؟ یہ واپس نہیں ہو سکتا۔', remove: 'ہٹائیں',
+    stockValue: 'مال کی مالیت (خرید قیمت)', history: 'تاریخچہ', payments: 'وصولیاں', allPaid: 'سب ادا',
+    owes: 'کے ذمے', sold: 'بکا', version: 'ورژن'
+  }
+};
+const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
+const VERSION = '1.0.0';
+
+/* ================= HELPERS ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : 0; };
+const rnd = n => Math.round(n);
+const money = n => 'Rs ' + rnd(n).toLocaleString('en-PK');
+const pname = p => p ? (settings.lang === 'ur' && p.nameUr ? p.nameUr : p.name) : '?';
+const prod = id => products.find(p => p.id === id);
+const cust = id => customers.find(c => c.id === id);
+function fmtKg(kg) {
+  const a = Math.abs(kg);
+  if (a < 1 && a > 0) return rnd(kg * 1000) + ' g';
+  return (+kg.toFixed(3)).toString() + ' kg';
+}
+const fmtQty = (p, q) => p && p.unit === 'pc' ? (+q.toFixed(2)) + ' ' + t('pcs') : fmtKg(q);
+function fmtDate(iso, withTime = true) {
+  const d = new Date(iso);
+  const p2 = n => String(n).padStart(2, '0');
+  let s = p2(d.getDate()) + '-' + p2(d.getMonth() + 1) + '-' + d.getFullYear();
+  if (withTime) s += ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  return s;
+}
+const dayStart = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+const ymd = d => { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+function toast(msg) {
+  const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 2200);
+}
+function custBalance(id) {
+  return ledger.filter(l => l.custId === id).reduce((s, l) => s + (l.type === 'udhaar' ? l.amount : -l.amount), 0);
+}
+function waNumber(phone) {
+  let p = String(phone || '').replace(/\D/g, '');
+  if (p.startsWith('00')) p = p.slice(2);
+  if (p.startsWith('0')) p = '92' + p.slice(1);
+  return p;
+}
+function openWA(phone, text) {
+  const n = waNumber(phone);
+  window.open('https://wa.me/' + (n || '') + '?text=' + encodeURIComponent(text), '_blank');
+}
+
+/* ================= MODAL ================= */
+function openModal(html) {
+  closeModal();
+  const o = document.createElement('div');
+  o.className = 'overlay'; o.id = 'overlay';
+  o.innerHTML = '<div class="modal">' + html + '</div>';
+  o.addEventListener('click', e => { if (e.target === o) closeModal(); });
+  document.body.appendChild(o);
+  const f = o.querySelector('[autofocus]'); if (f) setTimeout(() => f.focus(), 50);
+}
+function closeModal() { const o = $('#overlay'); if (o) o.remove(); }
+const mHead = title => `<h3><span>${esc(title)}</span><button class="x" onclick="closeModal()">✕</button></h3>`;
+
+/* ================= NAV ================= */
+let tab = 'sell';
+const TABS = [['sell', '🛒'], ['stock', '📦'], ['khata', '📒'], ['reports', '📊'], ['settings', '⚙️']];
+function renderNav() {
+  $('#nav').innerHTML = TABS.map(([k, ic]) => `<button class="${tab === k ? 'on' : ''}" onclick="go('${k}')"><span class="ic">${ic}</span>${t(k)}</button>`).join('');
+}
+function go(k) { tab = k; render(); window.scrollTo(0, 0); }
+function applyLang() {
+  document.documentElement.lang = settings.lang;
+  document.documentElement.dir = settings.lang === 'ur' ? 'rtl' : 'ltr';
+  document.body.dir = document.documentElement.dir;
+  $('#langBtn').textContent = settings.lang === 'ur' ? 'EN' : 'اردو';
+  $('#title').textContent = settings.shopName || 'Balochistan Dry Food';
+  document.title = settings.shopName || 'Balochistan Dry Food';
+  $('#installBtn').textContent = t('install');
+}
+function toggleLang() { settings.lang = settings.lang === 'ur' ? 'en' : 'ur'; store('settings', settings); render(); }
+function render() {
+  applyLang(); renderNav();
+  ({ sell: viewSell, stock: viewStock, khata: viewKhata, reports: viewReports, settings: viewSettings })[tab]();
+  renderBillbar();
+}
+function renderBillbar() {
+  const bb = $('#billbar');
+  bb.style.display = tab === 'sell' ? 'flex' : 'none';
+  const tot = cart.reduce((s, i) => s + i.total, 0);
+  bb.className = 'billbar' + (cart.length ? '' : ' empty');
+  bb.innerHTML = `<span>🧾 ${t('bill')} · ${cart.length} ${t('items')}</span><span class="ltr">${money(tot)}</span>`;
+}
+
+/* ================= SELL ================= */
+let sellQ = '';
+function viewSell() {
+  $('#view').innerHTML = `<input id="q" type="search" placeholder="${t('search')}" value="${esc(sellQ)}" oninput="sellQ=this.value;renderGrid()"><div id="grid" class="grid"></div>`;
+  renderGrid();
+}
+function renderGrid() {
+  const q = sellQ.trim().toLowerCase();
+  const list = products.filter(p => !q || (p.name + ' ' + (p.nameUr || '')).toLowerCase().includes(q));
+  $('#grid').innerHTML = list.map(p => {
+    const low = p.stock <= (p.min || 0);
+    const np = !(p.sell > 0);
+    return `<button class="tile ${low ? 'low' : ''} ${np ? 'np' : ''}" onclick="addItemModal('${p.id}')">
+      <b>${esc(pname(p))}</b>
+      <span class="pr ltr">${np ? t('noPrice') : money(p.sell) + ' / ' + (p.unit === 'pc' ? t('pcs') : t('kg'))}</span>
+      <span class="st">${low ? '⚠ ' : ''}${t('inStock')}: <span class="ltr">${fmtQty(p, p.stock)}</span></span>
+    </button>`;
+  }).join('') || `<div class="empty">${t('nothing')}</div>`;
+}
+
+let sm = null; // sell modal state
+function unitsFor(p, lang) {
+  const tt = k => (lang ? T[lang][k] : t(k));
+  if (p.unit === 'pc') return [['pc', tt('pcs'), 1]];
+  return [['g', tt('gram'), 0.001], ['pao', tt('pao'), settings.paoG / 1000], ['kg', tt('kg'), 1], ['seer', tt('seer'), settings.seerG / 1000], ['rs', tt('rs'), null]];
+}
+function addItemModal(pid) {
+  const p = prod(pid);
+  if (!(p.sell > 0)) {
+    openModal(mHead(pname(p)) + `<p>${t('priceMissing')}</p><div class="actions"><button class="btn" onclick="productForm('${p.id}')">${t('setPrice')}</button></div>`);
+    return;
+  }
+  sm = { pid, unit: p.unit === 'pc' ? 'pc' : 'kg', val: '' };
+  const chips = p.unit === 'pc' ? [['pc', 1], ['pc', 2], ['pc', 5], ['pc', 10]]
+    : [['pao', 0.5], ['pao', 1], ['kg', 0.5], ['kg', 1], ['seer', 1], ['kg', 2]];
+  const chipLabel = ([u, v]) => (v === 0.5 ? '½' : v) + ' ' + unitsFor(p).find(x => x[0] === u)[1];
+  openModal(mHead(pname(p)) + `
+    <div class="muted ltr" style="text-align:center">${money(p.sell)} / ${p.unit === 'pc' ? t('pcs') : t('kg')} · ${t('inStock')}: ${fmtQty(p, p.stock)}</div>
+    <div class="seg" id="unitSeg">${unitsFor(p).map(([k, l]) => `<button data-u="${k}" onclick="smUnit('${k}')">${l}</button>`).join('')}</div>
+    <div class="chips">${chips.map(c => `<button class="chip" onclick="smChip('${c[0]}',${c[1]})">${chipLabel(c)}</button>`).join('')}</div>
+    <input id="smVal" type="number" inputmode="decimal" step="any" min="0" placeholder="${t('qty')}" oninput="sm.val=this.value;smPreview()" autofocus>
+    <div class="preview" id="smPrev"></div>
+    <button class="btn green block" onclick="smAdd()">${t('addToBill')}</button>`);
+  smUnit(sm.unit);
+}
+function smUnit(u) {
+  sm.unit = u;
+  document.querySelectorAll('#unitSeg button').forEach(b => b.classList.toggle('on', b.dataset.u === u));
+  const inp = $('#smVal'); if (inp) inp.placeholder = u === 'rs' ? t('amount') + ' (Rs)' : t('qty');
+  smPreview();
+}
+function smChip(u, v) { sm.val = String(v); $('#smVal').value = v; smUnit(u); }
+function smCalc() {
+  const p = prod(sm.pid); const v = num(sm.val);
+  if (v <= 0) return null;
+  if (sm.unit === 'pc') return { qty: v, total: rnd(v * p.sell), label: v + ' ' + t('pcs'), labelEn: v + ' pcs' };
+  if (sm.unit === 'rs') { const kg = v / p.sell; const l = 'Rs ' + v + ' = ' + fmtKg(kg); return { qty: kg, total: rnd(v), label: l, labelEn: l }; }
+  const kg = v * unitsFor(p).find(x => x[0] === sm.unit)[2];
+  const mk = lang => {
+    const u = unitsFor(p, lang).find(x => x[0] === sm.unit);
+    const lbl = sm.unit === 'g' ? v + ' g' : (+v.toFixed(3)) + ' ' + u[1];
+    return lbl + (sm.unit === 'kg' || sm.unit === 'g' ? '' : ' (' + fmtKg(kg) + ')');
+  };
+  return { qty: kg, total: rnd(kg * p.sell), label: mk(), labelEn: mk('en') };
+}
+function smPreview() {
+  const c = smCalc(); const p = prod(sm.pid);
+  const el = $('#smPrev'); if (!el) return;
+  if (!c) { el.innerHTML = '<span class="muted">—</span>'; return; }
+  el.innerHTML = `<span class="ltr">${esc(c.label)}</span><b class="ltr">${money(c.total)}</b>` + (c.qty > p.stock ? `<small class="neg">⚠ ${t('notEnough')}</small>` : '');
+}
+function smAdd() {
+  const c = smCalc(); if (!c) { toast(t('invalid')); return; }
+  const p = prod(sm.pid);
+  cart.push({ id: uid(), pid: p.id, name: p.name, nameUr: p.nameUr, unit: p.unit, qty: c.qty, label: c.label, labelEn: c.labelEn, price: p.sell, buy: p.buy || 0, total: c.total });
+  store('cart', cart); closeModal(); renderBillbar(); toast('✓ ' + pname(p));
+}
+
+/* ---- bill / checkout ---- */
+let co = { discount: '', method: 'cash', custId: '', received: '', newName: '', newPhone: '' };
+function openBill() {
+  if (!cart.length) { toast(t('emptyBill')); return; }
+  co = { discount: '', method: 'cash', custId: '', received: '', newName: '', newPhone: '' };
+  renderBill();
+}
+function renderBill() {
+  const sub = cart.reduce((s, i) => s + i.total, 0);
+  const custOpts = customers.slice().sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.id}" ${co.custId === c.id ? 'selected' : ''}>${esc(c.name)}${c.phone ? ' · ' + esc(c.phone) : ''}</option>`).join('');
+  openModal(mHead(t('bill')) + `
+    <div class="card list">${cart.map(i => `<div class="it"><div class="grow"><b>${esc(settings.lang === 'ur' && i.nameUr ? i.nameUr : i.name)}</b><small class="ltr">${esc(i.label)} × ${money(i.price)}</small></div><span class="amt ltr">${money(i.total)}</span><button class="btn sec sm" onclick="removeItem('${i.id}')">✕</button></div>`).join('')}</div>
+    <div class="row"><div><label>${t('discount')} (Rs)</label><input id="coDisc" type="number" inputmode="decimal" value="${esc(co.discount)}" oninput="co.discount=this.value;coUpdate()"></div></div>
+    <div class="seg"><button class="${co.method === 'cash' ? 'on' : ''}" onclick="co.method='cash';renderBill()">💵 ${t('cash')}</button><button class="${co.method === 'khata' ? 'on' : ''}" onclick="co.method='khata';renderBill()">📒 ${t('credit')}</button></div>
+    <label>${t('customer')}${co.method === 'cash' ? ' (' + (settings.lang === 'ur' ? 'اختیاری' : 'optional') + ')' : ''}</label>
+    <select id="coCust" onchange="co.custId=this.value;renderBill()"><option value="">${t('chooseCustomer')}</option>${custOpts}<option value="__new" ${co.custId === '__new' ? 'selected' : ''}>${t('newCustomer')}</option></select>
+    ${co.custId === '__new' ? `<div class="row"><div><label>${t('name')}</label><input value="${esc(co.newName)}" oninput="co.newName=this.value"></div><div><label>${t('phone')}</label><input type="tel" value="${esc(co.newPhone)}" oninput="co.newPhone=this.value"></div></div>` : ''}
+    <label>${co.method === 'cash' ? t('received') : t('paidNow')} (Rs)</label>
+    <input id="coRec" type="number" inputmode="decimal" value="${esc(co.received)}" oninput="co.received=this.value;coUpdate()">
+    <div class="preview" id="coSum"></div>
+    <div class="actions"><button class="btn sec" onclick="if(confirm(t('sure'))){cart=[];store('cart',cart);closeModal();renderBillbar()}">${t('clear')}</button><button class="btn green" onclick="completeSale()">✓ ${t('confirmSale')}</button></div>`);
+  coUpdate();
+}
+function coTotals() {
+  const sub = cart.reduce((s, i) => s + i.total, 0);
+  const disc = Math.min(Math.max(num(co.discount), 0), sub);
+  const total = sub - disc;
+  const rec = num(co.received);
+  return { sub, disc, total, rec };
+}
+function coUpdate() {
+  const { sub, disc, total, rec } = coTotals();
+  let extra = '';
+  if (co.method === 'cash' && rec > 0) extra = `<small>${t('change')}: <b class="ltr" style="display:inline;font-size:20px;color:${rec >= total ? 'var(--green)' : 'var(--red)'}">${money(rec - total)}</b></small>`;
+  if (co.method === 'khata') extra = `<small>${t('udhaar')}: <b class="ltr neg" style="display:inline;font-size:20px">${money(Math.max(total - rec, 0))}</b></small>`;
+  const el = $('#coSum'); if (el) el.innerHTML = (disc ? `<small class="ltr">${money(sub)} − ${money(disc)}</small>` : '') + `${t('total')}<b class="ltr">${money(total)}</b>${extra}`;
+}
+function removeItem(id) { cart = cart.filter(i => i.id !== id); store('cart', cart); renderBillbar(); if (cart.length) renderBill(); else closeModal(); }
+function completeSale() {
+  const { sub, disc, total, rec } = coTotals();
+  let custId = co.custId;
+  if (custId === '__new') {
+    if (!co.newName.trim()) { toast(t('noCust')); return; }
+    const c = { id: uid(), name: co.newName.trim(), phone: co.newPhone.trim() };
+    customers.push(c); custId = c.id;
+  }
+  if (co.method === 'khata' && !custId) { toast(t('noCust')); return; }
+  const now = new Date().toISOString();
+  counter += 1;
+  const cost = cart.reduce((s, i) => s + i.qty * (i.buy || 0), 0);
+  const paid = co.method === 'khata' ? Math.min(rec, total) : total;
+  const udhaar = co.method === 'khata' ? total - paid : 0;
+  const sale = { id: uid(), no: counter, date: now, items: cart.map(i => ({ ...i })), sub, discount: disc, total, cost, profit: total - cost, method: co.method, custId: custId || null, paid, udhaar, received: co.method === 'cash' ? rec : paid };
+  sales.push(sale);
+  cart.forEach(i => { const p = prod(i.pid); if (p) p.stock = +(p.stock - i.qty).toFixed(4); });
+  if (udhaar > 0) ledger.push({ id: uid(), custId, date: now, type: 'udhaar', amount: udhaar, saleId: sale.id, note: t('billNo') + ' #' + sale.no });
+  cart = [];
+  saveAll(); closeModal(); render();
+  showReceipt(sale.id);
+}
+
+/* ================= RECEIPT ================= */
+function receiptText(s) {
+  const W = 32;
+  const line = '-'.repeat(W);
+  const lr = (a, b) => { a = String(a); b = String(b); const sp = W - a.length - b.length; return sp > 0 ? a + ' '.repeat(sp) + b : a + '\n' + ' '.repeat(Math.max(W - b.length, 0)) + b; };
+  const center = x => { x = String(x); const p = Math.max(Math.floor((W - x.length) / 2), 0); return ' '.repeat(p) + x; };
+  let out = [center(settings.shopName)];
+  if (settings.address) out.push(center(settings.address));
+  if (settings.phone) out.push(center('Tel: ' + settings.phone));
+  out.push(line, lr('Bill #' + s.no, fmtDate(s.date)));
+  const c = s.custId ? cust(s.custId) : null;
+  if (c) out.push('Customer: ' + c.name);
+  out.push(line);
+  s.items.forEach(i => {
+    out.push(i.name);
+    out.push(lr('  ' + (i.labelEn || i.label) + ' x ' + rnd(i.price), money(i.total)));
+  });
+  out.push(line);
+  if (s.discount) { out.push(lr('Subtotal', money(s.sub))); out.push(lr('Discount', '-' + money(s.discount))); }
+  out.push(lr('TOTAL', money(s.total)));
+  if (s.method === 'cash') {
+    if (s.received > 0) { out.push(lr('Cash', money(s.received))); out.push(lr('Change', money(Math.max(s.received - s.total, 0)))); }
+  } else {
+    out.push(lr('Paid', money(s.paid)));
+    out.push(lr('Udhaar', money(s.udhaar)));
+    if (c) out.push(lr('Khata balance', money(custBalance(c.id))));
+  }
+  out.push(line);
+  if (settings.footer) out.push(center(settings.footer));
+  return out.join('\n');
+}
+function showReceipt(id) {
+  const s = sales.find(x => x.id === id); if (!s) return;
+  const c = s.custId ? cust(s.custId) : null;
+  openModal(mHead(t('receipt') + ' #' + s.no) + `
+    <div class="receipt">${esc(receiptText(s))}</div>
+    <div class="actions">
+      <button class="btn wa" onclick="openWA('${c ? esc(c.phone) : ''}', receiptText(sales.find(x=>x.id==='${s.id}')))">${t('whatsapp')}</button>
+      <button class="btn sec" onclick="printReceipt('${s.id}')">🖨 ${t('print')}</button>
+    </div>
+    <div class="actions"><button class="btn sec" onclick="closeModal()">${t('close')}</button></div>
+    <div class="actions"><button class="btn red sm" onclick="deleteSale('${s.id}')">${t('deleteSale')}</button></div>`);
+}
+function printReceipt(id) {
+  $('#printArea').textContent = receiptText(sales.find(x => x.id === id));
+  window.print();
+}
+function deleteSale(id) {
+  if (!confirm(t('sure'))) return;
+  const s = sales.find(x => x.id === id); if (!s) return;
+  s.items.forEach(i => { const p = prod(i.pid); if (p) p.stock = +(p.stock + i.qty).toFixed(4); });
+  ledger = ledger.filter(l => l.saleId !== id);
+  sales = sales.filter(x => x.id !== id);
+  saveAll(); closeModal(); render(); toast('✓');
+}
+
+/* ================= STOCK ================= */
+let stockQ = '';
+function viewStock() {
+  const value = products.reduce((s, p) => s + Math.max(p.stock, 0) * (p.buy || 0), 0);
+  $('#view').innerHTML = `
+    <div class="row"><input type="search" placeholder="${t('search')}" value="${esc(stockQ)}" oninput="stockQ=this.value;renderStockList()"><button class="btn" style="flex:0 0 auto" onclick="productForm()">${t('addProduct')}</button></div>
+    <div class="stat" style="margin-top:10px"><small>${t('stockValue')}</small><b class="ltr">${money(value)}</b></div>
+    <div id="stockList" class="card list" style="margin-top:10px"></div>`;
+  renderStockList();
+}
+function renderStockList() {
+  const q = stockQ.trim().toLowerCase();
+  const list = products.filter(p => !q || (p.name + ' ' + (p.nameUr || '')).toLowerCase().includes(q))
+    .sort((a, b) => ((a.stock <= (a.min || 0)) === (b.stock <= (b.min || 0)) ? pname(a).localeCompare(pname(b)) : (a.stock <= (a.min || 0) ? -1 : 1)));
+  $('#stockList').innerHTML = list.map(p => {
+    const low = p.stock <= (p.min || 0);
+    const mg = p.sell > 0 && p.buy > 0 ? p.sell - p.buy : null;
+    return `<div class="it"><div class="grow"><b>${esc(pname(p))}</b>
+      <small>${t('salePrice')}: <span class="ltr">${p.sell > 0 ? money(p.sell) : '—'}</span> · ${t('buyPrice')}: <span class="ltr">${p.buy > 0 ? money(p.buy) : '—'}</span>${mg !== null ? ' · <span class="' + (mg >= 0 ? 'pos' : 'neg') + '">' + t('margin') + ' <span class="ltr">' + money(mg) + '</span></span>' : ''}</small>
+      <small class="${low ? 'neg' : ''}">${low ? '⚠ ' : ''}${t('inStock')}: <span class="ltr">${fmtQty(p, p.stock)}</span></small></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><button class="btn green sm" onclick="purchaseForm('${p.id}')">+ ${t('stock')}</button><button class="btn sec sm" onclick="productForm('${p.id}')">${t('edit')}</button></div></div>`;
+  }).join('') || `<div class="empty">${t('nothing')}</div>`;
+}
+function productForm(id) {
+  const p = id ? prod(id) : { name: '', nameUr: '', unit: 'kg', sell: '', buy: '', stock: '', min: 2 };
+  openModal(mHead(id ? t('editProduct') : t('addProduct')) + `
+    <label>${t('nameEn')}</label><input id="pfName" value="${esc(p.name)}" ${id ? '' : 'autofocus'}>
+    <label>${t('nameUr')}</label><input id="pfUr" dir="rtl" value="${esc(p.nameUr)}">
+    <label>${t('unit')}</label><select id="pfUnit"><option value="kg" ${p.unit === 'kg' ? 'selected' : ''}>${t('perKgUnit')}</option><option value="pc" ${p.unit === 'pc' ? 'selected' : ''}>${t('perPcUnit')}</option></select>
+    <div class="row"><div><label>${t('salePrice')} (Rs)</label><input id="pfSell" type="number" inputmode="decimal" value="${esc(p.sell || '')}" ${id ? 'autofocus' : ''}></div>
+    <div><label>${t('buyPrice')} (Rs)</label><input id="pfBuy" type="number" inputmode="decimal" value="${esc(p.buy || '')}"></div></div>
+    <div class="row">${id ? '' : `<div><label>${t('inStock')}</label><input id="pfStock" type="number" inputmode="decimal" value="${esc(p.stock)}"></div>`}
+    <div><label>${t('minStock')}</label><input id="pfMin" type="number" inputmode="decimal" value="${esc(p.min)}"></div></div>
+    <div class="actions">${id ? `<button class="btn sec" onclick="adjustForm('${id}')">${t('adjust')}</button>` : ''}<button class="btn" onclick="saveProduct('${id || ''}')">${t('save')}</button></div>
+    ${id ? `<div class="actions"><button class="btn red sm" onclick="deleteProduct('${id}')">${t('delete')}</button></div>` : ''}`);
+}
+function saveProduct(id) {
+  const name = $('#pfName').value.trim(), nameUr = $('#pfUr').value.trim();
+  if (!name && !nameUr) { toast(t('name') + '?'); return; }
+  const data = { name: name || nameUr, nameUr, unit: $('#pfUnit').value, sell: num($('#pfSell').value), buy: num($('#pfBuy').value), min: num($('#pfMin').value) };
+  if (id) Object.assign(prod(id), data);
+  else products.push({ id: uid(), ...data, stock: num($('#pfStock').value) });
+  store('products', products); closeModal(); render(); toast(t('saved'));
+}
+function deleteProduct(id) {
+  if (!confirm(t('sure'))) return;
+  products = products.filter(p => p.id !== id);
+  store('products', products); closeModal(); render();
+}
+function purchaseForm(id) {
+  const p = prod(id);
+  openModal(mHead(t('purchase') + ' — ' + pname(p)) + `
+    <label>${t('qty')} (${p.unit === 'pc' ? t('pcs') : t('kg')})</label><input id="puQty" type="number" inputmode="decimal" autofocus oninput="puCalc()">
+    <label>${t('priceUnit')} (Rs)</label><input id="puPrice" type="number" inputmode="decimal" value="${esc(p.buy || '')}" oninput="puCalc()">
+    <label>${t('supplier')}</label><input id="puSup">
+    <div class="preview" id="puSum">—</div>
+    <button class="btn green block" onclick="savePurchase('${id}')">${t('save')}</button>`);
+}
+function puCalc() { const q = num($('#puQty').value), pr = num($('#puPrice').value); $('#puSum').innerHTML = `${t('totalCost')}<b class="ltr">${money(q * pr)}</b>`; }
+function savePurchase(id) {
+  const p = prod(id); const q = num($('#puQty').value), pr = num($('#puPrice').value);
+  if (q <= 0) { toast(t('invalid')); return; }
+  const old = Math.max(p.stock, 0);
+  if (pr > 0) p.buy = old > 0 && p.buy > 0 ? +((old * p.buy + q * pr) / (old + q)).toFixed(2) : pr;
+  p.stock = +(p.stock + q).toFixed(4);
+  purchases.push({ id: uid(), date: new Date().toISOString(), pid: id, name: p.name, qty: q, price: pr, total: q * pr, supplier: $('#puSup').value.trim() });
+  saveAll(); closeModal(); render(); toast(t('saved'));
+}
+function adjustForm(id) {
+  const p = prod(id);
+  openModal(mHead(t('adjust') + ' — ' + pname(p)) + `
+    <p class="muted">${t('inStock')}: <span class="ltr">${fmtQty(p, p.stock)}</span></p>
+    <label>${t('newStock')} (${p.unit === 'pc' ? t('pcs') : t('kg')})</label><input id="adjQty" type="number" inputmode="decimal" autofocus>
+    <button class="btn block" style="margin-top:12px" onclick="saveAdjust('${id}')">${t('save')}</button>`);
+}
+function saveAdjust(id) {
+  const v = $('#adjQty').value; if (v === '') { toast(t('invalid')); return; }
+  prod(id).stock = num(v); store('products', products); closeModal(); render(); toast(t('saved'));
+}
+
+/* ================= KHATA ================= */
+let khataQ = '';
+function viewKhata() {
+  const out = customers.reduce((s, c) => s + Math.max(custBalance(c.id), 0), 0);
+  $('#view').innerHTML = `
+    <div class="stat big"><small>${t('totalOutstanding')}</small><b class="ltr">${money(out)}</b></div>
+    <div class="row" style="margin-top:10px"><input type="search" placeholder="${t('search')}" value="${esc(khataQ)}" oninput="khataQ=this.value;renderKhataList()"><button class="btn" style="flex:0 0 auto" onclick="customerForm()">${t('addCustomer')}</button></div>
+    <div id="khataList" class="card list" style="margin-top:10px"></div>`;
+  renderKhataList();
+}
+function renderKhataList() {
+  const q = khataQ.trim().toLowerCase();
+  const list = customers.filter(c => !q || (c.name + ' ' + (c.phone || '')).toLowerCase().includes(q))
+    .map(c => ({ c, b: custBalance(c.id) })).sort((a, b) => b.b - a.b || a.c.name.localeCompare(b.c.name));
+  $('#khataList').innerHTML = list.map(({ c, b }) => `<div class="it" onclick="customerView('${c.id}')"><div class="grow"><b>${esc(c.name)}</b><small class="ltr">${esc(c.phone || '')}</small></div><span class="amt ltr ${b > 0 ? 'neg' : 'pos'}">${b > 0 ? money(b) : t('allPaid')}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`;
+}
+function customerForm(id) {
+  const c = id ? cust(id) : { name: '', phone: '' };
+  openModal(mHead(id ? t('edit') : t('addCustomer')) + `
+    <label>${t('name')}</label><input id="cfName" value="${esc(c.name)}" autofocus>
+    <label>${t('phone')}</label><input id="cfPhone" type="tel" value="${esc(c.phone)}" placeholder="03xx-xxxxxxx">
+    <div class="actions">${id ? `<button class="btn red" onclick="deleteCustomer('${id}')">${t('delete')}</button>` : ''}<button class="btn" onclick="saveCustomer('${id || ''}')">${t('save')}</button></div>`);
+}
+function saveCustomer(id) {
+  const name = $('#cfName').value.trim(); if (!name) { toast(t('name') + '?'); return; }
+  const phone = $('#cfPhone').value.trim();
+  if (id) Object.assign(cust(id), { name, phone }); else customers.push({ id: uid(), name, phone });
+  store('customers', customers); closeModal(); render(); if (id) customerView(id);
+}
+function deleteCustomer(id) {
+  if (custBalance(id) > 0 && !confirm(t('balance') + ': ' + money(custBalance(id)) + '\n' + t('sure'))) return;
+  if (!confirm(t('sure'))) return;
+  customers = customers.filter(c => c.id !== id); ledger = ledger.filter(l => l.custId !== id);
+  saveAll(); closeModal(); render();
+}
+function customerView(id) {
+  const c = cust(id); const b = custBalance(id);
+  const entries = ledger.filter(l => l.custId === id).sort((a, b) => b.date.localeCompare(a.date));
+  openModal(mHead(c.name) + `
+    <div class="stat big"><small>${t('balance')}</small><b class="ltr">${money(b)}</b></div>
+    <div class="actions"><button class="btn green" onclick="ledgerForm('${id}','payment')">💵 ${t('payment')}</button><button class="btn red" onclick="ledgerForm('${id}','udhaar')">📒 ${t('addUdhaar')}</button></div>
+    <div class="actions">${c.phone ? `<button class="btn wa" onclick="sendReminder('${id}')">${t('whatsapp')} ${t('reminder')}</button>` : ''}<button class="btn sec" onclick="customerForm('${id}')">${t('edit')}</button></div>
+    <h2>${t('history')}</h2>
+    <div class="card list">${entries.map(l => {
+      const sale = l.saleId ? sales.find(s => s.id === l.saleId) : null;
+      return `<div class="it" ${sale ? `onclick="showReceipt('${sale.id}')"` : ''}><div class="grow"><b>${l.type === 'udhaar' ? t('udhaar') : t('payment')}</b><small><span class="ltr">${fmtDate(l.date)}</span> ${esc(l.note || '')}</small></div><span class="amt ltr ${l.type === 'udhaar' ? 'neg' : 'pos'}">${l.type === 'udhaar' ? '+' : '−'} ${money(l.amount)}</span>${!l.saleId ? `<button class="btn sec sm" onclick="event.stopPropagation();deleteLedger('${l.id}','${id}')">✕</button>` : ''}</div>`;
+    }).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`);
+}
+function ledgerForm(custId, type) {
+  const c = cust(custId);
+  openModal(mHead((type === 'payment' ? t('payment') : t('addUdhaar')) + ' — ' + c.name) + `
+    <label>${t('amount')} (Rs)</label><input id="lfAmt" type="number" inputmode="decimal" autofocus>
+    <label>${t('note')}</label><input id="lfNote">
+    <button class="btn ${type === 'payment' ? 'green' : 'red'} block" style="margin-top:12px" onclick="saveLedger('${custId}','${type}')">${t('save')}</button>`);
+}
+function saveLedger(custId, type) {
+  const a = num($('#lfAmt').value); if (a <= 0) { toast(t('invalid')); return; }
+  ledger.push({ id: uid(), custId, date: new Date().toISOString(), type, amount: a, saleId: null, note: $('#lfNote').value.trim() });
+  store('ledger', ledger); customerView(custId); toast(t('saved'));
+}
+function deleteLedger(lid, custId) {
+  if (!confirm(t('sure'))) return;
+  ledger = ledger.filter(l => l.id !== lid); store('ledger', ledger); customerView(custId);
+}
+function sendReminder(id) {
+  const c = cust(id);
+  const txt = `Assalam-o-Alaikum ${c.name},\n${settings.shopName} ke khate mein aap ka baqaya ${money(custBalance(id))} hai.\nMeharbani farma kar jald ada kar dein. Shukriya!`;
+  openWA(c.phone, txt);
+}
+
+/* ================= REPORTS ================= */
+let rp = { period: 'today', from: ymd(new Date()), to: ymd(new Date()) };
+function periodRange() {
+  const now = new Date(); const td = dayStart(now);
+  const DAY = 864e5;
+  switch (rp.period) {
+    case 'today': return [td, new Date(+td + DAY)];
+    case 'yesterday': return [new Date(+td - DAY), td];
+    case 'days7': return [new Date(+td - 6 * DAY), new Date(+td + DAY)];
+    case 'month': return [new Date(now.getFullYear(), now.getMonth(), 1), new Date(+td + DAY)];
+    case 'custom': { const f = dayStart(rp.from + 'T00:00'), e = dayStart(rp.to + 'T00:00'); return [f, new Date(+e + DAY)]; }
+    default: return [new Date(0), new Date(8.64e15)];
+  }
+}
+function viewReports() {
+  const [a, b] = periodRange();
+  const inR = x => { const d = new Date(x.date); return d >= a && d < b; };
+  const S = sales.filter(inR), E = expenses.filter(inR), L = ledger.filter(inR), PU = purchases.filter(inR);
+  const tot = S.reduce((s, x) => s + x.total, 0);
+  const prof = S.reduce((s, x) => s + x.profit, 0);
+  const exp = E.reduce((s, x) => s + x.amount, 0);
+  const udh = L.filter(l => l.type === 'udhaar').reduce((s, l) => s + l.amount, 0);
+  const col = L.filter(l => l.type === 'payment').reduce((s, l) => s + l.amount, 0);
+  const cashSales = S.reduce((s, x) => s + x.paid, 0);
+  const pur = PU.reduce((s, x) => s + x.total, 0);
+  const missingCost = S.some(s => s.items.some(i => !(i.buy > 0)));
+  // best sellers
+  const agg = {};
+  S.forEach(s => s.items.forEach(i => {
+    const k = i.pid; agg[k] = agg[k] || { name: settings.lang === 'ur' && i.nameUr ? i.nameUr : i.name, unit: i.unit, qty: 0, rev: 0, prof: 0 };
+    agg[k].qty += i.qty; agg[k].rev += i.total; agg[k].prof += i.total - i.qty * (i.buy || 0);
+  }));
+  const top = Object.values(agg).sort((x, y) => y.rev - x.rev).slice(0, 10);
+  let banner = '';
+  if (!settings.lastBackup) banner = `<div class="banner" onclick="go('settings')">💾 ${t('neverBackup')}</div>`;
+  else if (Date.now() - new Date(settings.lastBackup) > 7 * 864e5) banner = `<div class="banner" onclick="go('settings')">💾 ${t('backupOld')}</div>`;
+  const per = ['today', 'yesterday', 'days7', 'month', 'all'];
+  $('#view').innerHTML = banner + `
+    <div class="chips">${per.map(k => `<button class="chip ${rp.period === k ? 'on' : ''}" onclick="rp.period='${k}';viewReports()">${t(k)}</button>`).join('')}<button class="chip ${rp.period === 'custom' ? 'on' : ''}" onclick="rp.period='custom';viewReports()">📅</button></div>
+    ${rp.period === 'custom' ? `<div class="row"><div><label>${t('from')}</label><input type="date" value="${rp.from}" onchange="rp.from=this.value;viewReports()"></div><div><label>${t('to')}</label><input type="date" value="${rp.to}" onchange="rp.to=this.value;viewReports()"></div></div>` : ''}
+    <div class="stats">
+      <div class="stat big"><small>${t('sales')} · ${S.length} ${t('nSales')}</small><b class="ltr">${money(tot)}</b></div>
+      <div class="stat"><small>${t('profit')}</small><b class="ltr ${prof >= 0 ? 'pos' : 'neg'}">${money(prof)}</b></div>
+      <div class="stat"><small>${t('expenses')}</small><b class="ltr">${money(exp)}</b></div>
+      <div class="stat"><small>${t('net')}</small><b class="ltr ${prof - exp >= 0 ? 'pos' : 'neg'}">${money(prof - exp)}</b></div>
+      <div class="stat"><small>${t('cashIn')}</small><b class="ltr">${money(cashSales + col - exp)}</b></div>
+      <div class="stat"><small>${t('udhaarGiven')}</small><b class="ltr neg">${money(udh)}</b></div>
+      <div class="stat"><small>${t('collected')}</small><b class="ltr pos">${money(col)}</b></div>
+      <div class="stat"><small>${t('purchases')}</small><b class="ltr">${money(pur)}</b></div>
+    </div>
+    ${missingCost ? `<p class="warn" style="font-size:14px">⚠ ${settings.lang === 'ur' ? 'کچھ چیزوں کی خرید قیمت نہیں لکھی، منافع پورا درست نہیں۔' : 'Some products have no purchase price, so profit is not fully correct.'}</p>` : ''}
+    <h2>${t('topProducts')}</h2>
+    <div class="card list">${top.map(x => `<div class="it"><div class="grow"><b>${esc(x.name)}</b><small><span class="ltr">${x.unit === 'pc' ? (+x.qty.toFixed(2)) + ' pcs' : fmtKg(x.qty)}</span> · ${t('profit')} <span class="ltr">${money(x.prof)}</span></small></div><span class="amt ltr">${money(x.rev)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
+    <div class="row" style="justify-content:space-between"><h2 style="flex:1">${t('expenses')}</h2><button class="btn sm" style="flex:0 0 auto" onclick="expenseForm()">${t('addExpense')}</button></div>
+    <div class="card list">${E.slice().reverse().map(e => `<div class="it"><div class="grow"><b>${esc(e.desc)}</b><small class="ltr">${fmtDate(e.date)}</small></div><span class="amt ltr">${money(e.amount)}</span><button class="btn sec sm" onclick="deleteExpense('${e.id}')">✕</button></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
+    <h2>${t('recentSales')}</h2>
+    <div class="card list">${S.slice().reverse().slice(0, 100).map(s => { const c = s.custId ? cust(s.custId) : null; return `<div class="it" onclick="showReceipt('${s.id}')"><div class="grow"><b>#${s.no} ${c ? '· ' + esc(c.name) : ''}</b><small><span class="ltr">${fmtDate(s.date)}</span> · ${s.method === 'khata' ? '📒 ' + t('udhaar') : '💵 ' + t('cash')}</small></div><span class="amt ltr">${money(s.total)}</span></div>`; }).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`;
+}
+function expenseForm() {
+  openModal(mHead(t('addExpense')) + `
+    <label>${t('description')}</label><input id="exDesc" autofocus placeholder="${settings.lang === 'ur' ? 'کرایہ، بجلی، شاپر…' : 'Rent, electricity, bags…'}">
+    <label>${t('amount')} (Rs)</label><input id="exAmt" type="number" inputmode="decimal">
+    <button class="btn block" style="margin-top:12px" onclick="saveExpense()">${t('save')}</button>`);
+}
+function saveExpense() {
+  const a = num($('#exAmt').value); if (a <= 0) { toast(t('invalid')); return; }
+  expenses.push({ id: uid(), date: new Date().toISOString(), desc: $('#exDesc').value.trim() || t('expenses'), amount: a });
+  store('expenses', expenses); closeModal(); render(); toast(t('saved'));
+}
+function deleteExpense(id) { if (!confirm(t('sure'))) return; expenses = expenses.filter(e => e.id !== id); store('expenses', expenses); render(); }
+
+/* ================= SETTINGS ================= */
+function viewSettings() {
+  $('#view').innerHTML = `
+    <div class="card">
+      <label>${t('language')}</label>
+      <div class="seg"><button class="${settings.lang === 'ur' ? 'on' : ''}" onclick="settings.lang='ur';store('settings',settings);render()">اردو</button><button class="${settings.lang === 'en' ? 'on' : ''}" onclick="settings.lang='en';store('settings',settings);render()">English</button></div>
+    </div>
+    <div class="card"><h2 style="margin-top:0">${t('shopInfo')}</h2>
+      <label>${t('shopName')}</label><input id="sName" value="${esc(settings.shopName)}">
+      <label>${t('address')}</label><input id="sAddr" value="${esc(settings.address)}">
+      <label>${t('phone')}</label><input id="sPhone" type="tel" value="${esc(settings.phone)}">
+      <label>${t('footer')}</label><input id="sFoot" value="${esc(settings.footer)}">
+      <h2>${t('units')}</h2>
+      <div class="row"><div><label>${t('paoG')}</label><input id="sPao" type="number" inputmode="decimal" value="${settings.paoG}"></div><div><label>${t('seerG')}</label><input id="sSeer" type="number" inputmode="decimal" value="${settings.seerG}"></div></div>
+      <button class="btn block" style="margin-top:12px" onclick="saveSettings()">${t('save')}</button>
+    </div>
+    <div class="card"><h2 style="margin-top:0">💾 ${t('backup')}</h2>
+      <p class="muted" style="font-size:14px">${settings.lastBackup ? fmtDate(settings.lastBackup) : t('neverBackup')}</p>
+      <div class="actions"><button class="btn green" onclick="makeBackup()">${t('makeBackup')}</button><button class="btn sec" onclick="$('#fileIn').click()">${t('restore')}</button></div>
+    </div>
+    <div class="card"><button class="btn red block" onclick="resetAll()">${t('resetAll')}</button></div>
+    <p class="muted" style="text-align:center;font-size:13px">${t('version')} ${VERSION}</p>`;
+}
+function saveSettings() {
+  Object.assign(settings, { shopName: $('#sName').value.trim() || 'Balochistan Dry Food', address: $('#sAddr').value.trim(), phone: $('#sPhone').value.trim(), footer: $('#sFoot').value.trim(), paoG: num($('#sPao').value) || 250, seerG: num($('#sSeer').value) || 1000 });
+  store('settings', settings); render(); toast(t('saved'));
+}
+async function makeBackup() {
+  const data = { app: 'balochistan-dry-food', version: VERSION, date: new Date().toISOString(), settings, products, customers, ledger, sales, purchases, expenses, counter };
+  const name = 'backup-' + ymd(new Date()) + '.json';
+  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+  let done = false;
+  try {
+    const file = new File([blob], name, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); done = true; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  if (!done) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  settings.lastBackup = new Date().toISOString(); store('settings', settings); render(); toast(t('saved'));
+}
+$('#fileIn').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!d || !Array.isArray(d.products) || !Array.isArray(d.sales)) throw new Error('bad');
+      if (!confirm(t('restoreAsk'))) return;
+      settings = Object.assign({}, DEF_SETTINGS, d.settings || {});
+      products = d.products; customers = d.customers || []; ledger = d.ledger || []; sales = d.sales;
+      purchases = d.purchases || []; expenses = d.expenses || []; counter = d.counter || sales.length; cart = [];
+      saveAll(); render(); toast(t('restored'));
+    } catch (err) { alert('Backup file not valid / بیک اپ فائل درست نہیں'); }
+    e.target.value = '';
+  };
+  r.readAsText(f);
+});
+function resetAll() {
+  if (!confirm(t('resetAsk')) || !confirm(t('sure'))) return;
+  Object.keys(localStorage).filter(k => k.startsWith(P)).forEach(k => localStorage.removeItem(k));
+  location.reload();
+}
+
+/* ================= INSTALL / OFFLINE ================= */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('#installBtn').hidden = false; });
+$('#installBtn').addEventListener('click', async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('#installBtn').hidden = true; });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+
+render();
+</script>
+</body>
+</html>

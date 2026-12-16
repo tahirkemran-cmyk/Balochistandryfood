@@ -1,5 +1,5 @@
-// Offline support: network first (so updates arrive), cache as fallback.
-const CACHE = 'bdf-v1';
+// Offline support: app files network-first (so updates arrive), Firebase library cache-first.
+const CACHE = 'bdf-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -15,7 +15,21 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  // Firebase library files are versioned: keep them, so the app also starts offline.
+  if (url.origin === 'https://www.gstatic.com' && url.pathname.startsWith('/firebasejs/')) {
+    e.respondWith(
+      caches.match(req).then(hit => hit || fetch(req).then(res => {
+        if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+        return res;
+      }))
+    );
+    return;
+  }
+
+  if (url.origin !== location.origin) return;
   e.respondWith(
     fetch(req)
       .then(res => {

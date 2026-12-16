@@ -85,6 +85,7 @@ h2{font-size:18px;margin:16px 0 8px}
 <body>
 <header>
   <h1 id="title">Balochistan Dry Food</h1>
+  <button id="syncBtn" onclick="go('settings')" style="display:none"></button>
   <button id="installBtn" hidden></button>
   <button id="langBtn" onclick="toggleLang()">EN</button>
 </header>
@@ -111,6 +112,7 @@ const SEED = [
 ];
 
 let settings = Object.assign({}, DEF_SETTINGS, load('settings', {}));
+if (!settings.device) { settings.device = 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]; store('settings', settings); }
 let products = load('products', null);
 if (!products) {
   products = SEED.map(([n, u]) => ({ id: uid(), name: n, nameUr: u, unit: 'kg', sell: 0, buy: 0, stock: 0, min: 2 }));
@@ -162,7 +164,13 @@ const T = {
     from: 'From', to: 'To', billNo: 'Bill', invalid: 'Enter a valid number', restoreAsk: 'This replaces ALL current data with the backup. Continue?',
     resetAsk: 'Delete ALL products, sales, khata and settings? This cannot be undone.', remove: 'Remove',
     stockValue: 'Stock value (purchase price)', history: 'History', payments: 'Payments', allPaid: 'All paid',
-    owes: 'owes you', sold: 'sold', version: 'Version'
+    owes: 'owes you', sold: 'sold', version: 'Version',
+    cloud: 'Online sync', cloudNotSet: 'Online sync is not set up yet.', email: 'Email', password: 'Password',
+    login: 'Log in', logout: 'Log out', loggedIn: 'Logged in as', deviceCode: 'Phone code (for bill numbers — use a different letter on every phone)',
+    synced: 'Everything saved online', pendingSync: 'Waiting for internet — sales are kept on the phone', offline: 'No internet — working offline',
+    uploadAsk: 'This phone has bills or customers that are not online yet. Add them to the online data?',
+    uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
+    loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.'
   },
   ur: {
     sell: 'فروخت', stock: 'مال', khata: 'کھاتہ', reports: 'حساب', settings: 'ترتیبات',
@@ -194,11 +202,17 @@ const T = {
     from: 'سے', to: 'تک', billNo: 'بل', invalid: 'درست نمبر لکھیں', restoreAsk: 'یہ سارا موجودہ ڈیٹا بیک اپ سے بدل دے گا۔ جاری رکھیں؟',
     resetAsk: 'ساری چیزیں، فروخت، کھاتہ اور ترتیبات حذف کریں؟ یہ واپس نہیں ہو سکتا۔', remove: 'ہٹائیں',
     stockValue: 'مال کی مالیت (خرید قیمت)', history: 'تاریخچہ', payments: 'وصولیاں', allPaid: 'سب ادا',
-    owes: 'کے ذمے', sold: 'بکا', version: 'ورژن'
+    owes: 'کے ذمے', sold: 'بکا', version: 'ورژن',
+    cloud: 'آن لائن سنک', cloudNotSet: 'آن لائن سنک ابھی سیٹ اپ نہیں ہوا۔', email: 'ای میل', password: 'پاس ورڈ',
+    login: 'لاگ ان', logout: 'لاگ آؤٹ', loggedIn: 'لاگ ان:', deviceCode: 'فون کوڈ (بل نمبر کے لیے — ہر فون پر الگ حرف)',
+    synced: 'سب کچھ آن لائن محفوظ ہے', pendingSync: 'انٹرنیٹ کا انتظار — فروخت فون میں محفوظ ہے', offline: 'انٹرنیٹ نہیں — آف لائن کام جاری',
+    uploadAsk: 'اس فون پر کچھ بل یا گاہک ہیں جو ابھی آن لائن نہیں۔ انہیں آن لائن ڈیٹا میں شامل کریں؟',
+    uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
+    loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔'
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -275,8 +289,27 @@ function toggleLang() { settings.lang = settings.lang === 'ur' ? 'en' : 'ur'; st
 function render() {
   applyLang(); renderNav();
   ({ sell: viewSell, stock: viewStock, khata: viewKhata, reports: viewReports, settings: viewSettings })[tab]();
-  renderBillbar();
+  renderBillbar(); renderStatus();
 }
+let rTimer = null;
+function scheduleRender() {
+  clearTimeout(rTimer);
+  rTimer = setTimeout(() => {
+    const a = document.activeElement;
+    if (a && $('#view').contains(a) && (a.tagName === 'INPUT' || a.tagName === 'SELECT')) {
+      const part = { sell: 'renderGrid', stock: 'renderStockList', khata: 'renderKhataList' }[tab];
+      if (part) window[part](); renderBillbar(); renderStatus();
+    } else render();
+  }, 200);
+}
+function renderStatus() {
+  const b = $('#syncBtn');
+  if (!FIREBASE_CONFIG) { b.style.display = 'none'; return; }
+  b.style.display = '';
+  b.textContent = !CLOUD.on ? '☁ ✕' : !navigator.onLine ? '☁ ⏸' : CLOUD.pending ? '☁ …' : '☁ ✓';
+}
+window.addEventListener('online', () => renderStatus());
+window.addEventListener('offline', () => renderStatus());
 function renderBillbar() {
   const bb = $('#billbar');
   bb.style.display = tab === 'sell' ? 'flex' : 'none';
@@ -407,20 +440,20 @@ function completeSale() {
   if (custId === '__new') {
     if (!co.newName.trim()) { toast(t('noCust')); return; }
     const c = { id: uid(), name: co.newName.trim(), phone: co.newPhone.trim() };
-    customers.push(c); custId = c.id;
+    customers.push(c); dbPut('customers', c); custId = c.id;
   }
   if (co.method === 'khata' && !custId) { toast(t('noCust')); return; }
   const now = new Date().toISOString();
-  counter += 1;
+  counter += 1; store('counter', counter);
   const cost = cart.reduce((s, i) => s + i.qty * (i.buy || 0), 0);
   const paid = co.method === 'khata' ? Math.min(rec, total) : total;
   const udhaar = co.method === 'khata' ? total - paid : 0;
-  const sale = { id: uid(), no: counter, date: now, items: cart.map(i => ({ ...i })), sub, discount: disc, total, cost, profit: total - cost, method: co.method, custId: custId || null, paid, udhaar, received: co.method === 'cash' ? rec : paid };
-  sales.push(sale);
-  cart.forEach(i => { const p = prod(i.pid); if (p) p.stock = +(p.stock - i.qty).toFixed(4); });
-  if (udhaar > 0) ledger.push({ id: uid(), custId, date: now, type: 'udhaar', amount: udhaar, saleId: sale.id, note: t('billNo') + ' #' + sale.no });
-  cart = [];
-  saveAll(); closeModal(); render();
+  const sale = { id: uid(), no: (settings.device || '') + counter, date: now, items: cart.map(i => ({ ...i })), sub, discount: disc, total, cost, profit: total - cost, method: co.method, custId: custId || null, paid, udhaar, received: co.method === 'cash' ? rec : paid };
+  sales.push(sale); dbPut('sales', sale);
+  cart.forEach(i => { const p = prod(i.pid); if (p) { p.stock = +(p.stock - i.qty).toFixed(4); dbStock(p.id, -i.qty); } });
+  if (udhaar > 0) { const l = { id: uid(), custId, date: now, type: 'udhaar', amount: udhaar, saleId: sale.id, note: t('billNo') + ' #' + sale.no }; ledger.push(l); dbPut('ledger', l); }
+  cart = []; store('cart', cart);
+  closeModal(); render();
   showReceipt(sale.id);
 }
 
@@ -474,10 +507,11 @@ function printReceipt(id) {
 function deleteSale(id) {
   if (!confirm(t('sure'))) return;
   const s = sales.find(x => x.id === id); if (!s) return;
-  s.items.forEach(i => { const p = prod(i.pid); if (p) p.stock = +(p.stock + i.qty).toFixed(4); });
-  ledger = ledger.filter(l => l.saleId !== id);
-  sales = sales.filter(x => x.id !== id);
-  saveAll(); closeModal(); render(); toast('✓');
+  s.items.forEach(i => { const p = prod(i.pid); if (p) { p.stock = +(p.stock + i.qty).toFixed(4); dbStock(p.id, i.qty); } });
+  const gone = ledger.filter(l => l.saleId === id);
+  ledger = ledger.filter(l => l.saleId !== id); gone.forEach(l => dbDel('ledger', l.id));
+  sales = sales.filter(x => x.id !== id); dbDel('sales', id);
+  closeModal(); render(); toast('✓');
 }
 
 /* ================= STOCK ================= */
@@ -520,14 +554,14 @@ function saveProduct(id) {
   const name = $('#pfName').value.trim(), nameUr = $('#pfUr').value.trim();
   if (!name && !nameUr) { toast(t('name') + '?'); return; }
   const data = { name: name || nameUr, nameUr, unit: $('#pfUnit').value, sell: num($('#pfSell').value), buy: num($('#pfBuy').value), min: num($('#pfMin').value) };
-  if (id) Object.assign(prod(id), data);
-  else products.push({ id: uid(), ...data, stock: num($('#pfStock').value) });
-  store('products', products); closeModal(); render(); toast(t('saved'));
+  if (id) { Object.assign(prod(id), data); dbUpdate('products', id, data); }
+  else { const np = { id: uid(), ...data, stock: num($('#pfStock').value) }; products.push(np); dbPut('products', np); }
+  closeModal(); render(); toast(t('saved'));
 }
 function deleteProduct(id) {
   if (!confirm(t('sure'))) return;
-  products = products.filter(p => p.id !== id);
-  store('products', products); closeModal(); render();
+  products = products.filter(p => p.id !== id); dbDel('products', id);
+  closeModal(); render();
 }
 function purchaseForm(id) {
   const p = prod(id);
@@ -545,8 +579,10 @@ function savePurchase(id) {
   const old = Math.max(p.stock, 0);
   if (pr > 0) p.buy = old > 0 && p.buy > 0 ? +((old * p.buy + q * pr) / (old + q)).toFixed(2) : pr;
   p.stock = +(p.stock + q).toFixed(4);
-  purchases.push({ id: uid(), date: new Date().toISOString(), pid: id, name: p.name, qty: q, price: pr, total: q * pr, supplier: $('#puSup').value.trim() });
-  saveAll(); closeModal(); render(); toast(t('saved'));
+  dbUpdate('products', id, { buy: p.buy || 0 }); dbStock(id, q);
+  const pu = { id: uid(), date: new Date().toISOString(), pid: id, name: p.name, qty: q, price: pr, total: q * pr, supplier: $('#puSup').value.trim() };
+  purchases.push(pu); dbPut('purchases', pu);
+  closeModal(); render(); toast(t('saved'));
 }
 function adjustForm(id) {
   const p = prod(id);
@@ -557,7 +593,7 @@ function adjustForm(id) {
 }
 function saveAdjust(id) {
   const v = $('#adjQty').value; if (v === '') { toast(t('invalid')); return; }
-  prod(id).stock = num(v); store('products', products); closeModal(); render(); toast(t('saved'));
+  prod(id).stock = num(v); dbUpdate('products', id, { stock: num(v) }); closeModal(); render(); toast(t('saved'));
 }
 
 /* ================= KHATA ================= */
@@ -586,14 +622,17 @@ function customerForm(id) {
 function saveCustomer(id) {
   const name = $('#cfName').value.trim(); if (!name) { toast(t('name') + '?'); return; }
   const phone = $('#cfPhone').value.trim();
-  if (id) Object.assign(cust(id), { name, phone }); else customers.push({ id: uid(), name, phone });
-  store('customers', customers); closeModal(); render(); if (id) customerView(id);
+  if (id) { Object.assign(cust(id), { name, phone }); dbUpdate('customers', id, { name, phone }); }
+  else { const c = { id: uid(), name, phone }; customers.push(c); dbPut('customers', c); }
+  closeModal(); render(); if (id) customerView(id);
 }
 function deleteCustomer(id) {
   if (custBalance(id) > 0 && !confirm(t('balance') + ': ' + money(custBalance(id)) + '\n' + t('sure'))) return;
   if (!confirm(t('sure'))) return;
+  const gone = ledger.filter(l => l.custId === id);
   customers = customers.filter(c => c.id !== id); ledger = ledger.filter(l => l.custId !== id);
-  saveAll(); closeModal(); render();
+  dbDel('customers', id); gone.forEach(l => dbDel('ledger', l.id));
+  closeModal(); render();
 }
 function customerView(id) {
   const c = cust(id); const b = custBalance(id);
@@ -617,12 +656,12 @@ function ledgerForm(custId, type) {
 }
 function saveLedger(custId, type) {
   const a = num($('#lfAmt').value); if (a <= 0) { toast(t('invalid')); return; }
-  ledger.push({ id: uid(), custId, date: new Date().toISOString(), type, amount: a, saleId: null, note: $('#lfNote').value.trim() });
-  store('ledger', ledger); customerView(custId); toast(t('saved'));
+  const l = { id: uid(), custId, date: new Date().toISOString(), type, amount: a, saleId: null, note: $('#lfNote').value.trim() };
+  ledger.push(l); dbPut('ledger', l); customerView(custId); render(); toast(t('saved'));
 }
 function deleteLedger(lid, custId) {
   if (!confirm(t('sure'))) return;
-  ledger = ledger.filter(l => l.id !== lid); store('ledger', ledger); customerView(custId);
+  ledger = ledger.filter(l => l.id !== lid); dbDel('ledger', lid); customerView(custId); render();
 }
 function sendReminder(id) {
   const c = cust(id);
@@ -696,10 +735,10 @@ function expenseForm() {
 }
 function saveExpense() {
   const a = num($('#exAmt').value); if (a <= 0) { toast(t('invalid')); return; }
-  expenses.push({ id: uid(), date: new Date().toISOString(), desc: $('#exDesc').value.trim() || t('expenses'), amount: a });
-  store('expenses', expenses); closeModal(); render(); toast(t('saved'));
+  const ex = { id: uid(), date: new Date().toISOString(), desc: $('#exDesc').value.trim() || t('expenses'), amount: a };
+  expenses.push(ex); dbPut('expenses', ex); closeModal(); render(); toast(t('saved'));
 }
-function deleteExpense(id) { if (!confirm(t('sure'))) return; expenses = expenses.filter(e => e.id !== id); store('expenses', expenses); render(); }
+function deleteExpense(id) { if (!confirm(t('sure'))) return; expenses = expenses.filter(e => e.id !== id); dbDel('expenses', id); render(); }
 
 /* ================= SETTINGS ================= */
 function viewSettings() {
@@ -708,6 +747,7 @@ function viewSettings() {
       <label>${t('language')}</label>
       <div class="seg"><button class="${settings.lang === 'ur' ? 'on' : ''}" onclick="settings.lang='ur';store('settings',settings);render()">اردو</button><button class="${settings.lang === 'en' ? 'on' : ''}" onclick="settings.lang='en';store('settings',settings);render()">English</button></div>
     </div>
+    ${cloudCard()}
     <div class="card"><h2 style="margin-top:0">${t('shopInfo')}</h2>
       <label>${t('shopName')}</label><input id="sName" value="${esc(settings.shopName)}">
       <label>${t('address')}</label><input id="sAddr" value="${esc(settings.address)}">
@@ -726,7 +766,7 @@ function viewSettings() {
 }
 function saveSettings() {
   Object.assign(settings, { shopName: $('#sName').value.trim() || 'Balochistan Dry Food', address: $('#sAddr').value.trim(), phone: $('#sPhone').value.trim(), footer: $('#sFoot').value.trim(), paoG: num($('#sPao').value) || 250, seerG: num($('#sSeer').value) || 1000 });
-  store('settings', settings); render(); toast(t('saved'));
+  dbSettings(); render(); toast(t('saved'));
 }
 async function makeBackup() {
   const data = { app: 'balochistan-dry-food', version: VERSION, date: new Date().toISOString(), settings, products, customers, ledger, sales, purchases, expenses, counter };
@@ -751,19 +791,150 @@ $('#fileIn').addEventListener('change', e => {
       const d = JSON.parse(r.result);
       if (!d || !Array.isArray(d.products) || !Array.isArray(d.sales)) throw new Error('bad');
       if (!confirm(t('restoreAsk'))) return;
-      settings = Object.assign({}, DEF_SETTINGS, d.settings || {});
+      const keepLocal = { lang: settings.lang, device: settings.device, lastBackup: settings.lastBackup };
+      settings = Object.assign({}, DEF_SETTINGS, d.settings || {}, keepLocal);
       products = d.products; customers = d.customers || []; ledger = d.ledger || []; sales = d.sales;
-      purchases = d.purchases || []; expenses = d.expenses || []; counter = d.counter || sales.length; cart = [];
-      saveAll(); render(); toast(t('restored'));
+      purchases = d.purchases || []; expenses = d.expenses || []; cart = [];
+      saveAll(); render();
+      if (CLOUD.on) { toast('☁ …'); uploadAll(false).then(() => toast(t('restored') + ' ☁')).catch(cerr); } else toast(t('restored'));
     } catch (err) { alert('Backup file not valid / بیک اپ فائل درست نہیں'); }
     e.target.value = '';
   };
   r.readAsText(f);
 });
-function resetAll() {
-  if (!confirm(t('resetAsk')) || !confirm(t('sure'))) return;
+async function resetAll() {
+  if (CLOUD.on) {
+    if (!confirm(t('resetCloudAsk'))) return;
+    try { await CLOUD.m.signOut(CLOUD.auth); await CLOUD.m.terminate(CLOUD.fs); await CLOUD.m.clearIndexedDbPersistence(CLOUD.fs); } catch (e) { console.error(e); }
+  } else if (!confirm(t('resetAsk')) || !confirm(t('sure'))) return;
   Object.keys(localStorage).filter(k => k.startsWith(P)).forEach(k => localStorage.removeItem(k));
   location.reload();
+}
+
+
+/* ================= ONLINE SYNC (Firebase) ================= */
+// Paste the firebaseConfig from the Firebase console here:
+const FIREBASE_CONFIG = null;
+const FB_VER = '10.14.1';
+const COLS = ['products', 'customers', 'ledger', 'sales', 'purchases', 'expenses'];
+const HIST_COLS = ['sales', 'purchases', 'expenses'];
+const HISTORY_DAYS = 400;
+const SHARED_KEYS = ['shopName', 'address', 'phone', 'footer', 'paoG', 'seerG'];
+const CLOUD = { ready: false, on: false, user: null, auth: null, fs: null, m: null, unsubs: [], pendingMap: {}, pending: false, error: null };
+
+function arrOf(col) { return { products, customers, ledger, sales, purchases, expenses }[col]; }
+function setArr(col, v) {
+  if (col === 'products') products = v; else if (col === 'customers') customers = v; else if (col === 'ledger') ledger = v;
+  else if (col === 'sales') sales = v; else if (col === 'purchases') purchases = v; else if (col === 'expenses') expenses = v;
+}
+const clean = o => JSON.parse(JSON.stringify(o));
+const cref = (col, id) => CLOUD.m.doc(CLOUD.fs, 'shops', CLOUD.user.uid, col, id);
+const sref = () => CLOUD.m.doc(CLOUD.fs, 'shops', CLOUD.user.uid, 'meta', 'settings');
+function cerr(e) { console.error(e); toast('⚠ ' + (e && (e.code || e.message) || e)); }
+function sharedSettings() { const v = {}; SHARED_KEYS.forEach(k => v[k] = settings[k]); return v; }
+
+// All data changes go through these. Local arrays are already updated by the caller.
+function dbPut(col, obj) { if (CLOUD.on) CLOUD.m.setDoc(cref(col, obj.id), clean(obj)).catch(cerr); else store(col, arrOf(col)); }
+function dbUpdate(col, id, fields) { if (CLOUD.on) CLOUD.m.setDoc(cref(col, id), clean(fields), { merge: true }).catch(cerr); else store(col, arrOf(col)); }
+function dbDel(col, id) { if (CLOUD.on) CLOUD.m.deleteDoc(cref(col, id)).catch(cerr); else store(col, arrOf(col)); }
+function dbStock(pid, delta) { if (CLOUD.on) CLOUD.m.setDoc(cref('products', pid), { stock: CLOUD.m.increment(delta) }, { merge: true }).catch(cerr); else store('products', products); }
+function dbSettings() { store('settings', settings); if (CLOUD.on) CLOUD.m.setDoc(sref(), sharedSettings(), { merge: true }).catch(cerr); }
+
+async function cloudInit() {
+  if (!FIREBASE_CONFIG) return;
+  try {
+    const base = 'https://www.gstatic.com/firebasejs/' + FB_VER + '/';
+    const [app, auth, fs] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
+    CLOUD.m = { ...auth, ...fs };
+    const a = app.initializeApp(FIREBASE_CONFIG);
+    CLOUD.auth = auth.getAuth(a);
+    CLOUD.fs = fs.initializeFirestore(a, { localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }) });
+    CLOUD.ready = true;
+    auth.onAuthStateChanged(CLOUD.auth, u => { if (u) cloudStart(u); else cloudStop(); scheduleRender(); });
+  } catch (e) { CLOUD.error = String(e && e.message || e); console.error(e); }
+  scheduleRender();
+}
+
+async function cloudStart(u) {
+  if (CLOUD.on && CLOUD.user && CLOUD.user.uid === u.uid) return;
+  CLOUD.user = u; CLOUD.on = true;
+  const { collection, query, where, onSnapshot, getDocs, limit } = CLOUD.m;
+  const flag = 'synced_' + u.uid;
+  if (!load(flag, false)) {
+    try {
+      const snap = await getDocs(query(collection(CLOUD.fs, 'shops', u.uid, 'products'), limit(1)));
+      if (snap.empty) await uploadAll(false);
+      else if ((sales.length || customers.length) && confirm(t('uploadAsk'))) await uploadAll(true);
+      store(flag, true);
+    } catch (e) { cerr(e); }
+  }
+  const cutoff = new Date(Date.now() - HISTORY_DAYS * 864e5).toISOString();
+  COLS.forEach(col => {
+    let q = collection(CLOUD.fs, 'shops', u.uid, col);
+    if (HIST_COLS.includes(col)) q = query(q, where('date', '>=', cutoff));
+    CLOUD.unsubs.push(onSnapshot(q, { includeMetadataChanges: true }, snap => {
+      setArr(col, snap.docs.map(d => d.data()));
+      store(col, arrOf(col));
+      CLOUD.pendingMap[col] = snap.metadata.hasPendingWrites;
+      CLOUD.pending = Object.values(CLOUD.pendingMap).some(Boolean);
+      scheduleRender();
+    }, e => { CLOUD.error = e.message; cerr(e); }));
+  });
+  CLOUD.unsubs.push(onSnapshot(sref(), d => {
+    if (!d.exists()) return;
+    const v = d.data(); SHARED_KEYS.forEach(k => { if (v[k] !== undefined) settings[k] = v[k]; });
+    store('settings', settings); scheduleRender();
+  }, e => console.error(e)));
+}
+function cloudStop() { CLOUD.unsubs.forEach(f => f()); CLOUD.unsubs = []; CLOUD.on = false; CLOUD.user = null; CLOUD.pending = false; }
+
+// Write all local data to the cloud. Existing online records with other ids are kept.
+async function uploadAll(skipProducts) {
+  const ops = [];
+  COLS.forEach(col => { if (!(skipProducts && col === 'products')) arrOf(col).forEach(o => ops.push([col, o])); });
+  for (let i = 0; i < Math.max(ops.length, 1); i += 400) {
+    const b = CLOUD.m.writeBatch(CLOUD.fs);
+    if (i === 0 && !skipProducts) b.set(sref(), sharedSettings(), { merge: true });
+    ops.slice(i, i + 400).forEach(([col, o]) => b.set(cref(col, o.id), clean(o)));
+    await b.commit();
+  }
+}
+
+async function cloudLogin() {
+  const e = $('#clEmail').value.trim(), p = $('#clPass').value;
+  if (!e || !p) return;
+  const btn = $('#clBtn'); btn.disabled = true; btn.textContent = t('cloudLoading');
+  try { await CLOUD.m.signInWithEmailAndPassword(CLOUD.auth, e, p); toast('✓ ' + t('loggedIn')); }
+  catch (err) { alert(t('loginFail') + '\n(' + (err.code || err.message) + ')'); btn.disabled = false; btn.textContent = t('login'); }
+}
+async function cloudLogout() {
+  if (!confirm(t('sure'))) return;
+  try { await CLOUD.m.signOut(CLOUD.auth); } catch (e) { cerr(e); }
+}
+async function cloudUpload() {
+  if (!confirm(t('sure'))) return;
+  toast('☁ …');
+  try { await uploadAll(false); toast('✓ ' + t('synced')); } catch (e) { cerr(e); }
+}
+function saveDevice() {
+  const v = $('#devCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3);
+  if (!v) return; settings.device = v; store('settings', settings); toast(t('saved'));
+}
+function cloudCard() {
+  let body;
+  if (!FIREBASE_CONFIG) body = `<p class="muted">${t('cloudNotSet')}</p>`;
+  else if (CLOUD.error && !CLOUD.ready) body = `<p class="neg" style="font-size:14px">⚠ ${esc(CLOUD.error)}</p>`;
+  else if (!CLOUD.ready) body = `<p class="muted">${t('cloudLoading')}</p>`;
+  else if (!CLOUD.on) body = `<p class="muted" style="font-size:14px">${t('cloudInfo')}</p>
+      <label>${t('email')}</label><input id="clEmail" type="email" autocomplete="username" dir="ltr">
+      <label>${t('password')}</label><input id="clPass" type="password" autocomplete="current-password" dir="ltr">
+      <button id="clBtn" class="btn green block" style="margin-top:12px" onclick="cloudLogin()">${t('login')}</button>`;
+  else body = `<p>${t('loggedIn')} <b class="ltr">${esc(CLOUD.user.email || '')}</b></p>
+      <p class="${!navigator.onLine ? 'warn' : CLOUD.pending ? 'warn' : 'pos'}" style="font-size:14px">${!navigator.onLine ? '⏸ ' + t('offline') : CLOUD.pending ? '… ' + t('pendingSync') : '✓ ' + t('synced')}</p>
+      <div class="actions"><button class="btn sec sm" onclick="cloudUpload()">${t('uploadNow')}</button><button class="btn sec sm" onclick="cloudLogout()">${t('logout')}</button></div>`;
+  return `<div class="card"><h2 style="margin-top:0">☁ ${t('cloud')}</h2>${body}
+    <label>${t('deviceCode')}</label>
+    <div class="row"><input id="devCode" maxlength="3" dir="ltr" value="${esc(settings.device)}" style="text-transform:uppercase"><button class="btn sec" style="flex:0 0 auto" onclick="saveDevice()">${t('save')}</button></div></div>`;
 }
 
 /* ================= INSTALL / OFFLINE ================= */
@@ -774,6 +945,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 
 render();
+cloudInit();
 </script>
 </body>
 </html>

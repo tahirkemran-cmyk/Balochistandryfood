@@ -1,5 +1,5 @@
 // Offline support: app files network-first (so updates arrive), Firebase library cache-first.
-const CACHE = 'bdf-v8';
+const CACHE = 'bdf-v9';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

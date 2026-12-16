@@ -158,13 +158,14 @@ let ledger = load('ledger', []);      // {id,custId,date,type:'udhaar'|'payment'
 let sales = load('sales', []);
 let purchases = load('purchases', []);
 let expenses = load('expenses', []);
+let closings = load('closings', []);
 let counter = load('counter', 0);
 let cart = load('cart', []);
 
 function saveAll() {
   store('settings', settings); store('products', products); store('customers', customers);
   store('ledger', ledger); store('sales', sales); store('purchases', purchases);
-  store('expenses', expenses); store('counter', counter); store('cart', cart);
+  store('expenses', expenses); store('closings', closings); store('counter', counter); store('cart', cart);
 }
 
 /* ================= TEXT ================= */
@@ -206,6 +207,12 @@ const T = {
     uploadAsk: 'This phone has bills or customers that are not online yet. Add them to the online data?',
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
+    closeDay: 'Close day (cash check)', phoneCode: 'Phone', closings: 'Day closings', since: 'Since', openingCash: 'Cash in drawer at start',
+    expected: 'Should be in drawer', countedCash: 'Counted cash in drawer', leftInDrawer: 'Cash left in drawer for next day', sameAsCounted: 'Same as counted',
+    ownerPhone: "Owner's WhatsApp number (for the daily summary)", saveSend: 'Save & send to owner', counted: 'counted',
+    cashOk: 'Cash is correct', cashShort: 'Cash is short', cashOver: 'Cash is more than expected',
+    advice: 'Buying advice', buyFor: 'Buy stock for', days: 'days', daysLeft: 'days of stock left', day: 'day', outNow: 'Out of stock',
+    orderList: 'order list', allStocked: 'Enough stock of everything that sells.',
     paoPrice: 'Price per pao (optional — leave empty to use kg price ÷ 4)',
     printer: 'Receipt printer', btDirect: 'Bluetooth', systemPrint: 'Phone print', connectPrinter: 'Connect printer',
     connected: 'Connected', notConnected: 'No printer connected yet', lastPrinter: 'Printer', paper: 'Paper width',
@@ -252,6 +259,12 @@ const T = {
     uploadAsk: 'اس فون پر کچھ بل یا گاہک ہیں جو ابھی آن لائن نہیں۔ انہیں آن لائن ڈیٹا میں شامل کریں؟',
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
+    closeDay: 'دن بند کریں (نقد چیک)', phoneCode: 'فون', closings: 'دن کا حساب', since: 'سے', openingCash: 'شروع میں دراز میں نقد',
+    expected: 'دراز میں ہونے چاہئیں', countedCash: 'گنی ہوئی نقد رقم', leftInDrawer: 'اگلے دن کے لیے دراز میں چھوڑی رقم', sameAsCounted: 'گنی ہوئی رقم جتنی',
+    ownerPhone: 'مالک کا واٹس ایپ نمبر (روزانہ رپورٹ کے لیے)', saveSend: 'محفوظ کریں اور مالک کو بھیجیں', counted: 'گنا',
+    cashOk: 'نقد پورا ہے', cashShort: 'نقد کم ہے', cashOver: 'نقد زیادہ ہے',
+    advice: 'خریداری مشورہ', buyFor: 'کتنے دن کا مال', days: 'دن', daysLeft: 'دن کا مال باقی', day: 'دن', outNow: 'مال ختم',
+    orderList: 'آرڈر لسٹ', allStocked: 'بکنے والی ہر چیز کا کافی مال موجود ہے۔',
     paoPrice: 'فی پاؤ قیمت (اختیاری — خالی چھوڑیں تو کلو قیمت ÷ 4)',
     printer: 'رسید پرنٹر', btDirect: 'بلوٹوتھ', systemPrint: 'فون پرنٹ', connectPrinter: 'پرنٹر جوڑیں',
     connected: 'جڑا ہوا', notConnected: 'ابھی کوئی پرنٹر نہیں جڑا', lastPrinter: 'پرنٹر', paper: 'کاغذ کی چوڑائی',
@@ -263,7 +276,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '1.7.0';
+const VERSION = '1.8.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -515,10 +528,10 @@ function completeSale() {
   const cost = cart.reduce((s, i) => s + i.qty * (i.buy || 0), 0);
   const paid = co.method === 'khata' ? Math.min(rec, total) : total;
   const udhaar = co.method === 'khata' ? total - paid : 0;
-  const sale = { id: uid(), no: (settings.device || '') + counter, date: now, items: cart.map(i => ({ ...i })), sub, discount: disc, total, cost, profit: total - cost, method: co.method, custId: custId || null, paid, udhaar, received: co.method === 'cash' ? rec : paid };
+  const sale = { id: uid(), no: (settings.device || '') + counter, date: now, items: cart.map(i => ({ ...i })), sub, discount: disc, total, cost, profit: total - cost, method: co.method, custId: custId || null, paid, udhaar, received: co.method === 'cash' ? rec : paid, device: settings.device || '' };
   sales.push(sale); dbPut('sales', sale);
   cart.forEach(i => { const p = prod(i.pid); if (p) { p.stock = +(p.stock - i.qty).toFixed(4); dbStock(p.id, -i.qty); } });
-  if (udhaar > 0) { const l = { id: uid(), custId, date: now, type: 'udhaar', amount: udhaar, saleId: sale.id, note: t('billNo') + ' #' + sale.no }; ledger.push(l); dbPut('ledger', l); }
+  if (udhaar > 0) { const l = { id: uid(), custId, date: now, type: 'udhaar', amount: udhaar, saleId: sale.id, note: t('billNo') + ' #' + sale.no, device: settings.device || '' }; ledger.push(l); dbPut('ledger', l); }
   cart = []; store('cart', cart);
   closeModal(); render();
   showReceipt(sale.id);
@@ -697,6 +710,136 @@ function deleteSale(id) {
   closeModal(); render(); toast('✓');
 }
 
+
+/* ================= DAY CLOSING (cash check) ================= */
+const devOf = x => x.device !== undefined ? x.device : (typeof x.no === 'string' ? x.no.replace(/\d+$/, '') : '');
+function closingCalc() {
+  const dev = settings.device || '';
+  const mine = closings.filter(c => c.device === dev).sort((a, b) => b.date.localeCompare(a.date));
+  const last = mine[0] || null;
+  const since = last ? new Date(last.date) : dayStart(new Date());
+  const after = x => new Date(x.date) > since;
+  const S = sales.filter(s => after(s) && devOf(s) === dev);
+  const P = ledger.filter(l => after(l) && l.type === 'payment' && l.device === dev);
+  const E = expenses.filter(e => after(e) && e.device === dev);
+  const sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
+  const agg = {};
+  S.forEach(s => s.items.forEach(i => { agg[i.name] = agg[i.name] || { unit: i.unit, qty: 0, rev: 0 }; agg[i.name].qty += i.qty; agg[i.name].rev += i.total; }));
+  return {
+    dev, since: since.toISOString(), last, bills: S.length,
+    sales: sum(S, s => s.total), cashSales: sum(S, s => s.paid), udhaar: sum(S, s => s.udhaar),
+    discount: sum(S, s => s.discount || 0), profit: sum(S, s => s.profit), collected: sum(P, l => l.amount), expenses: sum(E, e => e.amount),
+    opening: last ? (last.left ?? last.counted) : 0,
+    top: Object.entries(agg).sort((a, b) => b[1].rev - a[1].rev).slice(0, 5).map(([n, v]) => ({ name: n, unit: v.unit, qty: v.qty, rev: v.rev }))
+  };
+}
+let cl = null;
+function closingForm() {
+  cl = closingCalc();
+  openModal(mHead('🔒 ' + t('closeDay') + ' · ' + t('phoneCode') + ' ' + cl.dev) + `
+    <p class="muted" style="font-size:14px">${t('since')}: <span class="ltr">${fmtDate(cl.since)}</span></p>
+    <div class="card list">
+      <div class="it"><div class="grow">${t('sales')} (${cl.bills} ${t('nSales')})</div><b class="ltr">${money(cl.sales)}</b></div>
+      <div class="it"><div class="grow">💵 ${t('cash')}</div><b class="ltr">${money(cl.cashSales)}</b></div>
+      <div class="it"><div class="grow">📒 ${t('udhaarGiven')}</div><b class="ltr neg">${money(cl.udhaar)}</b></div>
+      <div class="it"><div class="grow">${t('collected')}</div><b class="ltr pos">+ ${money(cl.collected)}</b></div>
+      <div class="it"><div class="grow">${t('expenses')}</div><b class="ltr neg">− ${money(cl.expenses)}</b></div>
+      <div class="it"><div class="grow">${t('profit')}</div><b class="ltr">${money(cl.profit)}</b></div>
+    </div>
+    <label>${t('openingCash')} (Rs)</label><input id="clOpen" type="number" inputmode="decimal" value="${rnd(cl.opening)}" oninput="clUpdate()">
+    <div class="preview">${t('expected')}<b class="ltr" id="clExp"></b></div>
+    <label>${t('countedCash')} (Rs)</label><input id="clCount" type="number" inputmode="decimal" autofocus oninput="clUpdate()">
+    <div class="preview" id="clDiff">—</div>
+    <label>${t('leftInDrawer')} (Rs)</label><input id="clLeft" type="number" inputmode="decimal" placeholder="${t('sameAsCounted')}">
+    <label>${t('note')}</label><input id="clNote">
+    ${settings.ownerPhone ? '' : `<label>${t('ownerPhone')}</label><input id="clOwner" type="tel" placeholder="03xx-xxxxxxx" dir="ltr">`}
+    <div class="actions"><button class="btn wa" onclick="saveClosing(true)">✓ ${t('saveSend')}</button><button class="btn sec" onclick="saveClosing(false)">${t('save')}</button></div>`);
+  clUpdate();
+}
+function clUpdate() {
+  const exp = num($('#clOpen').value) + cl.cashSales + cl.collected - cl.expenses;
+  $('#clExp').textContent = money(exp);
+  const v = $('#clCount').value;
+  if (v === '') { $('#clDiff').innerHTML = '—'; return; }
+  const d = num(v) - exp;
+  $('#clDiff').innerHTML = `${Math.abs(d) < 1 ? '✓ ' + t('cashOk') : d < 0 ? '⚠ ' + t('cashShort') : '⚠ ' + t('cashOver')}<b class="ltr" style="color:${Math.abs(d) < 1 ? 'var(--green)' : 'var(--red)'}">${d > 0 ? '+' : ''}${money(d)}</b>`;
+}
+function saveClosing(send) {
+  const v = $('#clCount').value; if (v === '') { toast(t('countedCash') + '?'); return; }
+  const opening = num($('#clOpen').value), counted = num(v);
+  const expected = opening + cl.cashSales + cl.collected - cl.expenses;
+  const lv = $('#clLeft').value;
+  const c = { id: uid(), date: new Date().toISOString(), device: cl.dev, since: cl.since, bills: cl.bills, sales: cl.sales, cashSales: cl.cashSales,
+    udhaar: cl.udhaar, collected: cl.collected, expenses: cl.expenses, profit: cl.profit, discount: cl.discount, opening, expected, counted,
+    diff: counted - expected, left: lv === '' ? counted : num(lv), note: $('#clNote').value.trim(), top: cl.top };
+  if ($('#clOwner') && $('#clOwner').value.trim()) { settings.ownerPhone = $('#clOwner').value.trim(); dbSettings(); }
+  closings.push(c); dbPut('closings', c);
+  closeModal(); render(); toast(t('saved'));
+  if (send) openWA(settings.ownerPhone, closingText(c));
+}
+function closingText(c) {
+  const L = [`*${settings.shopName} — Hisaab*`, `Phone ${c.device} · ${fmtDate(c.since)} → ${fmtDate(c.date)}`, '',
+    `Bills: ${c.bills}`, `Sales: ${money(c.sales)}`, `  Cash: ${money(c.cashSales)} | Udhaar: ${money(c.udhaar)}`];
+  if (c.discount) L.push(`  Discount: ${money(c.discount)}`);
+  L.push(`Udhaar wasooli: ${money(c.collected)}`, `Kharcha: ${money(c.expenses)}`, `Munafa: ${money(c.profit)}`, '',
+    `Opening cash: ${money(c.opening)}`, `Cash expected: ${money(c.expected)}`, `Cash counted: ${money(c.counted)}`,
+    `Farq: ${c.diff > 0 ? '+' : ''}${money(c.diff)}${Math.abs(c.diff) < 1 ? ' ✅' : ' ⚠️'}`, `Left in drawer: ${money(c.left)}`);
+  if (c.top && c.top.length) { L.push('', 'Top:'); c.top.forEach(x => L.push(`- ${x.name}: ${x.unit === 'pc' ? (+x.qty.toFixed(2)) + ' pcs' : fmtKg(x.qty)} (${money(x.rev)})`)); }
+  const low = reorderAdvice().filter(a => a.need);
+  if (low.length) { L.push('', 'Khareedna hai:'); low.slice(0, 8).forEach(a => L.push(`- ${a.p.name}: ${a.daysLeft < 0.5 ? 'khatam' : '±' + Math.round(a.daysLeft) + ' din'}`)); }
+  if (c.note) L.push('', 'Note: ' + c.note);
+  return L.join('\n');
+}
+function showClosing(id) {
+  const c = closings.find(x => x.id === id); if (!c) return;
+  openModal(mHead('🔒 ' + t('phoneCode') + ' ' + c.device + ' · ' + fmtDate(c.date)) + `
+    <div class="receipt">${esc(closingText(c))}</div>
+    <div class="actions"><button class="btn wa" onclick="openWA(settings.ownerPhone, closingText(closings.find(x=>x.id==='${c.id}')))">${t('whatsapp')}</button><button class="btn sec" onclick="closeModal()">${t('close')}</button></div>`);
+}
+
+/* ================= REORDER ADVICE ================= */
+function reorderAdvice() {
+  const now = Date.now(), W = 30 * 864e5;
+  const recent = sales.filter(s => now - new Date(s.date) <= W);
+  if (!recent.length) return [];
+  const first = Math.min(...sales.map(s => +new Date(s.date)));
+  const days = Math.max(3, Math.min(30, (now - first) / 864e5));
+  const cover = settings.coverDays || 14, warn = settings.warnDays || 7;
+  const sold = {};
+  recent.forEach(s => s.items.forEach(i => { sold[i.pid] = (sold[i.pid] || 0) + i.qty; }));
+  return products.filter(p => sold[p.id] > 0).map(p => {
+    const perDay = sold[p.id] / days;
+    const stock = Math.max(p.stock, 0);
+    const daysLeft = stock / perDay;
+    const step = p.unit === 'pc' ? 1 : 0.5;
+    const raw = perDay * cover - stock;
+    const buyQty = raw > 0 ? Math.ceil(raw / step) * step : 0;
+    return { p, perDay, daysLeft, buyQty, cost: buyQty * (p.buy || 0), need: daysLeft < warn && buyQty > 0 };
+  }).sort((a, b) => a.daysLeft - b.daysLeft);
+}
+function adviceCard() {
+  const all = reorderAdvice();
+  if (!all.length) return '';
+  const need = all.filter(a => a.need);
+  const cover = settings.coverDays || 14;
+  const tot = need.reduce((x, a) => x + a.cost, 0);
+  return `<div class="card" style="margin-top:10px"><h2 style="margin-top:0">🧠 ${t('advice')}</h2>
+    <div class="chips"><span class="muted" style="font-size:14px;align-self:center">${t('buyFor')}:</span>${[7, 14, 30].map(d => `<button class="chip ${cover === d ? 'on' : ''}" onclick="settings.coverDays=${d};dbSettings();render()">${d} ${t('days')}</button>`).join('')}</div>
+    ${need.length ? `<div class="list">${need.map(a => `<div class="it"><div class="grow"><b>${esc(pname(a.p))}</b>
+      <small>${a.daysLeft < 0.5 ? '<span class="neg">' + t('outNow') + '</span>' : '±<span class="ltr">' + Math.round(a.daysLeft) + '</span> ' + t('daysLeft')} · <span class="ltr">${fmtQty(a.p, a.perDay)}</span>/${t('day')}</small></div>
+      <div style="text-align:end"><b class="ltr">${fmtQty(a.p, a.buyQty)}</b>${a.cost ? `<small class="muted ltr" style="display:block">≈ ${money(a.cost)}</small>` : ''}</div></div>`).join('')}</div>
+      ${tot ? `<p style="margin:8px 0 0">${t('totalCost')}: <b class="ltr">≈ ${money(tot)}</b></p>` : ''}
+      <button class="btn wa block" style="margin-top:10px" onclick="sendOrderList()">${t('whatsapp')} · ${t('orderList')}</button>`
+      : `<p class="pos">✓ ${t('allStocked')}</p>`}
+  </div>`;
+}
+function sendOrderList() {
+  const need = reorderAdvice().filter(a => a.need);
+  const L = [`*${settings.shopName} — Order*`, fmtDate(new Date().toISOString(), false), ''];
+  need.forEach((a, i) => L.push(`${i + 1}. ${a.p.name} — ${a.p.unit === 'pc' ? a.buyQty + ' pcs' : (+a.buyQty.toFixed(1)) + ' kg'}`));
+  openWA('', L.join('\n'));
+}
+
 /* ================= STOCK ================= */
 let stockQ = '';
 function viewStock() {
@@ -704,6 +847,7 @@ function viewStock() {
   $('#view').innerHTML = `
     <div class="row"><input type="search" placeholder="${t('search')}" value="${esc(stockQ)}" oninput="stockQ=this.value;renderStockList()"><button class="btn" style="flex:0 0 auto" onclick="productForm()">${t('addProduct')}</button></div>
     <div class="stat" style="margin-top:10px"><small>${t('stockValue')}</small><b class="ltr">${money(value)}</b></div>
+    ${adviceCard()}
     <div id="stockList" class="card list" style="margin-top:10px"></div>`;
   renderStockList();
 }
@@ -840,7 +984,7 @@ function ledgerForm(custId, type) {
 }
 function saveLedger(custId, type) {
   const a = num($('#lfAmt').value); if (a <= 0) { toast(t('invalid')); return; }
-  const l = { id: uid(), custId, date: new Date().toISOString(), type, amount: a, saleId: null, note: $('#lfNote').value.trim() };
+  const l = { id: uid(), custId, date: new Date().toISOString(), type, amount: a, saleId: null, note: $('#lfNote').value.trim(), device: settings.device || '' };
   ledger.push(l); dbPut('ledger', l); customerView(custId); render(); toast(t('saved'));
 }
 function deleteLedger(lid, custId) {
@@ -891,6 +1035,7 @@ function viewReports() {
   else if (Date.now() - new Date(settings.lastBackup) > 7 * 864e5) banner = `<div class="banner" onclick="go('settings')">💾 ${t('backupOld')}</div>`;
   const per = ['today', 'yesterday', 'days7', 'month', 'all'];
   $('#view').innerHTML = banner + `
+    <button class="btn green block" style="margin-bottom:8px" onclick="closingForm()">🔒 ${t('closeDay')} · ${t('phoneCode')} ${esc(settings.device || '')}</button>
     <div class="chips">${per.map(k => `<button class="chip ${rp.period === k ? 'on' : ''}" onclick="rp.period='${k}';viewReports()">${t(k)}</button>`).join('')}<button class="chip ${rp.period === 'custom' ? 'on' : ''}" onclick="rp.period='custom';viewReports()">📅</button></div>
     ${rp.period === 'custom' ? `<div class="row"><div><label>${t('from')}</label><input type="date" value="${rp.from}" onchange="rp.from=this.value;viewReports()"></div><div><label>${t('to')}</label><input type="date" value="${rp.to}" onchange="rp.to=this.value;viewReports()"></div></div>` : ''}
     <div class="stats">
@@ -908,6 +1053,8 @@ function viewReports() {
     <div class="card list">${top.map(x => `<div class="it"><div class="grow"><b>${esc(x.name)}</b><small><span class="ltr">${x.unit === 'pc' ? (+x.qty.toFixed(2)) + ' pcs' : fmtKg(x.qty)}</span> · ${t('profit')} <span class="ltr">${money(x.prof)}</span></small></div><span class="amt ltr">${money(x.rev)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
     <div class="row" style="justify-content:space-between"><h2 style="flex:1">${t('expenses')}</h2><button class="btn sm" style="flex:0 0 auto" onclick="expenseForm()">${t('addExpense')}</button></div>
     <div class="card list">${E.slice().reverse().map(e => `<div class="it"><div class="grow"><b>${esc(e.desc)}</b><small class="ltr">${fmtDate(e.date)}</small></div><span class="amt ltr">${money(e.amount)}</span><button class="btn sec sm" onclick="deleteExpense('${e.id}')">✕</button></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
+    <h2>🔒 ${t('closings')}</h2>
+    <div class="card list">${closings.filter(inR).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30).map(c => `<div class="it" onclick="showClosing('${c.id}')"><div class="grow"><b>${t('phoneCode')} ${esc(c.device)} · <span class="ltr">${fmtDate(c.date)}</span></b><small>${t('sales')} <span class="ltr">${money(c.sales)}</span> · ${t('counted')} <span class="ltr">${money(c.counted)}</span></small></div><span class="amt ltr ${Math.abs(c.diff) < 1 ? 'pos' : 'neg'}">${c.diff > 0 ? '+' : ''}${money(c.diff)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
     <h2>${t('recentSales')}</h2>
     <div class="card list">${S.slice().reverse().slice(0, 100).map(s => { const c = s.custId ? cust(s.custId) : null; return `<div class="it" onclick="showReceipt('${s.id}')"><div class="grow"><b>#${s.no} ${c ? '· ' + esc(c.name) : ''}</b><small><span class="ltr">${fmtDate(s.date)}</span> · ${s.method === 'khata' ? '📒 ' + t('udhaar') : '💵 ' + t('cash')}</small></div><span class="amt ltr">${money(s.total)}</span></div>`; }).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`;
 }
@@ -919,7 +1066,7 @@ function expenseForm() {
 }
 function saveExpense() {
   const a = num($('#exAmt').value); if (a <= 0) { toast(t('invalid')); return; }
-  const ex = { id: uid(), date: new Date().toISOString(), desc: $('#exDesc').value.trim() || t('expenses'), amount: a };
+  const ex = { id: uid(), date: new Date().toISOString(), desc: $('#exDesc').value.trim() || t('expenses'), amount: a, device: settings.device || '' };
   expenses.push(ex); dbPut('expenses', ex); closeModal(); render(); toast(t('saved'));
 }
 function deleteExpense(id) { if (!confirm(t('sure'))) return; expenses = expenses.filter(e => e.id !== id); dbDel('expenses', id); render(); }
@@ -938,6 +1085,7 @@ function viewSettings() {
       <label>${t('address')}</label><input id="sAddr" value="${esc(settings.address)}">
       <label>${t('phone')}</label><input id="sPhone" type="tel" value="${esc(settings.phone)}">
       <label>${t('footer')}</label><input id="sFoot" value="${esc(settings.footer)}">
+      <label>${t('ownerPhone')}</label><input id="sOwner" type="tel" dir="ltr" value="${esc(settings.ownerPhone || '')}">
       <h2>${t('units')}</h2>
       <div class="row"><div><label>${t('paoG')}</label><input id="sPao" type="number" inputmode="decimal" value="${settings.paoG}"></div><div><label>${t('seerG')}</label><input id="sSeer" type="number" inputmode="decimal" value="${settings.seerG}"></div></div>
       <button class="btn block" style="margin-top:12px" onclick="saveSettings()">${t('save')}</button>
@@ -950,11 +1098,11 @@ function viewSettings() {
     <p class="muted" style="text-align:center;font-size:13px">${t('version')} ${VERSION}</p>`;
 }
 function saveSettings() {
-  Object.assign(settings, { shopName: $('#sName').value.trim() || 'Balochistan Dry Food', address: $('#sAddr').value.trim(), phone: $('#sPhone').value.trim(), footer: $('#sFoot').value.trim(), paoG: num($('#sPao').value) || 250, seerG: num($('#sSeer').value) || 1000 });
+  Object.assign(settings, { shopName: $('#sName').value.trim() || 'Balochistan Dry Food', address: $('#sAddr').value.trim(), phone: $('#sPhone').value.trim(), footer: $('#sFoot').value.trim(), ownerPhone: $('#sOwner').value.trim(), paoG: num($('#sPao').value) || 250, seerG: num($('#sSeer').value) || 1000 });
   dbSettings(); render(); toast(t('saved'));
 }
 async function makeBackup() {
-  const data = { app: 'balochistan-dry-food', version: VERSION, date: new Date().toISOString(), settings, products, customers, ledger, sales, purchases, expenses, counter };
+  const data = { app: 'balochistan-dry-food', version: VERSION, date: new Date().toISOString(), settings, products, customers, ledger, sales, purchases, expenses, closings, counter };
   const name = 'backup-' + ymd(new Date()) + '.json';
   const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
   let done = false;
@@ -979,7 +1127,7 @@ $('#fileIn').addEventListener('change', e => {
       const keepLocal = { lang: settings.lang, device: settings.device, lastBackup: settings.lastBackup };
       settings = Object.assign({}, DEF_SETTINGS, d.settings || {}, keepLocal);
       products = d.products; customers = d.customers || []; ledger = d.ledger || []; sales = d.sales;
-      purchases = d.purchases || []; expenses = d.expenses || []; cart = [];
+      purchases = d.purchases || []; expenses = d.expenses || []; closings = d.closings || []; cart = [];
       saveAll(); render();
       if (CLOUD.on) { toast('☁ …'); uploadAll(false).then(() => toast(t('restored') + ' ☁')).catch(cerr); } else toast(t('restored'));
     } catch (err) { alert('Backup file not valid / بیک اپ فائل درست نہیں'); }
@@ -1008,16 +1156,16 @@ const FIREBASE_CONFIG = {
   appId: "1:116171352139:web:7092312d55e7b29c6285ce"
 };
 const FB_VER = '10.14.1';
-const COLS = ['products', 'customers', 'ledger', 'sales', 'purchases', 'expenses'];
-const HIST_COLS = ['sales', 'purchases', 'expenses'];
+const COLS = ['products', 'customers', 'ledger', 'sales', 'purchases', 'expenses', 'closings'];
+const HIST_COLS = ['sales', 'purchases', 'expenses', 'closings'];
 const HISTORY_DAYS = 400;
-const SHARED_KEYS = ['shopName', 'address', 'phone', 'footer', 'paoG', 'seerG'];
+const SHARED_KEYS = ['shopName', 'address', 'phone', 'footer', 'paoG', 'seerG', 'ownerPhone', 'coverDays', 'warnDays'];
 const CLOUD = { ready: false, on: false, user: null, auth: null, fs: null, m: null, unsubs: [], pendingMap: {}, pending: false, error: null };
 
-function arrOf(col) { return { products, customers, ledger, sales, purchases, expenses }[col]; }
+function arrOf(col) { return { products, customers, ledger, sales, purchases, expenses, closings }[col]; }
 function setArr(col, v) {
   if (col === 'products') products = v; else if (col === 'customers') customers = v; else if (col === 'ledger') ledger = v;
-  else if (col === 'sales') sales = v; else if (col === 'purchases') purchases = v; else if (col === 'expenses') expenses = v;
+  else if (col === 'sales') sales = v; else if (col === 'purchases') purchases = v; else if (col === 'expenses') expenses = v; else if (col === 'closings') closings = v;
 }
 const clean = o => JSON.parse(JSON.stringify(o));
 const cref = (col, id) => CLOUD.m.doc(CLOUD.fs, 'shops', CLOUD.user.uid, col, id);

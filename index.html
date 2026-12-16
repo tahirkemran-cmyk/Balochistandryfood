@@ -122,7 +122,21 @@ const CATALOG = [
   { id: 'cat-sago-dana', name: 'Sago Dana', nameUr: 'ساگو دانہ', sell: 600, paoPrice: 150, buy: 375 },
   { id: 'cat-china-kishmish', name: 'China Kishmish', nameUr: 'چائنہ کشمش', sell: 1200, paoPrice: 300, buy: 900 },
   { id: 'cat-qandahari-kishmish', name: 'Qandahari Kishmish', nameUr: 'قندھاری کشمش', sell: 1200, paoPrice: 300, buy: 870 },
-  { id: 'cat-irani-khajoor', name: 'Irani Khajoor', nameUr: 'ایرانی کھجور', sell: 660, buy: 390 }
+  { id: 'cat-irani-khajoor', name: 'Irani Khajoor', nameUr: 'ایرانی کھجور', sell: 660, buy: 390 },
+  { id: 'cat-akhrot-china-1', name: 'Akhrot China No. 1', nameUr: 'اخروٹ چائنہ نمبر 1', sell: 800, paoPrice: 200, buy: 600 },
+  { id: 'cat-akhrot-china-white', name: 'Akhrot China White', nameUr: 'اخروٹ چائنہ سفید', sell: 600, paoPrice: 150, buy: 550 },
+  { id: 'cat-khopa-dhula', name: 'Khopa Dhula Hua', nameUr: 'کھوپا دھلا ہوا', sell: 1200, paoPrice: 300, buy: 900 },
+  { id: 'cat-mix-dry-fruit-2', name: 'Mix Dry Fruit No. 2', nameUr: 'مکس ڈرائی فروٹ نمبر 2', sell: 1400, paoPrice: 350, buy: 1000 },
+  { id: 'cat-desi-chana-giri', name: 'Desi Giri Chana (Chana Giri)', nameUr: 'دیسی گری چنا', sell: 1000, buy: 700 },
+  { id: 'cat-irani-chana-giri', name: 'Irani Chana Giri', nameUr: 'ایرانی چنا گری', sell: 1200, paoPrice: 300, buy: 800 },
+  { id: 'cat-desi-ghee-patti', name: 'Desi Ghee Wali Patti (Chikki)', nameUr: 'دیسی گھی والی پٹی (چکی)', sell: 1400, buy: 1200 },
+  { id: 'cat-aam-sada-patti', name: 'Aam Sada Patti', nameUr: 'عام سادہ پٹی', sell: 1200, paoPrice: 300, buy: 650 },
+  { id: 'cat-meetha-makhana', name: 'Meetha Makhana', nameUr: 'میٹھا مکھانہ', sell: 320, paoPrice: 80, buy: 200 },
+  { id: 'cat-moong-phali-filter', name: 'Moong Phali Filter Dana', nameUr: 'مونگ پھلی فلٹر دانہ', sell: 1200, paoPrice: 300, buy: 650 },
+  { id: 'cat-misri', name: 'Misri', nameUr: 'مصری', sell: 600, paoPrice: 150, buy: 380 },
+  { id: 'cat-mix-moti-nimko', name: 'Mix Moti Nimko', nameUr: 'مکس موٹی نمکو', sell: 480, buy: 360 },
+  { id: 'cat-bareek-nimko', name: 'Bareek Nimko', nameUr: 'باریک نمکو', sell: 480, buy: 360 },
+  { id: 'cat-daal-chana', name: 'Daal Chana', nameUr: 'دال چنا', sell: 480, buy: 280 }
 ];
 // Old starter items (removed from the shop by catalog version 2)
 const OLD_SEED = [
@@ -249,7 +263,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '1.6.0';
+const VERSION = '1.7.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1067,7 +1081,7 @@ async function cloudStart(u) {
   }, e => console.error(e)));
 }
 // One-time product list update (runs once for the whole shop, from whichever phone is online first).
-const CATALOG_V = 3;
+const CATALOG_V = 4;
 
 function maybeCatalog() {
   if (!CLOUD.on || !CLOUD.sLoaded || !CLOUD.pLoaded || CLOUD.catV >= CATALOG_V || CLOUD.catBusy) return;

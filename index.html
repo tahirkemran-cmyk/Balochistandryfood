@@ -222,6 +222,7 @@ const T = {
     uploadAsk: 'This phone has bills or customers that are not online yet. Add them to the online data?',
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
+    tapForBill: 'tap for the purchase bill',
     deletePurchaseAsk: 'Delete this purchase? The quantity is taken off the stock again.',
     closeDay: 'Close day (cash check)', phoneCode: 'Phone', closings: 'Day closings', since: 'Since', openingCash: 'Cash in drawer at start',
     expected: 'Should be in drawer', countedCash: 'Counted cash in drawer', leftInDrawer: 'Cash left in drawer for next day', sameAsCounted: 'Same as counted',
@@ -275,6 +276,7 @@ const T = {
     uploadAsk: 'اس فون پر کچھ بل یا گاہک ہیں جو ابھی آن لائن نہیں۔ انہیں آن لائن ڈیٹا میں شامل کریں؟',
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
+    tapForBill: 'خریداری کی رسید کے لیے دبائیں',
     deletePurchaseAsk: 'یہ خریداری حذف کریں؟ مقدار اسٹاک سے واپس نکال دی جائے گی۔',
     closeDay: 'دن بند کریں (نقد چیک)', phoneCode: 'فون', closings: 'دن کا حساب', since: 'سے', openingCash: 'شروع میں دراز میں نقد',
     expected: 'دراز میں ہونے چاہئیں', countedCash: 'گنی ہوئی نقد رقم', leftInDrawer: 'اگلے دن کے لیے دراز میں چھوڑی رقم', sameAsCounted: 'گنی ہوئی رقم جتنی',
@@ -293,7 +295,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '1.9.3';
+const VERSION = '1.9.4';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1079,7 +1081,7 @@ function viewReports() {
     <div class="row" style="justify-content:space-between"><h2 style="flex:1">${t('expenses')}</h2><button class="btn sm" style="flex:0 0 auto" onclick="expenseForm()">${t('addExpense')}</button></div>
     <div class="card list">${E.slice().reverse().map(e => `<div class="it"><div class="grow"><b>${esc(e.desc)}</b><small class="ltr">${fmtDate(e.date)}</small></div><span class="amt ltr">${money(e.amount)}</span><button class="btn sec sm" onclick="deleteExpense('${e.id}')">✕</button></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
     <h2>📦 ${t('purchases')}</h2>
-    <div class="card list">${PU.slice().sort((a, b) => b.date.localeCompare(a.date)).map(x => { const pp = prod(x.pid); return `<div class="it"><div class="grow"><b>${esc(pp ? pname(pp) : x.name)}</b><small><span class="ltr">${fmtDate(x.date)}</span> · <span class="ltr">${pp && pp.unit === 'pc' ? x.qty + ' pcs' : fmtKg(x.qty)} × ${money(x.price)}</span>${x.supplier ? ' · ' + esc(x.supplier) : ''}${x.device ? ' · ' + t('phoneCode') + ' ' + esc(x.device) : ''}</small></div><span class="amt ltr">${money(x.total)}</span><button class="btn sec sm" onclick="deletePurchase('${x.id}')">✕</button></div>`; }).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
+    ${purchaseDays(PU)}
     <h2>🔒 ${t('closings')}</h2>
     <div class="card list">${closings.filter(inR).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30).map(c => `<div class="it" onclick="showClosing('${c.id}')"><div class="grow"><b>${t('phoneCode')} ${esc(c.device)} · <span class="ltr">${fmtDate(c.date)}</span></b><small>${t('sales')} <span class="ltr">${money(c.sales)}</span> · ${t('counted')} <span class="ltr">${money(c.counted)}</span></small></div><span class="amt ltr ${Math.abs(c.diff) < 1 ? 'pos' : 'neg'}">${c.diff > 0 ? '+' : ''}${money(c.diff)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
     <h2>${t('recentSales')}</h2>
@@ -1095,6 +1097,36 @@ function saveExpense() {
   const a = num($('#exAmt').value); if (a <= 0) { toast(t('invalid')); return; }
   const ex = { id: uid(), date: new Date().toISOString(), desc: $('#exDesc').value.trim() || t('expenses'), amount: a, device: settings.device || '' };
   expenses.push(ex); dbPut('expenses', ex); closeModal(); render(); toast(t('saved'));
+}
+function purchaseLine(x) {
+  const pp = prod(x.pid);
+  return `<div class="it"><div class="grow"><b>${esc(pp ? pname(pp) : x.name)}</b><small><span class="ltr">${fmtDate(x.date).slice(11)}</span> · <span class="ltr">${pp && pp.unit === 'pc' ? x.qty + ' pcs' : fmtKg(x.qty)} × ${money(x.price)}</span>${x.supplier ? ' · ' + esc(x.supplier) : ''}${x.device ? ' · ' + t('phoneCode') + ' ' + esc(x.device) : ''}</small></div><span class="amt ltr">${money(x.total)}</span><button class="btn sec sm" onclick="event.stopPropagation();deletePurchase('${x.id}')">✕</button></div>`;
+}
+function purchaseDays(list) {
+  if (!list.length) return `<div class="card"><div class="empty">${t('nothing')}</div></div>`;
+  const days = {};
+  list.forEach(x => { const k = ymd(x.date); (days[k] = days[k] || []).push(x); });
+  return Object.keys(days).sort().reverse().map(k => {
+    const items = days[k].sort((a, b) => a.date.localeCompare(b.date));
+    const tot = items.reduce((a, x) => a + x.total, 0);
+    return `<div class="card list">
+      <div class="it" style="cursor:pointer" onclick="purchaseBill('${k}')"><div class="grow"><b>📅 <span class="ltr">${fmtDate(k + 'T12:00', false)}</span></b><small>${items.length} ${t('items')} · ${t('tapForBill')}</small></div><b class="amt ltr">${money(tot)}</b></div>
+      ${items.map(purchaseLine).join('')}</div>`;
+  }).join('');
+}
+function purchaseBillText(day) {
+  const W = 32, items = purchases.filter(x => ymd(x.date) === day).sort((a, b) => a.date.localeCompare(b.date));
+  const lr = (a, b) => { a = String(a); b = String(b); const sp = W - a.length - b.length; return sp > 0 ? a + ' '.repeat(sp) + b : a + '\n' + ' '.repeat(Math.max(W - b.length, 0)) + b; };
+  const L = [settings.shopName, 'Purchases / Khareed  ' + fmtDate(day + 'T12:00', false), '-'.repeat(W)];
+  items.forEach(x => { const pp = prod(x.pid); L.push(x.name + (x.supplier ? ' (' + x.supplier + ')' : '')); L.push(lr('  ' + (pp && pp.unit === 'pc' ? x.qty + ' pcs' : fmtKg(x.qty)) + ' x ' + rnd(x.price), money(x.total))); });
+  L.push('-'.repeat(W), lr('TOTAL', money(items.reduce((a, x) => a + x.total, 0))));
+  return L.join('\n');
+}
+function purchaseBill(day) {
+  openModal(mHead('📦 ' + t('purchases') + ' · ' + fmtDate(day + 'T12:00', false)) + `
+    <div class="receipt">${esc(purchaseBillText(day))}</div>
+    <div class="actions"><button class="btn wa" onclick="openWA(settings.ownerPhone, purchaseBillText('${day}'))">${t('whatsapp')}</button><button class="btn sec" onclick="$('#printArea').textContent=purchaseBillText('${day}');window.print()">🖨 ${t('print')}</button></div>
+    <div class="actions"><button class="btn sec" onclick="closeModal()">${t('close')}</button></div>`);
 }
 function deletePurchase(id) {
   const x = purchases.find(p => p.id === id); if (!x) return;

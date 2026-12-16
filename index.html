@@ -262,6 +262,7 @@ const T = {
     uploadAsk: 'This phone has bills or customers that are not online yet. Add them to the online data?',
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
+    enterCode: 'Enter the code to delete all data:', wrongCode: 'Wrong code. Nothing was deleted.',
     tapForBill: 'tap for the purchase bill', category: 'Category', digital: 'Digital', digitalAll: 'Digital received', bank: 'Bank', notInDrawer: ' — not in the cash drawer', paidHow: 'Paid how?',
     deletePurchaseAsk: 'Delete this purchase? The quantity is taken off the stock again.',
     closeDay: 'Close day (cash check)', phoneCode: 'Phone', closings: 'Day closings', since: 'Since', openingCash: 'Cash in drawer at start',
@@ -316,6 +317,7 @@ const T = {
     uploadAsk: 'اس فون پر کچھ بل یا گاہک ہیں جو ابھی آن لائن نہیں۔ انہیں آن لائن ڈیٹا میں شامل کریں؟',
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
+    enterCode: 'سارا ڈیٹا حذف کرنے کے لیے کوڈ لکھیں:', wrongCode: 'غلط کوڈ۔ کچھ حذف نہیں ہوا۔',
     tapForBill: 'خریداری کی رسید کے لیے دبائیں', category: 'قسم', digital: 'ڈیجیٹل', digitalAll: 'ڈیجیٹل وصول', bank: 'بینک', notInDrawer: ' — دراز میں نہیں', paidHow: 'کیسے ادا کیا؟',
     deletePurchaseAsk: 'یہ خریداری حذف کریں؟ مقدار اسٹاک سے واپس نکال دی جائے گی۔',
     closeDay: 'دن بند کریں (نقد چیک)', phoneCode: 'فون', closings: 'دن کا حساب', since: 'سے', openingCash: 'شروع میں دراز میں نقد',
@@ -335,7 +337,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '2.1.0';
+const VERSION = '2.1.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1276,7 +1278,12 @@ $('#fileIn').addEventListener('change', e => {
   };
   r.readAsText(f);
 });
+const RESET_HASH = '27ed5b43a1c87bdf97934b51528c17cf26f3e34ba4328041da951caad6dcd884'; // SHA-256 of the delete code
+async function sha256(x) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(x)); return [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, '0')).join(''); }
 async function resetAll() {
+  const code = prompt(t('enterCode'));
+  if (code === null) return;
+  if (await sha256(code.trim()) !== RESET_HASH) { alert(t('wrongCode')); return; }
   if (CLOUD.on) {
     if (!confirm(t('resetCloudAsk'))) return;
     try { await CLOUD.m.signOut(CLOUD.auth); await CLOUD.m.terminate(CLOUD.fs); await CLOUD.m.clearIndexedDbPersistence(CLOUD.fs); } catch (e) { console.error(e); }

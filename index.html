@@ -262,7 +262,7 @@ const T = {
     uploadAsk: 'This phone has bills or customers that are not online yet. Add them to the online data?',
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
-    viaBills: 'on bills', viaKhata: 'written in khata', wholeShop: 'Whole shop', onlyPhone: 'Only phone', otherPhones: 'There are also bills from other phones in this period (not counted here)',
+    viaBills: 'on bills', viaKhata: 'written in khata', wholeShop: 'Whole shop',
     enterCode: 'Enter the code to delete all data:', wrongCode: 'Wrong code. Nothing was deleted.',
     tapForBill: 'tap for the purchase bill', category: 'Category', digital: 'Digital', digitalAll: 'Digital received', bank: 'Bank', notInDrawer: ' — not in the cash drawer', paidHow: 'Paid how?',
     deletePurchaseAsk: 'Delete this purchase? The quantity is taken off the stock again.',
@@ -318,7 +318,7 @@ const T = {
     uploadAsk: 'اس فون پر کچھ بل یا گاہک ہیں جو ابھی آن لائن نہیں۔ انہیں آن لائن ڈیٹا میں شامل کریں؟',
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
-    viaBills: 'بلوں پر', viaKhata: 'کھاتے میں لکھا', wholeShop: 'پوری دکان', onlyPhone: 'صرف فون', otherPhones: 'اس دوران دوسرے فونز کے بل بھی ہیں (یہاں شامل نہیں)',
+    viaBills: 'بلوں پر', viaKhata: 'کھاتے میں لکھا', wholeShop: 'پوری دکان',
     enterCode: 'سارا ڈیٹا حذف کرنے کے لیے کوڈ لکھیں:', wrongCode: 'غلط کوڈ۔ کچھ حذف نہیں ہوا۔',
     tapForBill: 'خریداری کی رسید کے لیے دبائیں', category: 'قسم', digital: 'ڈیجیٹل', digitalAll: 'ڈیجیٹل وصول', bank: 'بینک', notInDrawer: ' — دراز میں نہیں', paidHow: 'کیسے ادا کیا؟',
     deletePurchaseAsk: 'یہ خریداری حذف کریں؟ مقدار اسٹاک سے واپس نکال دی جائے گی۔',
@@ -339,7 +339,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '2.2.2';
+const VERSION = '2.2.3';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1471,6 +1471,20 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 
 render();
 cloudInit();
+
+// Auto-update: when the app is opened or comes back to the screen, check for a newer version and reload.
+let _updChecked = 0;
+async function checkUpdate() {
+  if (Date.now() - _updChecked < 60000 || !navigator.onLine) return;
+  _updChecked = Date.now();
+  try {
+    const txt = await (await fetch('index.html?v=' + Date.now(), { cache: 'no-store' })).text();
+    const m = txt.match(/const VERSION = '([^']+)'/);
+    if (m && m[1] !== VERSION && !$('#overlay') && !cart.length) { toast('⬆ ' + m[1]); setTimeout(() => location.reload(), 800); }
+  } catch (e) { /* offline */ }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });
+setTimeout(checkUpdate, 3000);
 </script>
 </body>
 </html>

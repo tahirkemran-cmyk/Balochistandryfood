@@ -262,6 +262,7 @@ const T = {
     uploadAsk: 'This phone has bills or customers that are not online yet. Add them to the online data?',
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
+    wholeShop: 'Whole shop', onlyPhone: 'Only phone', otherPhones: 'There are also bills from other phones in this period (not counted here)',
     enterCode: 'Enter the code to delete all data:', wrongCode: 'Wrong code. Nothing was deleted.',
     tapForBill: 'tap for the purchase bill', category: 'Category', digital: 'Digital', digitalAll: 'Digital received', bank: 'Bank', notInDrawer: ' — not in the cash drawer', paidHow: 'Paid how?',
     deletePurchaseAsk: 'Delete this purchase? The quantity is taken off the stock again.',
@@ -317,6 +318,7 @@ const T = {
     uploadAsk: 'اس فون پر کچھ بل یا گاہک ہیں جو ابھی آن لائن نہیں۔ انہیں آن لائن ڈیٹا میں شامل کریں؟',
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
+    wholeShop: 'پوری دکان', onlyPhone: 'صرف فون', otherPhones: 'اس دوران دوسرے فونز کے بل بھی ہیں (یہاں شامل نہیں)',
     enterCode: 'سارا ڈیٹا حذف کرنے کے لیے کوڈ لکھیں:', wrongCode: 'غلط کوڈ۔ کچھ حذف نہیں ہوا۔',
     tapForBill: 'خریداری کی رسید کے لیے دبائیں', category: 'قسم', digital: 'ڈیجیٹل', digitalAll: 'ڈیجیٹل وصول', bank: 'بینک', notInDrawer: ' — دراز میں نہیں', paidHow: 'کیسے ادا کیا؟',
     deletePurchaseAsk: 'یہ خریداری حذف کریں؟ مقدار اسٹاک سے واپس نکال دی جائے گی۔',
@@ -337,7 +339,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '2.1.1';
+const VERSION = '2.2.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -805,20 +807,26 @@ function deleteSale(id) {
 
 /* ================= DAY CLOSING (cash check) ================= */
 const devOf = x => x.device !== undefined ? x.device : (typeof x.no === 'string' ? x.no.replace(/\d+$/, '') : '');
-function closingCalc() {
-  const dev = settings.device || '';
+// scope '*' = whole shop (all phones, one cash drawer); otherwise one phone code
+const devLabel = d => d === '*' ? t('wholeShop') : t('phoneCode') + ' ' + d;
+const devLabelEn = d => d === '*' ? 'Whole shop' : 'Phone ' + d;
+const toLocalInput = iso => { const d = new Date(iso); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
+function closingCalc(scope, sinceISO) {
+  const dev = scope || '*';
   const mine = closings.filter(c => c.device === dev).sort((a, b) => b.date.localeCompare(a.date));
   const last = mine[0] || null;
-  const since = last ? new Date(last.date) : dayStart(new Date());
+  const since = sinceISO ? new Date(sinceISO) : last ? new Date(last.date) : dayStart(new Date());
   const after = x => new Date(x.date) > since;
-  const S = sales.filter(s => after(s) && devOf(s) === dev);
-  const P = ledger.filter(l => after(l) && l.type === 'payment' && l.device === dev);
-  const E = expenses.filter(e => after(e) && e.device === dev);
+  const mineDev = x => dev === '*' || devOf(x) === dev;
+  const S = sales.filter(s => after(s) && mineDev(s));
+  const P = ledger.filter(l => after(l) && l.type === 'payment' && !l.saleId && mineDev(l));
+  const E = expenses.filter(e => after(e) && mineDev(e));
+  const others = dev === '*' ? [] : [...new Set(sales.filter(s => after(s) && !mineDev(s)).map(s => devOf(s) || '?'))];
   const sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
   const agg = {};
   S.forEach(s => s.items.forEach(i => { agg[i.name] = agg[i.name] || { unit: i.unit, qty: 0, rev: 0 }; agg[i.name].qty += i.qty; agg[i.name].rev += i.total; }));
   return {
-    dev, since: since.toISOString(), last, bills: S.length,
+    dev, since: since.toISOString(), last, bills: S.length, others,
     sales: sum(S, s => s.total), cashSales: sum(S, saleCash), udhaar: sum(S, s => s.udhaar),
     digital: sum(S, saleDigital) + sum(P.filter(l => l.method === 'digital'), l => l.amount),
     discount: sum(S, s => s.discount || 0), profit: sum(S, s => s.profit), collected: sum(P.filter(l => l.method !== 'digital'), l => l.amount), expenses: sum(E, e => e.amount),
@@ -827,10 +835,15 @@ function closingCalc() {
   };
 }
 let cl = null;
-function closingForm() {
-  cl = closingCalc();
-  openModal(mHead('🔒 ' + t('closeDay') + ' · ' + t('phoneCode') + ' ' + cl.dev) + `
-    <p class="muted" style="font-size:14px">${t('since')}: <span class="ltr">${fmtDate(cl.since)}</span></p>
+function closingForm(scope, sinceISO) {
+  if (scope === undefined) scope = settings.closeScope || '*';
+  settings.closeScope = scope; store('settings', settings);
+  cl = closingCalc(scope, sinceISO);
+  const dev = settings.device || '';
+  openModal(mHead('🔒 ' + t('closeDay')) + `
+    <div class="seg"><button class="${scope === '*' ? 'on' : ''}" onclick="closingForm('*')">🏪 ${t('wholeShop')}</button><button class="${scope !== '*' ? 'on' : ''}" onclick="closingForm('${esc(dev)}')">📱 ${t('onlyPhone')} ${esc(dev)}</button></div>
+    <label>${t('since')}</label><input type="datetime-local" value="${toLocalInput(cl.since)}" onchange="if(this.value)closingForm(cl.dev,new Date(this.value).toISOString())">
+    ${cl.others.length ? `<p class="warn" style="font-size:14px">⚠ ${t('otherPhones')}: ${cl.others.map(esc).join(', ')}</p>` : ''}
     <div class="card list">
       <div class="it"><div class="grow">${t('sales')} (${cl.bills} ${t('nSales')})</div><b class="ltr">${money(cl.sales)}</b></div>
       <div class="it"><div class="grow">💵 ${t('cash')}</div><b class="ltr">${money(cl.cashSales)}</b></div>
@@ -842,7 +855,7 @@ function closingForm() {
     </div>
     <label>${t('openingCash')} (Rs)</label><input id="clOpen" type="number" inputmode="decimal" value="${rnd(cl.opening)}" oninput="clUpdate()">
     <div class="preview">${t('expected')}<b class="ltr" id="clExp"></b></div>
-    <label>${t('countedCash')} (Rs)</label><input id="clCount" type="number" inputmode="decimal" autofocus oninput="clUpdate()">
+    <label>${t('countedCash')} (Rs)</label><input id="clCount" type="number" inputmode="decimal" oninput="clUpdate()">
     <div class="preview" id="clDiff">—</div>
     <label>${t('leftInDrawer')} (Rs)</label><input id="clLeft" type="number" inputmode="decimal" placeholder="${t('sameAsCounted')}">
     <label>${t('note')}</label><input id="clNote">
@@ -872,7 +885,7 @@ function saveClosing(send) {
   if (send) openWA(settings.ownerPhone, closingText(c));
 }
 function closingText(c) {
-  const L = [`*${settings.shopName} — Hisaab*`, `Phone ${c.device} · ${fmtDate(c.since)} → ${fmtDate(c.date)}`, '',
+  const L = [`*${settings.shopName} — Hisaab*`, `${devLabelEn(c.device)} · ${fmtDate(c.since)} → ${fmtDate(c.date)}`, '',
     `Bills: ${c.bills}`, `Sales: ${money(c.sales)}`, `  Cash: ${money(c.cashSales)} | Udhaar: ${money(c.udhaar)}`];
   if (c.digital) L.push(`Digital (JazzCash/Easypaisa/Bank): ${money(c.digital)}`);
   if (c.discount) L.push(`  Discount: ${money(c.discount)}`);
@@ -887,7 +900,7 @@ function closingText(c) {
 }
 function showClosing(id) {
   const c = closings.find(x => x.id === id); if (!c) return;
-  openModal(mHead('🔒 ' + t('phoneCode') + ' ' + c.device + ' · ' + fmtDate(c.date)) + `
+  openModal(mHead('🔒 ' + devLabel(c.device) + ' · ' + fmtDate(c.date)) + `
     <div class="receipt">${esc(closingText(c))}</div>
     <div class="actions"><button class="btn wa" onclick="openWA(settings.ownerPhone, closingText(closings.find(x=>x.id==='${c.id}')))">${t('whatsapp')}</button><button class="btn sec" onclick="closeModal()">${t('close')}</button></div>`);
 }
@@ -1137,7 +1150,7 @@ function viewReports() {
   else if (Date.now() - new Date(settings.lastBackup) > 7 * 864e5) banner = `<div class="banner" onclick="go('settings')">💾 ${t('backupOld')}</div>`;
   const per = ['today', 'yesterday', 'days7', 'month', 'all'];
   $('#view').innerHTML = banner + `
-    <button class="btn green block" style="margin-bottom:8px" onclick="closingForm()">🔒 ${t('closeDay')} · ${t('phoneCode')} ${esc(settings.device || '')}</button>
+    <button class="btn green block" style="margin-bottom:8px" onclick="closingForm()">🔒 ${t('closeDay')}</button>
     <div class="chips">${per.map(k => `<button class="chip ${rp.period === k ? 'on' : ''}" onclick="rp.period='${k}';viewReports()">${t(k)}</button>`).join('')}<button class="chip ${rp.period === 'custom' ? 'on' : ''}" onclick="rp.period='custom';viewReports()">📅</button></div>
     ${rp.period === 'custom' ? `<div class="row"><div><label>${t('from')}</label><input type="date" value="${rp.from}" onchange="rp.from=this.value;viewReports()"></div><div><label>${t('to')}</label><input type="date" value="${rp.to}" onchange="rp.to=this.value;viewReports()"></div></div>` : ''}
     <div class="stats">
@@ -1159,7 +1172,7 @@ function viewReports() {
     <h2>📦 ${t('purchases')}</h2>
     ${purchaseDays(PU)}
     <h2>🔒 ${t('closings')}</h2>
-    <div class="card list">${closings.filter(inR).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30).map(c => `<div class="it" onclick="showClosing('${c.id}')"><div class="grow"><b>${t('phoneCode')} ${esc(c.device)} · <span class="ltr">${fmtDate(c.date)}</span></b><small>${t('sales')} <span class="ltr">${money(c.sales)}</span> · ${t('counted')} <span class="ltr">${money(c.counted)}</span></small></div><span class="amt ltr ${Math.abs(c.diff) < 1 ? 'pos' : 'neg'}">${c.diff > 0 ? '+' : ''}${money(c.diff)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
+    <div class="card list">${closings.filter(inR).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30).map(c => `<div class="it" onclick="showClosing('${c.id}')"><div class="grow"><b>${esc(devLabel(c.device))} · <span class="ltr">${fmtDate(c.date)}</span></b><small>${t('sales')} <span class="ltr">${money(c.sales)}</span> · ${t('counted')} <span class="ltr">${money(c.counted)}</span></small></div><span class="amt ltr ${Math.abs(c.diff) < 1 ? 'pos' : 'neg'}">${c.diff > 0 ? '+' : ''}${money(c.diff)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
     <h2>${t('recentSales')}</h2>
     <div class="card list">${S.slice().reverse().slice(0, 100).map(s => { const c = s.custId ? cust(s.custId) : null; return `<div class="it" onclick="showReceipt('${s.id}')"><div class="grow"><b>#${s.no} ${c ? '· ' + esc(c.name) : ''}</b><small><span class="ltr">${fmtDate(s.date)}</span> · ${s.method === 'khata' ? '📒 ' + t('udhaar') : s.method === 'digital' ? '📱 ' + esc(chLabel(s.channel || '')) : '💵 ' + t('cash')}</small></div><span class="amt ltr">${money(s.total)}</span></div>`; }).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`;
 }

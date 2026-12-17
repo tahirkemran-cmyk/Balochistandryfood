@@ -262,6 +262,7 @@ const T = {
     uploadAsk: 'This phone has bills or customers that are not online yet. Add them to the online data?',
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
+    ownerCode: 'Owner code', ownerCodeInfo: 'Needed to open Hisaab and to delete all data. Same code on all phones.', currentCode: 'Current code', newCode: 'New code', repeatCode: 'Repeat new code', changeCode: 'Change code', codeMismatch: 'New code must be at least 4 digits and both entries the same.', lockedInfo: 'Only for the owner. Enter the code.', unlock: 'Open', lock: 'Lock',
     viaBills: 'on bills', viaKhata: 'written in khata', wholeShop: 'Whole shop',
     enterCode: 'Enter the code to delete all data:', wrongCode: 'Wrong code. Nothing was deleted.',
     tapForBill: 'tap for the purchase bill', category: 'Category', digital: 'Digital', digitalAll: 'Digital received', bank: 'Bank', notInDrawer: ' — not in the cash drawer', paidHow: 'Paid how?',
@@ -318,6 +319,7 @@ const T = {
     uploadAsk: 'اس فون پر کچھ بل یا گاہک ہیں جو ابھی آن لائن نہیں۔ انہیں آن لائن ڈیٹا میں شامل کریں؟',
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
+    ownerCode: 'مالک کا کوڈ', ownerCodeInfo: 'حساب کھولنے اور سارا ڈیٹا حذف کرنے کے لیے۔ سب فونز پر ایک ہی کوڈ۔', currentCode: 'موجودہ کوڈ', newCode: 'نیا کوڈ', repeatCode: 'نیا کوڈ دوبارہ', changeCode: 'کوڈ تبدیل کریں', codeMismatch: 'نیا کوڈ کم از کم 4 ہندسے اور دونوں ایک جیسے ہوں۔', lockedInfo: 'صرف مالک کے لیے۔ کوڈ لکھیں۔', unlock: 'کھولیں', lock: 'بند کریں',
     viaBills: 'بلوں پر', viaKhata: 'کھاتے میں لکھا', wholeShop: 'پوری دکان',
     enterCode: 'سارا ڈیٹا حذف کرنے کے لیے کوڈ لکھیں:', wrongCode: 'غلط کوڈ۔ کچھ حذف نہیں ہوا۔',
     tapForBill: 'خریداری کی رسید کے لیے دبائیں', category: 'قسم', digital: 'ڈیجیٹل', digitalAll: 'ڈیجیٹل وصول', bank: 'بینک', notInDrawer: ' — دراز میں نہیں', paidHow: 'کیسے ادا کیا؟',
@@ -339,7 +341,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '2.2.3';
+const VERSION = '2.3.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -423,7 +425,7 @@ function applyLang() {
 function toggleLang() { settings.lang = settings.lang === 'ur' ? 'en' : 'ur'; store('settings', settings); render(); }
 function render() {
   applyLang(); renderNav();
-  ({ sell: viewSell, stock: viewStock, khata: viewKhata, reports: viewReports, settings: viewSettings })[tab]();
+  ({ sell: viewSell, stock: viewStock, khata: viewKhata, reports: viewReportsLocked, settings: viewSettings })[tab]();
   renderBillbar(); renderStatus();
 }
 let rTimer = null;
@@ -1148,7 +1150,7 @@ function viewReports() {
   else if (Date.now() - new Date(settings.lastBackup) > 7 * 864e5) banner = `<div class="banner" onclick="go('settings')">💾 ${t('backupOld')}</div>`;
   const per = ['today', 'yesterday', 'days7', 'month', 'all'];
   $('#view').innerHTML = banner + `
-    <button class="btn green block" style="margin-bottom:8px" onclick="closingForm()">🔒 ${t('closeDay')}</button>
+    <div class="row" style="margin-bottom:8px"><button class="btn green" onclick="closingForm()">🔒 ${t('closeDay')}</button><button class="btn sec" style="flex:0 0 auto" onclick="lockOwner()">🔐 ${t('lock')}</button></div>
     <div class="chips">${per.map(k => `<button class="chip ${rp.period === k ? 'on' : ''}" onclick="rp.period='${k}';viewReports()">${t(k)}</button>`).join('')}<button class="chip ${rp.period === 'custom' ? 'on' : ''}" onclick="rp.period='custom';viewReports()">📅</button></div>
     ${rp.period === 'custom' ? `<div class="row"><div><label>${t('from')}</label><input type="date" value="${rp.from}" onchange="rp.from=this.value;viewReports()"></div><div><label>${t('to')}</label><input type="date" value="${rp.to}" onchange="rp.to=this.value;viewReports()"></div></div>` : ''}
     <div class="stats">
@@ -1248,6 +1250,11 @@ function viewSettings() {
       <p class="muted" style="font-size:14px">${settings.lastBackup ? fmtDate(settings.lastBackup) : t('neverBackup')}</p>
       <div class="actions"><button class="btn green" onclick="makeBackup()">${t('makeBackup')}</button><button class="btn sec" onclick="$('#fileIn').click()">${t('restore')}</button></div>
     </div>
+    <div class="card"><h2 style="margin-top:0">🔐 ${t('ownerCode')}</h2>
+      <p class="muted" style="font-size:14px">${t('ownerCodeInfo')}</p>
+      <label>${t('currentCode')}</label><input id="ocOld" type="password" inputmode="numeric" dir="ltr">
+      <div class="row"><div><label>${t('newCode')}</label><input id="ocNew" type="password" inputmode="numeric" dir="ltr"></div><div><label>${t('repeatCode')}</label><input id="ocNew2" type="password" inputmode="numeric" dir="ltr"></div></div>
+      <button class="btn sec block" style="margin-top:10px" onclick="changeOwnerCode()">${t('changeCode')}</button></div>
     <div class="card"><button class="btn red block" onclick="resetAll()">${t('resetAll')}</button></div>
     <p class="muted" style="text-align:center;font-size:13px">${t('version')} ${VERSION}</p>`;
 }
@@ -1291,10 +1298,36 @@ $('#fileIn').addEventListener('change', e => {
 });
 const RESET_HASH = '27ed5b43a1c87bdf97934b51528c17cf26f3e34ba4328041da951caad6dcd884'; // SHA-256 of the delete code
 async function sha256(x) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(x)); return [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, '0')).join(''); }
+// Owner code: protects Hisaab and deleting all data. Default 0786; can be changed in Settings (synced to all phones).
+const ownerHash = () => settings.ownerHash || RESET_HASH;
+const LOCK_MS = 15 * 60000;
+let ownerUntil = 0;
+const ownerOpen = () => Date.now() < ownerUntil;
+function viewReportsLocked() {
+  if (ownerOpen()) { viewReports(); return; }
+  $('#view').innerHTML = `<div class="card" style="text-align:center;margin-top:30px;padding:24px">
+    <div style="font-size:44px">🔒</div><h2>${t('reports')}</h2><p class="muted">${t('lockedInfo')}</p>
+    <input id="ownPin" type="password" inputmode="numeric" dir="ltr" style="text-align:center;font-size:24px;letter-spacing:8px;max-width:200px" onkeydown="if(event.key==='Enter')unlockOwner()">
+    <button class="btn block" style="margin-top:12px" onclick="unlockOwner()">${t('unlock')}</button></div>`;
+  setTimeout(() => { const i = $('#ownPin'); if (i) i.focus(); }, 50);
+}
+async function unlockOwner() {
+  const v = ($('#ownPin') || {}).value || '';
+  if (await sha256(v.trim()) === ownerHash()) { ownerUntil = Date.now() + LOCK_MS; render(); }
+  else { toast(t('wrongCode')); $('#ownPin').value = ''; }
+}
+function lockOwner() { ownerUntil = 0; render(); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') ownerUntil = 0; });
+async function changeOwnerCode() {
+  const o = $('#ocOld').value.trim(), n = $('#ocNew').value.trim(), n2 = $('#ocNew2').value.trim();
+  if (await sha256(o) !== ownerHash()) { alert(t('wrongCode')); return; }
+  if (n.length < 4 || n !== n2) { alert(t('codeMismatch')); return; }
+  settings.ownerHash = await sha256(n); dbSettings(); render(); toast(t('saved'));
+}
 async function resetAll() {
   const code = prompt(t('enterCode'));
   if (code === null) return;
-  if (await sha256(code.trim()) !== RESET_HASH) { alert(t('wrongCode')); return; }
+  if (await sha256(code.trim()) !== ownerHash()) { alert(t('wrongCode')); return; }
   if (CLOUD.on) {
     if (!confirm(t('resetCloudAsk'))) return;
     try { await CLOUD.m.signOut(CLOUD.auth); await CLOUD.m.terminate(CLOUD.fs); await CLOUD.m.clearIndexedDbPersistence(CLOUD.fs); } catch (e) { console.error(e); }
@@ -1318,7 +1351,7 @@ const FB_VER = '10.14.1';
 const COLS = ['products', 'customers', 'ledger', 'sales', 'purchases', 'expenses', 'closings'];
 const HIST_COLS = ['sales', 'purchases', 'expenses', 'closings'];
 const HISTORY_DAYS = 400;
-const SHARED_KEYS = ['shopName', 'address', 'phone', 'footer', 'paoG', 'seerG', 'ownerPhone', 'coverDays', 'warnDays'];
+const SHARED_KEYS = ['shopName', 'address', 'phone', 'footer', 'paoG', 'seerG', 'ownerPhone', 'coverDays', 'warnDays', 'ownerHash'];
 const CLOUD = { ready: false, on: false, user: null, auth: null, fs: null, m: null, unsubs: [], pendingMap: {}, pending: false, error: null };
 
 function arrOf(col) { return { products, customers, ledger, sales, purchases, expenses, closings }[col]; }

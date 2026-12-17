@@ -339,7 +339,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '2.2.0';
+const VERSION = '2.2.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -835,15 +835,10 @@ function closingCalc(scope, sinceISO) {
   };
 }
 let cl = null;
-function closingForm(scope, sinceISO) {
-  if (scope === undefined) scope = settings.closeScope || '*';
-  settings.closeScope = scope; store('settings', settings);
-  cl = closingCalc(scope, sinceISO);
-  const dev = settings.device || '';
-  openModal(mHead('🔒 ' + t('closeDay')) + `
-    <div class="seg"><button class="${scope === '*' ? 'on' : ''}" onclick="closingForm('*')">🏪 ${t('wholeShop')}</button><button class="${scope !== '*' ? 'on' : ''}" onclick="closingForm('${esc(dev)}')">📱 ${t('onlyPhone')} ${esc(dev)}</button></div>
-    <label>${t('since')}</label><input type="datetime-local" value="${toLocalInput(cl.since)}" onchange="if(this.value)closingForm(cl.dev,new Date(this.value).toISOString())">
-    ${cl.others.length ? `<p class="warn" style="font-size:14px">⚠ ${t('otherPhones')}: ${cl.others.map(esc).join(', ')}</p>` : ''}
+function closingForm(sinceISO) {
+  cl = closingCalc('*', sinceISO);   // always the whole shop (all phones, one cash drawer)
+  openModal(mHead('🔒 ' + t('closeDay') + ' · 🏪 ' + t('wholeShop')) + `
+    <label>${t('since')}</label><input type="datetime-local" value="${toLocalInput(cl.since)}" onchange="if(this.value)closingForm(new Date(this.value).toISOString())">
     <div class="card list">
       <div class="it"><div class="grow">${t('sales')} (${cl.bills} ${t('nSales')})</div><b class="ltr">${money(cl.sales)}</b></div>
       <div class="it"><div class="grow">💵 ${t('cash')}</div><b class="ltr">${money(cl.cashSales)}</b></div>

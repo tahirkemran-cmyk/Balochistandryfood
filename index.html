@@ -262,7 +262,7 @@ const T = {
     uploadAsk: 'This phone has bills or customers that are not online yet. Add them to the online data?',
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
-    ownerCode: 'Owner code', ownerCodeInfo: 'Needed to open Hisaab and to delete all data. Same code on all phones.', currentCode: 'Current code', newCode: 'New code', repeatCode: 'Repeat new code', changeCode: 'Change code', codeMismatch: 'New code must be at least 4 digits and both entries the same.', lockedInfo: 'Only for the owner. Enter the code.', unlock: 'Open', lock: 'Lock',
+    ownerCode: 'Owner code', ownerCodeInfo: 'Needed to open Hisaab and Settings, and to delete all data. Same code on all phones.', currentCode: 'Current code', newCode: 'New code', repeatCode: 'Repeat new code', changeCode: 'Change code', codeMismatch: 'New code must be at least 4 digits and both entries the same.', lockedInfo: 'Only for the owner. Enter the code.', unlock: 'Open', lock: 'Lock',
     viaBills: 'on bills', viaKhata: 'written in khata', wholeShop: 'Whole shop',
     enterCode: 'Enter the code to delete all data:', wrongCode: 'Wrong code. Nothing was deleted.',
     tapForBill: 'tap for the purchase bill', category: 'Category', digital: 'Digital', digitalAll: 'Digital received', bank: 'Bank', notInDrawer: ' — not in the cash drawer', paidHow: 'Paid how?',
@@ -319,7 +319,7 @@ const T = {
     uploadAsk: 'اس فون پر کچھ بل یا گاہک ہیں جو ابھی آن لائن نہیں۔ انہیں آن لائن ڈیٹا میں شامل کریں؟',
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
-    ownerCode: 'مالک کا کوڈ', ownerCodeInfo: 'حساب کھولنے اور سارا ڈیٹا حذف کرنے کے لیے۔ سب فونز پر ایک ہی کوڈ۔', currentCode: 'موجودہ کوڈ', newCode: 'نیا کوڈ', repeatCode: 'نیا کوڈ دوبارہ', changeCode: 'کوڈ تبدیل کریں', codeMismatch: 'نیا کوڈ کم از کم 4 ہندسے اور دونوں ایک جیسے ہوں۔', lockedInfo: 'صرف مالک کے لیے۔ کوڈ لکھیں۔', unlock: 'کھولیں', lock: 'بند کریں',
+    ownerCode: 'مالک کا کوڈ', ownerCodeInfo: 'حساب اور ترتیبات کھولنے اور سارا ڈیٹا حذف کرنے کے لیے۔ سب فونز پر ایک ہی کوڈ۔', currentCode: 'موجودہ کوڈ', newCode: 'نیا کوڈ', repeatCode: 'نیا کوڈ دوبارہ', changeCode: 'کوڈ تبدیل کریں', codeMismatch: 'نیا کوڈ کم از کم 4 ہندسے اور دونوں ایک جیسے ہوں۔', lockedInfo: 'صرف مالک کے لیے۔ کوڈ لکھیں۔', unlock: 'کھولیں', lock: 'بند کریں',
     viaBills: 'بلوں پر', viaKhata: 'کھاتے میں لکھا', wholeShop: 'پوری دکان',
     enterCode: 'سارا ڈیٹا حذف کرنے کے لیے کوڈ لکھیں:', wrongCode: 'غلط کوڈ۔ کچھ حذف نہیں ہوا۔',
     tapForBill: 'خریداری کی رسید کے لیے دبائیں', category: 'قسم', digital: 'ڈیجیٹل', digitalAll: 'ڈیجیٹل وصول', bank: 'بینک', notInDrawer: ' — دراز میں نہیں', paidHow: 'کیسے ادا کیا؟',
@@ -341,7 +341,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '2.3.0';
+const VERSION = '2.3.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -425,7 +425,7 @@ function applyLang() {
 function toggleLang() { settings.lang = settings.lang === 'ur' ? 'en' : 'ur'; store('settings', settings); render(); }
 function render() {
   applyLang(); renderNav();
-  ({ sell: viewSell, stock: viewStock, khata: viewKhata, reports: viewReportsLocked, settings: viewSettings })[tab]();
+  ({ sell: viewSell, stock: viewStock, khata: viewKhata, reports: viewReportsLocked, settings: viewSettingsLocked })[tab]();
   renderBillbar(); renderStatus();
 }
 let rTimer = null;
@@ -1234,6 +1234,7 @@ function viewSettings() {
       <label>${t('language')}</label>
       <div class="seg"><button class="${settings.lang === 'ur' ? 'on' : ''}" onclick="settings.lang='ur';store('settings',settings);render()">اردو</button><button class="${settings.lang === 'en' ? 'on' : ''}" onclick="settings.lang='en';store('settings',settings);render()">English</button></div>
     </div>
+    <button class="btn sec block" style="margin-bottom:10px" onclick="lockOwner()">🔐 ${t('lock')}</button>
     ${cloudCard()}
     ${printerCard()}
     <div class="card"><h2 style="margin-top:0">${t('shopInfo')}</h2>
@@ -1303,10 +1304,11 @@ const ownerHash = () => settings.ownerHash || RESET_HASH;
 const LOCK_MS = 15 * 60000;
 let ownerUntil = 0;
 const ownerOpen = () => Date.now() < ownerUntil;
-function viewReportsLocked() {
-  if (ownerOpen()) { viewReports(); return; }
+function viewReportsLocked() { if (ownerOpen()) viewReports(); else lockScreen('reports'); }
+function viewSettingsLocked() { if (ownerOpen()) viewSettings(); else lockScreen('settings'); }
+function lockScreen(k) {
   $('#view').innerHTML = `<div class="card" style="text-align:center;margin-top:30px;padding:24px">
-    <div style="font-size:44px">🔒</div><h2>${t('reports')}</h2><p class="muted">${t('lockedInfo')}</p>
+    <div style="font-size:44px">🔒</div><h2>${t(k)}</h2><p class="muted">${t('lockedInfo')}</p>
     <input id="ownPin" type="password" inputmode="numeric" dir="ltr" style="text-align:center;font-size:24px;letter-spacing:8px;max-width:200px" onkeydown="if(event.key==='Enter')unlockOwner()">
     <button class="btn block" style="margin-top:12px" onclick="unlockOwner()">${t('unlock')}</button></div>`;
   setTimeout(() => { const i = $('#ownPin'); if (i) i.focus(); }, 50);

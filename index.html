@@ -285,6 +285,7 @@ const T = {
     uploadAsk: 'This phone has bills or customers that are not online yet. Add them to the online data?',
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
+    listening: 'Listening… speak now, it stops by itself after a short pause', micHelp: 'Allow the microphone: tap the lock next to the address (or the app settings) → Microphone → Allow.', voiceBlocked: 'Speech is blocked here. On iPhone open the app in Safari instead of from the home screen, or use the keyboard microphone in the text box.', noSpeech: 'Nothing heard. Tap Speak and talk a bit louder or closer.', noMic: 'No microphone found or it is used by another app.', voiceNet: 'Speech needs internet.', voiceLangNo: 'This language is not available for speech on this phone. Try the other language button.', kbMic: '(tip: the microphone on your keyboard also works here)',
     voiceBill: 'Voice bill', voiceHint: 'Tap the microphone and say e.g. "aadha kilo kaghazi badam aur ek pao kaju sada"', speak: 'Speak', stop: 'Stop', voiceOrType: 'Or type it:', noVoice: 'Speech is not supported in this browser. You can type instead.', micDenied: 'Microphone not allowed', notUnderstood: 'Not understood',
     target: 'Daily target', targetPeriod: 'Target', grossProfit: 'Gross profit', afterFixed: 'Profit after fixed costs', fixedPerDay: 'Fixed costs per day', targetNet: 'Own target', avgMargin: 'avg margin', noFixed: 'Fill in the monthly costs (rent, electricity, staff) below in Hisaab to see your daily target.', monthlyCosts: 'Monthly costs', perMonthShort: 'month', fixedCosts: 'Fixed costs per month', fixedInfo: 'Rent, electricity, staff salaries… Do not also enter these as daily expenses.', addCost: 'Add cost', workDays: 'Shop open days per month', targetNetMonth: 'Extra profit wanted per month (optional)', perMonth: 'Fixed costs per month', needPerDay: 'Needed per day',
     ownerCode: 'Owner code', ownerCodeInfo: 'Needed to open Hisaab and Settings, and to delete all data. Same code on all phones.', currentCode: 'Current code', newCode: 'New code', repeatCode: 'Repeat new code', changeCode: 'Change code', codeMismatch: 'New code must be at least 4 digits and both entries the same.', lockedInfo: 'Only for the owner. Enter the code.', unlock: 'Open', lock: 'Lock',
@@ -344,6 +345,7 @@ const T = {
     uploadAsk: 'اس فون پر کچھ بل یا گاہک ہیں جو ابھی آن لائن نہیں۔ انہیں آن لائن ڈیٹا میں شامل کریں؟',
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
+    listening: 'سن رہا ہے… اب بولیں، تھوڑا رکنے پر خود بند ہو جائے گا', micHelp: 'مائیک کی اجازت دیں: ایڈریس کے ساتھ تالے کا نشان (یا ایپ کی ترتیبات) ← مائیکروفون ← اجازت۔', voiceBlocked: 'یہاں آواز بند ہے۔ آئی فون پر ایپ سفاری میں کھولیں، یا لکھنے کے خانے میں کی بورڈ کا مائیک استعمال کریں۔', noSpeech: 'کچھ سنائی نہیں دیا۔ دوبارہ دبائیں اور ذرا اونچا بولیں۔', noMic: 'مائیک نہیں ملا یا کوئی اور ایپ استعمال کر رہی ہے۔', voiceNet: 'آواز کے لیے انٹرنیٹ ضروری ہے۔', voiceLangNo: 'اس فون پر یہ زبان دستیاب نہیں۔ دوسری زبان کا بٹن آزمائیں۔', kbMic: '(کی بورڈ کا مائیک بھی یہاں چلتا ہے)',
     voiceBill: 'بول کر بل', voiceHint: 'مائیک دبائیں اور بولیں مثلاً "آدھا کلو کاغذی بادام اور ایک پاؤ کاجو سادہ"', speak: 'بولیں', stop: 'رکیں', voiceOrType: 'یا لکھیں:', noVoice: 'اس براؤزر میں آواز کی سہولت نہیں۔ آپ لکھ سکتے ہیں۔', micDenied: 'مائیک کی اجازت نہیں', notUnderstood: 'سمجھ نہیں آیا',
     target: 'روزانہ ہدف', targetPeriod: 'ہدف', grossProfit: 'مجموعی منافع', afterFixed: 'مقررہ اخراجات کے بعد منافع', fixedPerDay: 'روزانہ مقررہ خرچ', targetNet: 'اپنا ہدف', avgMargin: 'اوسط منافع', noFixed: 'روزانہ ہدف دیکھنے کے لیے نیچے حساب میں ماہانہ اخراجات (کرایہ، بجلی، عملہ) لکھیں۔', monthlyCosts: 'ماہانہ اخراجات', perMonthShort: 'مہینہ', fixedCosts: 'ماہانہ مقررہ اخراجات', fixedInfo: 'کرایہ، بجلی، عملے کی تنخواہ… انہیں روزانہ خرچے میں دوبارہ نہ لکھیں۔', addCost: 'خرچ شامل کریں', workDays: 'مہینے میں دکان کھلنے کے دن', targetNetMonth: 'ماہانہ اضافی منافع کا ہدف (اختیاری)', perMonth: 'ماہانہ مقررہ اخراجات', needPerDay: 'روزانہ ضرورت',
     ownerCode: 'مالک کا کوڈ', ownerCodeInfo: 'حساب اور ترتیبات کھولنے اور سارا ڈیٹا حذف کرنے کے لیے۔ سب فونز پر ایک ہی کوڈ۔', currentCode: 'موجودہ کوڈ', newCode: 'نیا کوڈ', repeatCode: 'نیا کوڈ دوبارہ', changeCode: 'کوڈ تبدیل کریں', codeMismatch: 'نیا کوڈ کم از کم 4 ہندسے اور دونوں ایک جیسے ہوں۔', lockedInfo: 'صرف مالک کے لیے۔ کوڈ لکھیں۔', unlock: 'کھولیں', lock: 'بند کریں',
@@ -368,7 +370,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '2.6.0';
+const VERSION = '2.6.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -681,35 +683,57 @@ function voiceStart() {
     <div class="seg"><button class="${lang === 'ur-PK' ? 'on' : ''}" onclick="settings.voiceLang='ur-PK';store('settings',settings);voiceStart()">اردو</button><button class="${lang === 'en-IN' ? 'on' : ''}" onclick="settings.voiceLang='en-IN';store('settings',settings);voiceStart()">Roman / English</button></div>
     <div class="preview" id="vLive" style="min-height:70px">${t('voiceHint')}</div>
     <div class="actions"><button class="btn green" id="vMic" onclick="voiceListen()">🎤 ${t('speak')}</button></div>
-    <label>${t('voiceOrType')}</label>
+    <label>${t('voiceOrType')} <small class="muted">${t('kbMic')}</small></label>
     <div class="row"><input id="vTxt" placeholder="aadha kilo kaghazi badam aur ek pao kaju sada" onkeydown="if(event.key==='Enter')voiceParse(this.value)"><button class="btn sec" style="flex:0 0 auto" onclick="voiceParse($('#vTxt').value)">✓</button></div>
     <div id="vOut"></div>`);
   if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) { $('#vMic').disabled = true; $('#vLive').textContent = t('noVoice'); }
 }
-function voiceListen() {
+let vMicOk = false;
+function vStatus(html, cls) { const el = $('#vLive'); if (el) { el.innerHTML = html; el.className = 'preview' + (cls ? ' ' + cls : ''); } }
+async function voiceListen() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { toast(t('noVoice')); return; }
-  if (vRec) { try { vRec.stop(); } catch (e) {} return; }
-  vRec = new SR();
-  vRec.lang = settings.voiceLang || 'ur-PK';
-  vRec.interimResults = true; vRec.continuous = true; vRec.maxAlternatives = 1;
-  let finalText = '';
-  $('#vMic').textContent = '⏹ ' + t('stop'); $('#vMic').classList.replace('green', 'red');
-  $('#vLive').innerHTML = '🎙️ …';
-  vRec.onresult = e => {
-    let interim = '';
+  if (!SR) { vStatus('⚠ ' + t('noVoice')); return; }
+  if (vRec) { try { vRec.stop(); } catch (e) { vRec = null; } return; }
+  // ask for the microphone first, so a refusal is clear
+  if (!vMicOk && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(tr => tr.stop()); vMicOk = true; }
+    catch (e) { vStatus('⚠ ' + t('micDenied') + '<br><small>' + t('micHelp') + '</small>'); return; }
+  }
+  const rec = new SR();
+  rec.lang = settings.voiceLang || 'ur-PK';
+  rec.interimResults = true;
+  rec.continuous = false;          // one sentence; stops by itself after a short pause (most reliable on phones)
+  rec.maxAlternatives = 1;
+  let finalText = '', lastInterim = '', gotAny = false;
+  const prevText = (($('#vTxt') || {}).value || '').trim();   // tapping again adds to what was said before
+  vRec = rec;
+  const btn = $('#vMic'); if (btn) { btn.textContent = '⏹ ' + t('stop'); btn.classList.replace('green', 'red'); }
+  vStatus('🎙️ ' + t('listening'));
+  rec.onresult = e => {
+    gotAny = true; let interim = '';
     for (let i = e.resultIndex; i < e.results.length; i++) {
-      if (e.results[i].isFinal) finalText += ' ' + e.results[i][0].transcript; else interim += e.results[i][0].transcript;
+      const tr = e.results[i][0].transcript;
+      if (e.results[i].isFinal) finalText += ' ' + tr; else interim += tr;
     }
-    const el = $('#vLive'); if (el) el.textContent = (finalText + ' ' + interim).trim();
+    lastInterim = interim;
+    vStatus(esc((finalText + ' ' + interim).trim()) || '🎙️ …');
   };
-  vRec.onerror = e => { toast('⚠ ' + (e.error === 'not-allowed' ? t('micDenied') : e.error)); };
-  vRec.onend = () => {
-    vRec = null;
+  rec.onerror = e => {
+    const msg = { 'not-allowed': t('micDenied') + '<br><small>' + t('micHelp') + '</small>', 'service-not-allowed': t('voiceBlocked'),
+      'no-speech': t('noSpeech'), 'audio-capture': t('noMic'), 'network': t('voiceNet'), 'language-not-supported': t('voiceLangNo') }[e.error] || e.error;
+    vStatus('⚠ ' + msg); gotAny = gotAny || false; rec._err = true;
+  };
+  rec.onend = () => {
+    if (vRec === rec) vRec = null;
     const b = $('#vMic'); if (b) { b.textContent = '🎤 ' + t('speak'); b.classList.replace('red', 'green'); }
-    if (finalText.trim()) { const i = $('#vTxt'); if (i) i.value = finalText.trim(); voiceParse(finalText); }
+    const said = (finalText.trim() || lastInterim.trim());   // keep what was heard even if Stop came before "final"
+    if (said) {
+      const full = (prevText ? prevText + ' aur ' : '') + said;
+      const i = $('#vTxt'); if (i) i.value = full;
+      vStatus(esc(said)); voiceParse(full);
+    } else if (!rec._err) vStatus('⚠ ' + t('noSpeech'));
   };
-  vRec.start();
+  try { rec.start(); } catch (e) { vRec = null; vStatus('⚠ ' + esc(e.message || e)); if (btn) { btn.textContent = '🎤 ' + t('speak'); btn.classList.replace('red', 'green'); } }
 }
 function voiceParse(text) {
   vText = text || ''; vRes = parseVoice(vText);

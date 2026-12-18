@@ -285,6 +285,7 @@ const T = {
     uploadAsk: 'This phone has bills or customers that are not online yet. Add them to the online data?',
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
+    voiceBill: 'Voice bill', voiceHint: 'Tap the microphone and say e.g. "aadha kilo kaghazi badam aur ek pao kaju sada"', speak: 'Speak', stop: 'Stop', voiceOrType: 'Or type it:', noVoice: 'Speech is not supported in this browser. You can type instead.', micDenied: 'Microphone not allowed', notUnderstood: 'Not understood',
     target: 'Daily target', targetPeriod: 'Target', grossProfit: 'Gross profit', afterFixed: 'Profit after fixed costs', fixedPerDay: 'Fixed costs per day', targetNet: 'Own target', avgMargin: 'avg margin', noFixed: 'Fill in the monthly costs (rent, electricity, staff) below in Hisaab to see your daily target.', monthlyCosts: 'Monthly costs', perMonthShort: 'month', fixedCosts: 'Fixed costs per month', fixedInfo: 'Rent, electricity, staff salaries… Do not also enter these as daily expenses.', addCost: 'Add cost', workDays: 'Shop open days per month', targetNetMonth: 'Extra profit wanted per month (optional)', perMonth: 'Fixed costs per month', needPerDay: 'Needed per day',
     ownerCode: 'Owner code', ownerCodeInfo: 'Needed to open Hisaab and Settings, and to delete all data. Same code on all phones.', currentCode: 'Current code', newCode: 'New code', repeatCode: 'Repeat new code', changeCode: 'Change code', codeMismatch: 'New code must be at least 4 digits and both entries the same.', lockedInfo: 'Only for the owner. Enter the code.', unlock: 'Open', lock: 'Lock',
     viaBills: 'on bills', viaKhata: 'written in khata', wholeShop: 'Whole shop',
@@ -343,6 +344,7 @@ const T = {
     uploadAsk: 'اس فون پر کچھ بل یا گاہک ہیں جو ابھی آن لائن نہیں۔ انہیں آن لائن ڈیٹا میں شامل کریں؟',
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
+    voiceBill: 'بول کر بل', voiceHint: 'مائیک دبائیں اور بولیں مثلاً "آدھا کلو کاغذی بادام اور ایک پاؤ کاجو سادہ"', speak: 'بولیں', stop: 'رکیں', voiceOrType: 'یا لکھیں:', noVoice: 'اس براؤزر میں آواز کی سہولت نہیں۔ آپ لکھ سکتے ہیں۔', micDenied: 'مائیک کی اجازت نہیں', notUnderstood: 'سمجھ نہیں آیا',
     target: 'روزانہ ہدف', targetPeriod: 'ہدف', grossProfit: 'مجموعی منافع', afterFixed: 'مقررہ اخراجات کے بعد منافع', fixedPerDay: 'روزانہ مقررہ خرچ', targetNet: 'اپنا ہدف', avgMargin: 'اوسط منافع', noFixed: 'روزانہ ہدف دیکھنے کے لیے نیچے حساب میں ماہانہ اخراجات (کرایہ، بجلی، عملہ) لکھیں۔', monthlyCosts: 'ماہانہ اخراجات', perMonthShort: 'مہینہ', fixedCosts: 'ماہانہ مقررہ اخراجات', fixedInfo: 'کرایہ، بجلی، عملے کی تنخواہ… انہیں روزانہ خرچے میں دوبارہ نہ لکھیں۔', addCost: 'خرچ شامل کریں', workDays: 'مہینے میں دکان کھلنے کے دن', targetNetMonth: 'ماہانہ اضافی منافع کا ہدف (اختیاری)', perMonth: 'ماہانہ مقررہ اخراجات', needPerDay: 'روزانہ ضرورت',
     ownerCode: 'مالک کا کوڈ', ownerCodeInfo: 'حساب اور ترتیبات کھولنے اور سارا ڈیٹا حذف کرنے کے لیے۔ سب فونز پر ایک ہی کوڈ۔', currentCode: 'موجودہ کوڈ', newCode: 'نیا کوڈ', repeatCode: 'نیا کوڈ دوبارہ', changeCode: 'کوڈ تبدیل کریں', codeMismatch: 'نیا کوڈ کم از کم 4 ہندسے اور دونوں ایک جیسے ہوں۔', lockedInfo: 'صرف مالک کے لیے۔ کوڈ لکھیں۔', unlock: 'کھولیں', lock: 'بند کریں',
     viaBills: 'بلوں پر', viaKhata: 'کھاتے میں لکھا', wholeShop: 'پوری دکان',
@@ -366,7 +368,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '2.5.2';
+const VERSION = '2.6.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -484,7 +486,7 @@ function renderBillbar() {
 let sellQ = '';
 let sellCat = 'all';
 function viewSell() {
-  $('#view').innerHTML = `<input id="q" type="search" placeholder="🔍 ${t('search')}" value="${esc(sellQ)}" oninput="sellQ=this.value;renderGrid()"><div id="cats" class="cats"></div><div id="grid" class="grid"></div>`;
+  $('#view').innerHTML = `<div class="row"><input id="q" type="search" placeholder="🔍 ${t('search')}" value="${esc(sellQ)}" oninput="sellQ=this.value;renderGrid()"><button class="btn green" style="flex:0 0 auto;font-size:20px" onclick="voiceStart()" title="${t('voiceBill')}">🎤</button></div><div id="cats" class="cats"></div><div id="grid" class="grid"></div>`;
   renderGrid();
 }
 function renderCats() {
@@ -579,6 +581,160 @@ function smPreview() {
   if (!c) { el.innerHTML = '<span class="muted">—</span>'; return; }
   el.innerHTML = `<span class="ltr">${esc(c.label)}</span><b class="ltr">${money(c.total)}</b>` + (c.qty > p.stock ? `<small class="neg">⚠ ${t('notEnough')}</small>` : '');
 }
+/* ================= VOICE BILL ================= */
+// Speak e.g. "aadha kilo kaghazi badam aur ek pao kaju sada aur do sau rupay ka popcorn"
+const VNUM = {
+  // Roman Urdu / English
+  ek: 1, aik: 1, one: 1, do: 2, two: 2, teen: 3, three: 3, char: 4, chaar: 4, four: 4, panch: 5, paanch: 5, five: 5,
+  chhe: 6, chay: 6, che: 6, six: 6, saat: 7, sat: 7, seven: 7, aath: 8, ath: 8, eight: 8, nau: 9, nine: 9, das: 10, dus: 10, ten: 10,
+  gyarah: 11, barah: 12, baara: 12, pandrah: 15, bees: 20, twenty: 20, pachees: 25, tees: 30, thirty: 30, chalees: 40, forty: 40, pachas: 50, pachaas: 50, fifty: 50,
+  // Urdu script
+  'ایک': 1, 'دو': 2, 'تین': 3, 'چار': 4, 'پانچ': 5, 'چھ': 6, 'سات': 7, 'آٹھ': 8, 'نو': 9, 'دس': 10, 'گیارہ': 11, 'بارہ': 12, 'پندرہ': 15,
+  'بیس': 20, 'پچیس': 25, 'تیس': 30, 'چالیس': 40, 'پچاس': 50
+};
+const VFRAC = { half: 0.5, aadha: 0.5, adha: 0.5, aadhi: 0.5, adhi: 0.5, 'آدھا': 0.5, 'آدھی': 0.5, 'آدھے': 0.5, quarter: 0.25, dedh: 1.5, derh: 1.5, 'ڈیڑھ': 1.5, dhai: 2.5, dhaai: 2.5, dhaee: 2.5, 'ڈھائی': 2.5 };
+const VMUL = { sau: 100, so: 100, hundred: 100, 'سو': 100, hazar: 1000, hazaar: 1000, thousand: 1000, 'ہزار': 1000 };
+const VMOD = { sawa: 0.25, 'سوا': 0.25, paune: -0.25, pone: -0.25, 'پونے': -0.25 };
+const VUNIT = {
+  kilo: 'kg', kg: 'kg', kilogram: 'kg', kilos: 'kg', killo: 'kg', 'کلو': 'kg', 'کلوگرام': 'kg',
+  pao: 'pao', pau: 'pao', pav: 'pao', paav: 'pao', paw: 'pao', pow: 'pao', 'پاؤ': 'pao', 'پاو': 'pao',
+  seer: 'seer', ser: 'seer', 'سیر': 'seer',
+  gram: 'g', grams: 'g', gm: 'g', g: 'g', 'گرام': 'g',
+  rupay: 'rs', rupaye: 'rs', rupee: 'rs', rupees: 'rs', rs: 'rs', rupiya: 'rs', 'روپے': 'rs', 'روپیہ': 'rs', 'روپئے': 'rs',
+  packet: 'pc', packets: 'pc', pkt: 'pc', piece: 'pc', pieces: 'pc', dabba: 'pc', 'پیکٹ': 'pc', 'عدد': 'pc', 'ڈبہ': 'pc'
+};
+const VSYN = { cashew: 'kaju', cashews: 'kaju', almond: 'badam', almonds: 'badam', walnut: 'akhrot', walnuts: 'akhrot', dates: 'khajoor', date: 'khajoor',
+  raisin: 'kishmish', raisins: 'kishmish', pistachio: 'pista', pistachios: 'pista', apricot: 'khubani', apricots: 'khubani', coconut: 'khopra', pumpkin: 'pumpkin', sugar: 'misri' };
+const VFILL = new Set(['ka', 'ki', 'ke', 'kay', 'wala', 'wali', 'wale', 'dena', 'de', 'do_', 'dedo', 'chahiye', 'chahye', 'please', 'of', 'the', 'a', 'and', 'bhai', 'jee', 'ji',
+  'کا', 'کی', 'کے', 'والا', 'والی', 'دینا', 'دے', 'دیں', 'چاہیے', 'بھائی', 'جی']);
+const vNorm = x => String(x || '').toLowerCase()
+  .replace(/[\u064B-\u0652\u0670]/g, '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ه/g, 'ہ').replace(/ۀ/g, 'ہ')
+  .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+  .replace(/[()\[\],.،؟?!]/g, ' ').replace(/(\d)\s*(kg|g|rs)\b/g, '$1 $2').replace(/\s+/g, ' ').trim();
+function lev(a, b) {
+  if (a === b) return 0; if (!a.length) return b.length; if (!b.length) return a.length;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+const tokSim = (a, b) => { if (a === b) return 1; const m = Math.max(a.length, b.length); return m ? 1 - lev(a, b) / m : 0; };
+function matchProduct(words) {
+  if (!words.length) return null;
+  let best = null;
+  products.forEach(p => {
+    [p.name, p.nameUr].filter(Boolean).forEach(n => {
+      const pt = vNorm(n).split(' ').filter(Boolean);
+      const bestFor = (x, list) => Math.max(0, ...list.map(y => tokSim(x, y)));
+      const cover = pt.reduce((a, x) => a + bestFor(x, words), 0) / pt.length;     // how much of the product name was said
+      const prec = words.reduce((a, x) => a + bestFor(x, pt), 0) / words.length;   // how much of what was said fits this product
+      const score = cover * 0.6 + prec * 0.4;
+      if (!best || score > best.score) best = { p, score };
+    });
+  });
+  return best && best.score >= 0.55 ? best : null;
+}
+function parseVoice(text) {
+  const segs = vNorm(text).split(/\s+(?:aur|or|and|phir|fir|then|اور|پھر)\s+|\s*;\s*/).filter(s => s.trim());
+  return segs.map(seg => {
+    const w = seg.split(' ');
+    let n = null, unit = null, mod = 0, rest = [], kaSeen = false;
+    const setNum = v => { n = (n !== null && n >= 100 && v < 100) ? n + v : v; };
+    for (let i = 0; i < w.length; i++) {
+      const x = w[i], prev = w[i - 1], next = w[i + 1];
+      if (/^\d+(\.\d+)?$/.test(x)) { setNum(parseFloat(x)); continue; }
+      if (VMOD[x] !== undefined) { mod = VMOD[x]; continue; }
+      if (VFRAC[x] !== undefined) { n = (n !== null && n >= 100) ? n : VFRAC[x]; continue; }
+      // "do" also means "give" ("de do", or at the end of a sentence)
+      if ((x === 'do' || x === 'دو') && (next === undefined || prev === 'de' || prev === 'دے' || prev === 'dena')) continue;
+      if (VNUM[x] !== undefined) { setNum(VNUM[x]); continue; }
+      if (VMUL[x] !== undefined) { n = (n === null ? 1 : n) * VMUL[x]; continue; }
+      if (VUNIT[x]) { unit = VUNIT[x]; continue; }
+      if (['ka', 'ki', 'ke', 'kay', 'کا', 'کی', 'کے'].includes(x)) kaSeen = true;
+      if (VFILL.has(x)) continue;
+      rest.push(VSYN[x] || x);
+    }
+    if (mod) n = (n === null ? 1 : n) + mod;
+    const m = matchProduct(rest);
+    if (!m) return { seg, ok: false };
+    const p = m.p;
+    if (n === null) n = 1;
+    if (!unit) unit = p.unit === 'pc' ? 'pc' : (kaSeen && n >= 50 ? 'rs' : (n >= 50 ? 'g' : 'kg'));
+    if (p.unit === 'pc' && unit !== 'rs') unit = 'pc';
+    if (p.unit !== 'pc' && unit === 'pc') unit = 'kg';
+    return { seg, ok: true, pid: p.id, unit, val: n, score: m.score };
+  });
+}
+function voiceLine(r) {
+  const p = prod(r.pid); if (!p || !(p.sell > 0)) return null;
+  const old = sm; sm = { pid: r.pid, unit: r.unit, val: String(r.val) }; const c = smCalc(); sm = old;
+  return c;
+}
+let vRes = [], vRec = null, vText = '';
+function voiceStart() {
+  vText = ''; vRes = [];
+  const lang = settings.voiceLang || 'ur-PK';
+  openModal(mHead('🎤 ' + t('voiceBill')) + `
+    <div class="seg"><button class="${lang === 'ur-PK' ? 'on' : ''}" onclick="settings.voiceLang='ur-PK';store('settings',settings);voiceStart()">اردو</button><button class="${lang === 'en-IN' ? 'on' : ''}" onclick="settings.voiceLang='en-IN';store('settings',settings);voiceStart()">Roman / English</button></div>
+    <div class="preview" id="vLive" style="min-height:70px">${t('voiceHint')}</div>
+    <div class="actions"><button class="btn green" id="vMic" onclick="voiceListen()">🎤 ${t('speak')}</button></div>
+    <label>${t('voiceOrType')}</label>
+    <div class="row"><input id="vTxt" placeholder="aadha kilo kaghazi badam aur ek pao kaju sada" onkeydown="if(event.key==='Enter')voiceParse(this.value)"><button class="btn sec" style="flex:0 0 auto" onclick="voiceParse($('#vTxt').value)">✓</button></div>
+    <div id="vOut"></div>`);
+  if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) { $('#vMic').disabled = true; $('#vLive').textContent = t('noVoice'); }
+}
+function voiceListen() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast(t('noVoice')); return; }
+  if (vRec) { try { vRec.stop(); } catch (e) {} return; }
+  vRec = new SR();
+  vRec.lang = settings.voiceLang || 'ur-PK';
+  vRec.interimResults = true; vRec.continuous = true; vRec.maxAlternatives = 1;
+  let finalText = '';
+  $('#vMic').textContent = '⏹ ' + t('stop'); $('#vMic').classList.replace('green', 'red');
+  $('#vLive').innerHTML = '🎙️ …';
+  vRec.onresult = e => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) finalText += ' ' + e.results[i][0].transcript; else interim += e.results[i][0].transcript;
+    }
+    const el = $('#vLive'); if (el) el.textContent = (finalText + ' ' + interim).trim();
+  };
+  vRec.onerror = e => { toast('⚠ ' + (e.error === 'not-allowed' ? t('micDenied') : e.error)); };
+  vRec.onend = () => {
+    vRec = null;
+    const b = $('#vMic'); if (b) { b.textContent = '🎤 ' + t('speak'); b.classList.replace('red', 'green'); }
+    if (finalText.trim()) { const i = $('#vTxt'); if (i) i.value = finalText.trim(); voiceParse(finalText); }
+  };
+  vRec.start();
+}
+function voiceParse(text) {
+  vText = text || ''; vRes = parseVoice(vText);
+  const rows = vRes.map((r, i) => {
+    if (!r.ok) return `<div class="it"><div class="grow"><b class="neg">❓ ${t('notUnderstood')}</b><small>${esc(r.seg)}</small></div></div>`;
+    const p = prod(r.pid), c = voiceLine(r);
+    if (!c) return `<div class="it"><div class="grow"><b>${esc(pname(p))}</b><small class="warn">${t('noPrice')}</small></div></div>`;
+    return `<div class="it"><input type="checkbox" checked data-i="${i}" class="vChk" style="width:22px;height:22px;flex:0 0 auto"><div class="grow"><b>${esc(pname(p))}</b><small class="ltr">${esc(c.label)} · "${esc(r.seg)}"</small></div><b class="amt ltr">${money(c.total)}</b></div>`;
+  }).join('');
+  const okN = vRes.filter(r => r.ok && voiceLine(r)).length;
+  $('#vOut').innerHTML = `<div class="card list" style="margin-top:10px">${rows || `<div class="empty">${t('nothing')}</div>`}</div>
+    ${okN ? `<button class="btn green block" onclick="voiceAdd()">✓ ${t('addToBill')} (${okN})</button>` : ''}`;
+}
+function voiceAdd() {
+  let n = 0;
+  document.querySelectorAll('.vChk').forEach(ch => {
+    if (!ch.checked) return;
+    const r = vRes[+ch.dataset.i], p = prod(r.pid), c = voiceLine(r); if (!c) return;
+    cart.push({ id: uid(), pid: p.id, name: p.name, nameUr: p.nameUr, unit: p.unit, qty: c.qty, label: c.label, labelEn: c.labelEn, rate: c.rate || '', price: p.sell, buy: p.buy || 0, total: c.total });
+    n++;
+  });
+  store('cart', cart); closeModal(); renderBillbar(); toast('✓ ' + n + ' ' + t('items'));
+  if (n) openBill();
+}
+
 function smAdd() {
   const c = smCalc(); if (!c) { toast(t('invalid')); return; }
   const p = prod(sm.pid);

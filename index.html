@@ -167,7 +167,22 @@ const CATALOG = [
   { id: 'cat-haldi-powder', name: 'Haldi Powder', nameUr: 'ہلدی پاؤڈر', sell: 800, buy: 500 },
   { id: 'cat-mirch-powder', name: 'Mirch Powder', nameUr: 'مرچ پاؤڈر', sell: 800, buy: 500 },
   { id: 'cat-dhania-powder', name: 'Dhania Powder', nameUr: 'دھنیا پاؤڈر', sell: 800, buy: 500 },
-  { id: 'cat-bari-mirch', name: 'Bari Mirch', nameUr: 'بڑی مرچ', sell: 800, buy: 500 }
+  { id: 'cat-bari-mirch', name: 'Bari Mirch', nameUr: 'بڑی مرچ', sell: 800, buy: 500 },
+  // Papar & Snacks (added with starting stock)
+  { id: 'cat-amlok-kala', name: 'Amlok (Kala)', nameUr: 'املوک (کالا)', sell: 240, buy: 150, stock: 80 },
+  { id: 'cat-machli-papar', name: 'Machli Papar', nameUr: 'مچھلی پاپڑ', sell: 480, buy: 350, stock: 16 },
+  { id: 'cat-seepi-papar', name: 'Seepi Papar (Momo)', nameUr: 'سیپی پاپڑ (مومو)', sell: 480, buy: 380, stock: 8 },
+  { id: 'cat-spring-papar', name: 'Spring Papar (Screw)', nameUr: 'اسپرنگ پاپڑ (اسکرو)', sell: 480, buy: 380, stock: 16 },
+  { id: 'cat-kaingri', name: 'Kaingri', nameUr: 'کینگری', sell: 480, buy: 270, stock: 5 },
+  { id: 'cat-bareek-sewiyan', name: 'Bareek Sewiyan Dhaga', nameUr: 'باریک سویاں دھاگہ', sell: 480, buy: 340, stock: 10 },
+  { id: 'cat-karela-fry', name: 'Karela Fry', nameUr: 'کریلا فرائی', sell: 480, buy: 350, stock: 4 },
+  { id: 'cat-pipe-papar', name: 'Pipe Papar', nameUr: 'پائپ پاپڑ', sell: 480, buy: 350, stock: 4 },
+  { id: 'cat-patasa', name: 'Patasa', nameUr: 'پتاسہ', sell: 480, buy: 270, stock: 5 },
+  { id: 'cat-muronda', name: 'Muronda', nameUr: 'مرونڈا', unit: 'pc', sell: 240, buy: 166, stock: 15 },
+  { id: 'cat-dangri', name: 'Dangri', nameUr: 'ڈنگری', sell: 480, buy: 280, stock: 5 },
+  { id: 'cat-popcorn', name: 'Popcorn', nameUr: 'پاپ کارن', sell: 1000, paoPrice: 250, buy: 700, stock: 5 },
+  { id: 'cat-gur-mix-dry-fruit', name: 'Gur Mix Dry Fruit', nameUr: 'گڑ مکس ڈرائی فروٹ', sell: 1000, buy: 800, stock: 10 },
+  { id: 'cat-gur-peanut', name: 'Gur Peanut Wala', nameUr: 'گڑ مونگ پھلی والا', sell: 400, buy: 280, stock: 10 }
 ];
 // Categories for the sell screen
 const CATS = [
@@ -178,6 +193,7 @@ const CATS = [
   { k: 'chana', en: 'Chana & Beej', ur: 'چنا بیج', c: '#c9a227' },
   { k: 'mithai', en: 'Mithai & Nimko', ur: 'مٹھائی نمکو', c: '#d07a2d' },
   { k: 'masala', en: 'Masala & Qahwa', ur: 'مصالحہ قہوہ', c: '#4f7a5a' },
+  { k: 'snacks', en: 'Papar & Snacks', ur: 'پاپڑ اسنیکس', c: '#8a5aa6' },
   { k: 'other', en: 'Other', ur: 'دیگر', c: '#8c7b6b' }
 ];
 const CAT_OF = {};
@@ -187,7 +203,8 @@ const CAT_OF = {};
  ['mewa', 'rabi-khajoor irani-khajoor china-kishmish qandahari-kishmish singharkhani-1 singharkhani-2 sundarkhani-nimko khubani-gol irani-mewa mix-dry-fruit-2 khopra-slice khopa-dhula'],
  ['chana', 'pumpkin-seeds desi-chana-giri irani-chana-giri moong-phali-filter daal-chana meetha-makhana sago-dana'],
  ['mithai', 'desi-ghee-patti aam-sada-patti noor-rewri noor-rewri-gol misri mix-moti-nimko bareek-nimko nimko'],
- ['masala', 'kali-mirch haldi-powder mirch-powder dhania-powder bari-mirch sabz-qahwa']
+ ['masala', 'kali-mirch haldi-powder mirch-powder dhania-powder bari-mirch sabz-qahwa'],
+ ['snacks', 'amlok-kala machli-papar seepi-papar spring-papar kaingri bareek-sewiyan karela-fry pipe-papar patasa muronda dangri popcorn gur-mix-dry-fruit gur-peanut']
 ].forEach(([k, ids]) => ids.split(' ').forEach(id => { CAT_OF['cat-' + id] = k; }));
 const catOf = p => p.cat || CAT_OF[p.id] || 'other';
 const catInfo = k => CATS.find(c => c.k === k) || CATS[CATS.length - 1];
@@ -341,7 +358,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '2.3.1';
+const VERSION = '2.4.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -467,6 +484,7 @@ function renderCats() {
   const el = $('#cats'); if (!el) return;
   el.innerHTML = `<button class="cat ${sellCat === 'all' ? 'on' : ''}" onclick="sellCat='all';renderGrid()">⭐ ${t('all')} <small>${products.length}</small></button>` +
     CATS.filter(c => counts[c.k]).map(c => `<button class="cat ${sellCat === c.k ? 'on' : ''}" style="--cc:${c.c}" onclick="sellCat='${c.k}';renderGrid()"><i></i>${settings.lang === 'ur' ? c.ur : c.en} <small>${counts[c.k]}</small></button>`).join('');
+  const on = el.querySelector('.cat.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 function renderGrid() {
   const q = sellQ.trim().toLowerCase();
@@ -1423,7 +1441,7 @@ async function cloudStart(u) {
   }, e => console.error(e)));
 }
 // One-time product list update (runs once for the whole shop, from whichever phone is online first).
-const CATALOG_V = 7;
+const CATALOG_V = 8;
 // Name corrections applied once (only the name changes, prices and stock stay)
 const RENAMES = { 6: ['cat-singharkhani-1', 'cat-singharkhani-2'] };
 

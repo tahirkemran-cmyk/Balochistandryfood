@@ -366,7 +366,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '2.5.1';
+const VERSION = '2.5.2';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1460,14 +1460,17 @@ const clean = o => JSON.parse(JSON.stringify(o));
 const cref = (col, id) => CLOUD.m.doc(CLOUD.fs, 'shops', CLOUD.user.uid, col, id);
 const sref = () => CLOUD.m.doc(CLOUD.fs, 'shops', CLOUD.user.uid, 'meta', 'settings');
 function cerr(e) { console.error(e); toast('⚠ ' + (e && (e.code || e.message) || e)); }
-function sharedSettings() { const v = {}; SHARED_KEYS.forEach(k => v[k] = settings[k]); return v; }
+// Firestore refuses fields that are 'undefined', so leave those out.
+function sharedSettings() { const v = {}; SHARED_KEYS.forEach(k => { if (settings[k] !== undefined) v[k] = settings[k]; }); return clean(v); }
 
 // All data changes go through these. Local arrays are already updated by the caller.
-function dbPut(col, obj) { if (CLOUD.on) CLOUD.m.setDoc(cref(col, obj.id), clean(obj)).catch(cerr); else store(col, arrOf(col)); }
-function dbUpdate(col, id, fields) { if (CLOUD.on) CLOUD.m.setDoc(cref(col, id), clean(fields), { merge: true }).catch(cerr); else store(col, arrOf(col)); }
-function dbDel(col, id) { if (CLOUD.on) CLOUD.m.deleteDoc(cref(col, id)).catch(cerr); else store(col, arrOf(col)); }
-function dbStock(pid, delta) { if (CLOUD.on) CLOUD.m.setDoc(cref('products', pid), { stock: CLOUD.m.increment(delta) }, { merge: true }).catch(cerr); else store('products', products); }
-function dbSettings() { store('settings', settings); if (CLOUD.on) CLOUD.m.setDoc(sref(), sharedSettings(), { merge: true }).catch(cerr); }
+// Errors are shown as a message and never stop the rest of the action.
+const safe = f => { try { const p = f(); if (p && p.catch) p.catch(cerr); } catch (e) { cerr(e); } };
+function dbPut(col, obj) { store(col, arrOf(col)); if (CLOUD.on) safe(() => CLOUD.m.setDoc(cref(col, obj.id), clean(obj))); }
+function dbUpdate(col, id, fields) { store(col, arrOf(col)); if (CLOUD.on) safe(() => CLOUD.m.setDoc(cref(col, id), clean(fields), { merge: true })); }
+function dbDel(col, id) { store(col, arrOf(col)); if (CLOUD.on) safe(() => CLOUD.m.deleteDoc(cref(col, id))); }
+function dbStock(pid, delta) { store('products', products); if (CLOUD.on) safe(() => CLOUD.m.setDoc(cref('products', pid), { stock: CLOUD.m.increment(delta) }, { merge: true })); }
+function dbSettings() { store('settings', settings); if (CLOUD.on) safe(() => CLOUD.m.setDoc(sref(), sharedSettings(), { merge: true })); }
 
 async function cloudInit() {
   if (!FIREBASE_CONFIG) return;
@@ -1515,6 +1518,11 @@ async function cloudStart(u) {
     if (!d.exists()) return;
     const v = d.data(); SHARED_KEYS.forEach(k => { if (v[k] !== undefined) settings[k] = v[k]; });
     store('settings', settings); scheduleRender();
+    if (!d.metadata.fromCache && !CLOUD.pushedMissing) {
+      CLOUD.pushedMissing = true;
+      const miss = {}; SHARED_KEYS.forEach(k => { if (v[k] === undefined && settings[k] !== undefined && settings[k] !== null) miss[k] = settings[k]; });
+      if (Object.keys(miss).length) safe(() => CLOUD.m.setDoc(sref(), clean(miss), { merge: true }));
+    }
   }, e => console.error(e)));
 }
 // One-time product list update (runs once for the whole shop, from whichever phone is online first).
@@ -1541,7 +1549,7 @@ function maybeCatalog() {
   CLOUD.m.setDoc(sref(), { catalogV: CATALOG_V }, { merge: true }).catch(cerr);
   scheduleRender();
 }
-function cloudStop() { CLOUD.unsubs.forEach(f => f()); CLOUD.unsubs = []; CLOUD.on = false; CLOUD.sLoaded = CLOUD.pLoaded = CLOUD.catBusy = false; CLOUD.user = null; CLOUD.pending = false; }
+function cloudStop() { CLOUD.unsubs.forEach(f => f()); CLOUD.unsubs = []; CLOUD.on = false; CLOUD.pushedMissing = false; CLOUD.sLoaded = CLOUD.pLoaded = CLOUD.catBusy = false; CLOUD.user = null; CLOUD.pending = false; }
 
 // Write all local data to the cloud. Existing online records with other ids are kept.
 async function uploadAll(skipProducts) {

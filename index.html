@@ -417,7 +417,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.4.0';
+const VERSION = '3.4.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1988,7 +1988,6 @@ function viewSettings() {
       <label>${t('currentCode')}</label><input id="ocOld" type="password" inputmode="numeric" dir="ltr">
       <div class="row"><div><label>${t('newCode')}</label><input id="ocNew" type="password" inputmode="numeric" dir="ltr"></div><div><label>${t('repeatCode')}</label><input id="ocNew2" type="password" inputmode="numeric" dir="ltr"></div></div>
       <button class="btn sec block" style="margin-top:10px" onclick="changeOwnerCode()">${t('changeCode')}</button></div>
-    <div class="card"><button class="btn red block" onclick="resetAll()">${t('resetAll')}</button></div>
     <p class="muted" style="text-align:center;font-size:13px">${t('version')} ${VERSION}</p>`;
 }
 function saveSettings() {

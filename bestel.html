@@ -78,7 +78,9 @@ const FIREBASE_CONFIG = {
   appId: "1:116171352139:web:7092312d55e7b29c6285ce"
 };
 const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
-let SHOP = new URLSearchParams(location.search).get('s') || '';
+// The one shop this page belongs to (fixed, so nobody can swap in another shop)
+const SHOP_ID = 'IniPHoTqVxNVlK7ViYVWmUw53Pk1';
+let SHOP = SHOP_ID;
 const CATS = [['all', 'All', 'سب'], ['badam', 'Badam', 'بادام'], ['kaju', 'Kaju & Pista', 'کاجو پستہ'], ['akhrot', 'Akhrot', 'اخروٹ'], ['mewa', 'Khajoor & Kishmish', 'کھجور کشمش'], ['chana', 'Chana & Beej', 'چنا بیج'], ['mithai', 'Mithai & Nimko', 'مٹھائی نمکو'], ['masala', 'Masala & Qahwa', 'مصالحہ قہوہ'], ['snacks', 'Papar & Snacks', 'پاپڑ اسنیکس'], ['other', 'Other', 'دیگر']];
 const TX = {
   en: { hero: 'Order online', search: '🔍 Search: badam, kaju, khajoor…', add: '+ Add', oos: 'Out of stock', perKg: '/kg', perPao: '/pao', perPc: '/packet', item: 'item', items: 'items', order: 'Order ›',
@@ -140,11 +142,6 @@ async function start() {
   try {
     const [app, f] = await Promise.all([import(FB + 'firebase-app.js'), import(FB + 'firebase-firestore.js')]);
     m = f; fs = f.getFirestore(app.initializeApp(FIREBASE_CONFIG));
-    if (!SHOP) {   // short link without a shop code: there is one shop, look it up
-      const q = await f.getDocs(f.query(f.collection(fs, 'public'), f.limit(1)));
-      if (q.empty) { msg('closed'); return; }
-      SHOP = q.docs[0].id; cart = load();
-    }
     f.onSnapshot(f.doc(fs, 'public', SHOP), d => {
       if (!d.exists() || d.data().open === false) { msg('closed'); return; }
       applyShop(d.data());

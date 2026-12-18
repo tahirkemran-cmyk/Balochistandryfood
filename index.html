@@ -417,7 +417,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.4.1';
+const VERSION = '3.4.2';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1981,7 +1981,7 @@ function viewSettings() {
     </div>
     <div class="card"><h2 style="margin-top:0">💾 ${t('backup')}</h2>
       <p class="muted" style="font-size:14px">${settings.lastBackup ? fmtDate(settings.lastBackup) : t('neverBackup')}</p>
-      <div class="actions"><button class="btn green" onclick="makeBackup()">${t('makeBackup')}</button><button class="btn sec" onclick="$('#fileIn').click()">${t('restore')}</button></div>
+      <div class="actions"><button class="btn green" onclick="makeBackup()">${t('makeBackup')}</button></div>
     </div>
     <div class="card"><h2 style="margin-top:0">🔐 ${t('ownerCode')}</h2>
       <p class="muted" style="font-size:14px">${t('ownerCodeInfo')}</p>
@@ -2232,7 +2232,7 @@ function cloudCard() {
       <button id="clBtn" class="btn green block" style="margin-top:12px" onclick="cloudLogin()">${t('login')}</button>`;
   else body = `<p>${t('loggedIn')} <b class="ltr">${esc(CLOUD.user.email || '')}</b></p>
       <p class="${!navigator.onLine ? 'warn' : CLOUD.pending ? 'warn' : 'pos'}" style="font-size:14px">${!navigator.onLine ? '⏸ ' + t('offline') : CLOUD.pending ? '… ' + t('pendingSync') : '✓ ' + t('synced')}</p>
-      <div class="actions"><button class="btn sec sm" onclick="cloudUpload()">${t('uploadNow')}</button><button class="btn sec sm" onclick="cloudLogout()">${t('logout')}</button></div>`;
+      <div class="actions"><button class="btn sec sm" onclick="cloudUpload()">${t('uploadNow')}</button></div>`;
   return `<div class="card"><h2 style="margin-top:0">☁ ${t('cloud')}</h2>${body}
     <label>${t('deviceCode')}</label>
     <div class="row"><input id="devCode" maxlength="3" dir="ltr" value="${esc(settings.device)}" style="text-transform:uppercase"><button class="btn sec" style="flex:0 0 auto" onclick="saveDevice()">${t('save')}</button></div></div>`;

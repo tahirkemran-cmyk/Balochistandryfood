@@ -270,13 +270,15 @@ let purchases = load('purchases', []);
 let expenses = load('expenses', []);
 let closings = load('closings', []);
 let orders = load('orders', []);
+let suppliers = load('suppliers', []);
+let supLedger = load('supLedger', []);
 let counter = load('counter', 0);
 let cart = load('cart', []);
 
 function saveAll() {
   store('settings', settings); store('products', products); store('customers', customers);
   store('ledger', ledger); store('sales', sales); store('purchases', purchases);
-  store('expenses', expenses); store('closings', closings); store('counter', counter); store('cart', cart);
+  store('expenses', expenses); store('closings', closings); store('suppliers', suppliers); store('supLedger', supLedger); store('counter', counter); store('cart', cart);
 }
 
 /* ================= TEXT ================= */
@@ -319,6 +321,8 @@ const T = {
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
     listening: 'Listening… speak now, it stops by itself after a short pause', micHelp: 'Allow the microphone: tap the lock next to the address (or the app settings) → Microphone → Allow.', voiceBlocked: 'Speech is blocked here. On iPhone open the app in Safari instead of from the home screen, or use the keyboard microphone in the text box.', noSpeech: 'Nothing heard. Tap Speak and talk a bit louder or closer.', noMic: 'No microphone found or it is used by another app.', voiceNet: 'Speech needs internet.', voiceLangNo: 'This language is not available for speech on this phone. Try the other language button.', kbMic: '(tip: the microphone on your keyboard also works here)',
+    otherMoney: 'Other (not from drawer)',
+    suppliers: 'Suppliers', weOwe: 'We still owe suppliers', weOweThem: 'We still owe', addSupplier: '+ Add supplier', newSupplier: 'New supplier', payToSup: 'Paid to supplier', supBill: 'Bill (on credit)', cashFromDrawer: 'Cash from drawer', paidSuppliers: 'Cash paid to suppliers', scanToSupKhata: 'Add to supplier khata', scanStillOpen: 'Still to pay after this', scanned: 'scanned bill', paidAtPurchase: 'paid at purchase',
     scanBill: 'Scan purchase bill', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
     onPage: 'Products on the order page', notOnPage: 'Not shown (no price, or "show online" switched off)',
     orders: 'Orders', newOrder: 'New order', newShort: 'New', cancelled: 'Cancelled', pickup: 'Pickup', delivery: 'Delivery', makeBill: 'Make bill', noOrders: 'No online orders yet. Share your order link with customers.', ordersNeedCloud: 'Online orders work when this phone is logged in to Online sync (Settings).', orderLinkInfo: 'Customers order with this link (put it in your WhatsApp Business profile, status and welcome message). Orders arrive here and in your WhatsApp.', shareLink: 'Share link', copied: 'Link copied', orderLink: 'Order link', qrInfo: 'Print this and put it on the counter or on the bags.', onlineOrders: 'Online order page', open: 'Open', onlineOpen: 'Online ordering is open', oosOnline: 'Show "out of stock" for products with stock 0', showOnline: 'Show on the online order page', orderMissing: 'These products are no longer in the shop and were left out', replaceBill: 'The current bill will be replaced by this order. Continue?',
@@ -383,6 +387,8 @@ const T = {
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
     listening: 'سن رہا ہے… اب بولیں، تھوڑا رکنے پر خود بند ہو جائے گا', micHelp: 'مائیک کی اجازت دیں: ایڈریس کے ساتھ تالے کا نشان (یا ایپ کی ترتیبات) ← مائیکروفون ← اجازت۔', voiceBlocked: 'یہاں آواز بند ہے۔ آئی فون پر ایپ سفاری میں کھولیں، یا لکھنے کے خانے میں کی بورڈ کا مائیک استعمال کریں۔', noSpeech: 'کچھ سنائی نہیں دیا۔ دوبارہ دبائیں اور ذرا اونچا بولیں۔', noMic: 'مائیک نہیں ملا یا کوئی اور ایپ استعمال کر رہی ہے۔', voiceNet: 'آواز کے لیے انٹرنیٹ ضروری ہے۔', voiceLangNo: 'اس فون پر یہ زبان دستیاب نہیں۔ دوسری زبان کا بٹن آزمائیں۔', kbMic: '(کی بورڈ کا مائیک بھی یہاں چلتا ہے)',
+    otherMoney: 'دیگر (دراز سے نہیں)',
+    suppliers: 'سپلائرز', weOwe: 'سپلائرز کو کل دینا ہے', weOweThem: 'ہمیں دینا ہے', addSupplier: '+ نیا سپلائر', newSupplier: 'نیا سپلائر', payToSup: 'سپلائر کو ادا کیا', supBill: 'بل (ادھار)', cashFromDrawer: 'دراز سے نقد', paidSuppliers: 'سپلائرز کو نقد دیا', scanToSupKhata: 'سپلائر کھاتے میں ڈالیں', scanStillOpen: 'اس کے بعد باقی', scanned: 'اسکین شدہ بل', paidAtPurchase: 'خریداری پر ادا',
     scanBill: 'خریداری کی رسید اسکین کریں', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
     onPage: 'آرڈر صفحے پر چیزیں', notOnPage: 'نہیں دکھائی جا رہیں (قیمت نہیں، یا آن لائن دکھانا بند)',
     orders: 'آرڈرز', newOrder: 'نیا آرڈر', newShort: 'نیا', cancelled: 'منسوخ', pickup: 'دکان سے', delivery: 'ڈیلیوری', makeBill: 'بل بنائیں', noOrders: 'ابھی کوئی آن لائن آرڈر نہیں۔ اپنا آرڈر لنک گاہکوں کو بھیجیں۔', ordersNeedCloud: 'آن لائن آرڈر تب چلتے ہیں جب یہ فون آن لائن سنک میں لاگ ان ہو (ترتیبات)۔', orderLinkInfo: 'گاہک اس لنک سے آرڈر کرتے ہیں (واٹس ایپ بزنس پروفائل، اسٹیٹس اور خوش آمدید پیغام میں لگائیں)۔ آرڈر یہاں اور آپ کے واٹس ایپ پر آتے ہیں۔', shareLink: 'لنک بھیجیں', copied: 'لنک کاپی ہو گیا', orderLink: 'آرڈر لنک', qrInfo: 'اسے پرنٹ کر کے کاؤنٹر یا تھیلوں پر لگائیں۔', onlineOrders: 'آن لائن آرڈر صفحہ', open: 'کھولیں', onlineOpen: 'آن لائن آرڈر کھلے ہیں', oosOnline: 'جن چیزوں کا اسٹاک 0 ہے انہیں "ختم" دکھائیں', showOnline: 'آن لائن آرڈر صفحے پر دکھائیں', orderMissing: 'یہ چیزیں اب دکان میں نہیں، چھوڑ دی گئیں', replaceBill: 'موجودہ بل اس آرڈر سے بدل جائے گا۔ جاری رکھیں؟',
@@ -411,7 +417,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.2.0';
+const VERSION = '3.3.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1105,6 +1111,7 @@ function closingCalc(scope, sinceISO) {
   const P = ledger.filter(l => after(l) && l.type === 'payment' && !l.saleId && mineDev(l));
   const U = ledger.filter(l => after(l) && l.type === 'udhaar' && !l.saleId && mineDev(l)); // udhaar written directly in the khata
   const E = expenses.filter(e => after(e) && mineDev(e));
+  const SP = supLedger.filter(l => after(l) && l.type === 'payment' && (l.method === 'cash' || !l.method) && mineDev(l));   // cash paid to suppliers from the drawer
   const others = dev === '*' ? [] : [...new Set(sales.filter(s => after(s) && !mineDev(s)).map(s => devOf(s) || '?'))];
   const sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
   const agg = {};
@@ -1114,7 +1121,7 @@ function closingCalc(scope, sinceISO) {
     sales: sum(S, s => s.total), cashSales: sum(S, saleCash), udhaarBills: sum(S, s => s.udhaar || 0), udhaarKhata: sum(U, l => l.amount),
     udhaar: sum(S, s => s.udhaar || 0) + sum(U, l => l.amount),
     digital: sum(S, saleDigital) + sum(P.filter(l => l.method === 'digital'), l => l.amount),
-    discount: sum(S, s => s.discount || 0), profit: sum(S, s => s.profit), collected: sum(P.filter(l => l.method !== 'digital'), l => l.amount), expenses: sum(E, e => e.amount),
+    discount: sum(S, s => s.discount || 0), profit: sum(S, s => s.profit), collected: sum(P.filter(l => l.method !== 'digital'), l => l.amount), expenses: sum(E, e => e.amount), supPaid: sum(SP, l => l.amount),
     opening: last ? (last.left ?? last.counted) : 0,
     top: Object.entries(agg).sort((a, b) => b[1].rev - a[1].rev).slice(0, 5).map(([n, v]) => ({ name: n, unit: v.unit, qty: v.qty, rev: v.rev }))
   };
@@ -1131,6 +1138,7 @@ function closingForm(sinceISO) {
       <div class="it"><div class="grow">📒 ${t('udhaarGiven')}${cl.udhaarKhata ? `<small>${t('viaBills')} <span class="ltr">${money(cl.udhaarBills)}</span> · ${t('viaKhata')} <span class="ltr">${money(cl.udhaarKhata)}</span></small>` : ''}</div><b class="ltr neg">${money(cl.udhaar)}</b></div>
       <div class="it"><div class="grow">${t('collected')} (${t('cash')})</div><b class="ltr pos">+ ${money(cl.collected)}</b></div>
       <div class="it"><div class="grow">${t('expenses')}</div><b class="ltr neg">− ${money(cl.expenses)}</b></div>
+      ${cl.supPaid ? `<div class="it"><div class="grow">🚚 ${t('paidSuppliers')}</div><b class="ltr neg">− ${money(cl.supPaid)}</b></div>` : ''}
       <div class="it"><div class="grow">${t('profit')}</div><b class="ltr">${money(cl.profit)}</b></div>
     </div>
     <label>${t('openingCash')} (Rs)</label><input id="clOpen" type="number" inputmode="decimal" value="${rnd(cl.opening)}" oninput="clUpdate()">
@@ -1144,7 +1152,7 @@ function closingForm(sinceISO) {
   clUpdate();
 }
 function clUpdate() {
-  const exp = num($('#clOpen').value) + cl.cashSales + cl.collected - cl.expenses;
+  const exp = num($('#clOpen').value) + cl.cashSales + cl.collected - cl.expenses - (cl.supPaid || 0);
   $('#clExp').textContent = money(exp);
   const v = $('#clCount').value;
   if (v === '') { $('#clDiff').innerHTML = '—'; return; }
@@ -1154,10 +1162,10 @@ function clUpdate() {
 function saveClosing(send) {
   const v = $('#clCount').value; if (v === '') { toast(t('countedCash') + '?'); return; }
   const opening = num($('#clOpen').value), counted = num(v);
-  const expected = opening + cl.cashSales + cl.collected - cl.expenses;
+  const expected = opening + cl.cashSales + cl.collected - cl.expenses - (cl.supPaid || 0);
   const lv = $('#clLeft').value;
   const c = { id: uid(), date: new Date().toISOString(), device: cl.dev, since: cl.since, bills: cl.bills, sales: cl.sales, cashSales: cl.cashSales,
-    udhaar: cl.udhaar, udhaarBills: cl.udhaarBills, udhaarKhata: cl.udhaarKhata, collected: cl.collected, digital: cl.digital, expenses: cl.expenses, profit: cl.profit, discount: cl.discount, opening, expected, counted,
+    udhaar: cl.udhaar, udhaarBills: cl.udhaarBills, udhaarKhata: cl.udhaarKhata, collected: cl.collected, digital: cl.digital, expenses: cl.expenses, supPaid: cl.supPaid || 0, profit: cl.profit, discount: cl.discount, opening, expected, counted,
     diff: counted - expected, left: lv === '' ? counted : num(lv), note: $('#clNote').value.trim(), top: cl.top };
   if ($('#clOwner') && $('#clOwner').value.trim()) { settings.ownerPhone = $('#clOwner').value.trim(); dbSettings(); }
   closings.push(c); dbPut('closings', c);
@@ -1170,6 +1178,7 @@ function closingText(c) {
   if (c.udhaarKhata) L.push(`  (Udhaar bills: ${money(c.udhaarBills)} | written in khata: ${money(c.udhaarKhata)})`);
   if (c.digital) L.push(`Digital (JazzCash/Easypaisa/Bank): ${money(c.digital)}`);
   if (c.discount) L.push(`  Discount: ${money(c.discount)}`);
+  if (c.supPaid) L.push(`Supplier ko cash diya: ${money(c.supPaid)}`);
   L.push(`Udhaar wasooli (cash): ${money(c.collected)}`, `Kharcha: ${money(c.expenses)}`, `Munafa: ${money(c.profit)}`, '',
     `Opening cash: ${money(c.opening)}`, `Cash expected: ${money(c.expected)}`, `Cash counted: ${money(c.counted)}`,
     `Farq: ${c.diff > 0 ? '+' : ''}${money(c.diff)}${Math.abs(c.diff) < 1 ? ' ✅' : ' ⚠️'}`, `Left in drawer: ${money(c.left)}`);
@@ -1509,6 +1518,9 @@ async function scanRun(file) {
     rows: (Array.isArray(data.items) ? data.items : []).map(i => ({ text: String(i.text || ''), pid: prod(i.productId) ? i.productId : '', qty: num(i.qty), amount: num(i.amount), est: !!i.estimated, on: true }))
   };
   scan.rows.forEach(r => { if (!r.pid) r.on = false; });
+  const known = findSupplier(scan.supplier);
+  scan.toKhata = !!(scan.billTotal || scan.paid || scan.balance); scan.supId = known ? known.id : '__new';
+  scan.kBill = scan.billTotal || scan.rows.reduce((a, r) => a + r.amount, 0); scan.kPaid = scan.paid || 0; scan.kVia = 'other';
   scanReview();
 }
 function scanReview() {
@@ -1537,15 +1549,20 @@ function scanReview() {
       ${scan.balance ? `<div class="it"><div class="grow">${t('scanBalance')}</div><b class="ltr neg">${money(scan.balance)}</b></div>` : ''}
       <div class="it"><div class="grow"><b>${t('scanToBook')}</b></div><b class="ltr">${money(sum)}</b></div>
     </div>
+    <div class="card"><label style="display:flex;gap:10px;align-items:center;color:inherit;font-size:16px;margin:0"><input type="checkbox" style="width:22px;height:22px" ${scan.toKhata ? 'checked' : ''} onchange="scan.toKhata=this.checked;scanReview()"> 🚚 ${t('scanToSupKhata')}</label>
+      ${scan.toKhata ? `<label>${t('supplier')}</label><select onchange="scan.supId=this.value;scanReview()"><option value="__new" ${scan.supId === '__new' ? 'selected' : ''}>➕ ${t('newSupplier')}: ${esc(scan.supplier || '?')}</option>${suppliers.map(x => `<option value="${x.id}" ${scan.supId === x.id ? 'selected' : ''}>${esc(x.name)} (${money(supBalance(x.id))})</option>`).join('')}</select>
+      <div class="row"><div><label>${t('supBill')} (Rs)</label><input type="number" inputmode="decimal" value="${scan.kBill}" onchange="scan.kBill=num(this.value);scanReview()"></div><div><label>${t('paidNow')} (Rs)</label><input type="number" inputmode="decimal" value="${scan.kPaid}" onchange="scan.kPaid=num(this.value);scanReview()"></div></div>
+      <label>${t('paidHow')}</label><div class="seg"><button class="${scan.kVia === 'cash' ? 'on' : ''}" onclick="scan.kVia='cash';scanReview()">💵 ${t('cashFromDrawer')}</button><button class="${scan.kVia === 'digital' ? 'on' : ''}" onclick="scan.kVia='digital';scanReview()">📱 ${t('digital')}</button><button class="${scan.kVia === 'other' ? 'on' : ''}" onclick="scan.kVia='other';scanReview()">👛 ${t('otherMoney')}</button></div>
+      <small class="muted">${t('scanStillOpen')}: <b class="ltr neg">${money(Math.max(scan.kBill - scan.kPaid, 0))}</b></small>` : ''}</div>
     <button class="btn green block" onclick="scanSave()">✓ ${t('scanSave')} (${scan.rows.filter(r => r.on && r.pid).length})</button>`);
 }
 function scanSave() {
   const rows = scan.rows.filter(r => r.on && r.pid);
   if (rows.some(r => r.pid !== '__exp' && !(r.qty > 0))) { toast(t('invalid')); return; }
-  const now = new Date().toISOString(), sup = (scan.supplier || '').trim(), bill = (scan.billNo || '').trim();
+  const now = new Date().toISOString(), supName = (scan.supplier || '').trim(), bill = (scan.billNo || '').trim();
   rows.forEach(r => {
     if (r.pid === '__exp') {
-      const ex = { id: uid(), date: now, desc: (sup ? sup + ': ' : '') + r.text, amount: r.amount, device: settings.device || '' };
+      const ex = { id: uid(), date: now, desc: (supName ? supName + ': ' : '') + r.text, amount: r.amount, device: settings.device || '' };
       expenses.push(ex); dbPut('expenses', ex); return;
     }
     const p = prod(r.pid); if (!p) return;
@@ -1553,9 +1570,15 @@ function scanSave() {
     if (pr > 0) p.buy = old > 0 && p.buy > 0 ? +((old * p.buy + r.qty * pr) / (old + r.qty)).toFixed(2) : pr;
     p.stock = +(p.stock + r.qty).toFixed(4);
     dbUpdate('products', p.id, { buy: p.buy || 0 }); dbStock(p.id, r.qty);
-    const pu = { id: uid(), date: now, pid: p.id, name: p.name, qty: r.qty, price: pr, total: r.amount, supplier: sup + (bill ? ' #' + bill : ''), device: settings.device || '', scanned: true };
+    const pu = { id: uid(), date: now, pid: p.id, name: p.name, qty: r.qty, price: pr, total: r.amount, supplier: supName + (bill ? ' #' + bill : ''), device: settings.device || '', scanned: true };
     purchases.push(pu); dbPut('purchases', pu);
   });
+  if (scan.toKhata && scan.kBill > 0) {
+    let sid = scan.supId;
+    if (sid === '__new' || !sup(sid)) { const s = { id: uid(), name: supName || t('supplier'), phone: '' }; suppliers.push(s); dbPut('suppliers', s); sid = s.id; }
+    addSupEntry(sid, 'bill', scan.kBill, { billNo: bill, note: t('scanned') });
+    if (scan.kPaid > 0) addSupEntry(sid, 'payment', scan.kPaid, { method: scan.kVia || 'other', note: (bill ? '#' + bill + ' ' : '') + t('paidAtPurchase') });
+  }
   scan = null; closeModal(); render(); toast('✓ ' + rows.length + ' ' + t('items'));
 }
 function adjustForm(id) {
@@ -1572,9 +1595,87 @@ function saveAdjust(id) {
 
 /* ================= KHATA ================= */
 let khataQ = '';
+/* ================= SUPPLIER KHATA ================= */
+// What the shop still owes its suppliers: bills (purchases on credit) minus payments.
+let khataMode = 'cust', supQ = '';
+const sup = id => suppliers.find(s => s.id === id);
+const supBalance = id => supLedger.filter(l => l.supId === id).reduce((a, l) => a + (l.type === 'bill' ? l.amount : -l.amount), 0);
+function findSupplier(name) {
+  const n = String(name || '').trim().toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g, '');
+  if (!n) return null;
+  return suppliers.find(s => { const m = s.name.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g, ''); return m && (m === n || m.includes(n) || n.includes(m)); }) || null;
+}
+function khataSeg() {
+  return `<div class="seg"><button class="${khataMode === 'cust' ? 'on' : ''}" onclick="khataMode='cust';render()">👥 ${t('customers')}</button><button class="${khataMode === 'sup' ? 'on' : ''}" onclick="khataMode='sup';render()">🚚 ${t('suppliers')}</button></div>`;
+}
+function viewSuppliers() {
+  const owe = suppliers.reduce((a, s) => a + Math.max(supBalance(s.id), 0), 0);
+  $('#view').innerHTML = khataSeg() + `
+    <div class="stat big"><small>${t('weOwe')}</small><b class="ltr">${money(owe)}</b></div>
+    <div class="row" style="margin-top:10px"><input type="search" placeholder="${t('search')}" value="${esc(supQ)}" oninput="supQ=this.value;renderSupList()"><button class="btn" style="flex:0 0 auto" onclick="supplierForm()">${t('addSupplier')}</button></div>
+    <div id="supList" class="card list" style="margin-top:10px"></div>`;
+  renderSupList();
+}
+function renderSupList() {
+  const q = supQ.trim().toLowerCase();
+  const L = suppliers.filter(s => !q || (s.name + ' ' + (s.phone || '')).toLowerCase().includes(q)).map(s => ({ s, b: supBalance(s.id) })).sort((a, b) => b.b - a.b || a.s.name.localeCompare(b.s.name));
+  $('#supList').innerHTML = L.map(({ s, b }) => `<div class="it" onclick="supplierView('${s.id}')"><div class="grow"><b>${esc(s.name)}</b><small class="ltr">${esc(s.phone || '')}</small></div><span class="amt ltr ${b > 0 ? 'neg' : 'pos'}">${b > 0 ? money(b) : t('allPaid')}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`;
+}
+function supplierForm(id) {
+  const s = id ? sup(id) : { name: '', phone: '' };
+  openModal(mHead(id ? t('edit') : t('addSupplier')) + `
+    <label>${t('name')}</label><input id="sfName" value="${esc(s.name)}" autofocus>
+    <label>${t('phone')}</label><input id="sfPhone" type="tel" dir="ltr" value="${esc(s.phone || '')}">
+    <div class="actions">${id ? `<button class="btn red" onclick="deleteSupplier('${id}')">${t('delete')}</button>` : ''}<button class="btn" onclick="saveSupplier('${id || ''}')">${t('save')}</button></div>`);
+}
+function saveSupplier(id) {
+  const name = $('#sfName').value.trim(); if (!name) { toast(t('name') + '?'); return; }
+  const phone = $('#sfPhone').value.trim();
+  if (id) { Object.assign(sup(id), { name, phone }); dbUpdate('suppliers', id, { name, phone }); closeModal(); render(); supplierView(id); }
+  else { const s = { id: uid(), name, phone }; suppliers.push(s); dbPut('suppliers', s); closeModal(); render(); }
+}
+function deleteSupplier(id) {
+  if (!confirm(t('sure'))) return;
+  const gone = supLedger.filter(l => l.supId === id);
+  suppliers = suppliers.filter(s => s.id !== id); supLedger = supLedger.filter(l => l.supId !== id);
+  dbDel('suppliers', id); gone.forEach(l => dbDel('supLedger', l.id));
+  closeModal(); render();
+}
+function supplierView(id) {
+  const s = sup(id); if (!s) return;
+  const E = supLedger.filter(l => l.supId === id).sort((a, b) => b.date.localeCompare(a.date));
+  openModal(mHead('🚚 ' + s.name) + `
+    <div class="stat big"><small>${t('weOweThem')}</small><b class="ltr">${money(supBalance(id))}</b></div>
+    <div class="actions"><button class="btn green" onclick="supEntryForm('${id}','payment')">💵 ${t('payToSup')}</button><button class="btn red" onclick="supEntryForm('${id}','bill')">🧾 ${t('supBill')}</button></div>
+    <div class="actions">${s.phone ? `<button class="btn wa" onclick="openWA('${esc(s.phone)}','')">${t('whatsapp')}</button>` : ''}<button class="btn sec" onclick="supplierForm('${id}')">${t('edit')}</button></div>
+    <h2>${t('history')}</h2>
+    <div class="card list">${E.map(l => `<div class="it"><div class="grow"><b>${l.type === 'bill' ? '🧾 ' + t('supBill') : '💵 ' + t('payToSup') + (l.method === 'digital' ? ' · 📱' : l.method === 'other' ? ' · 👛' : ' · 💵')}${l.billNo ? ' #' + esc(l.billNo) : ''}</b><small><span class="ltr">${fmtDate(l.date)}</span> ${esc(l.note || '')}</small></div><span class="amt ltr ${l.type === 'bill' ? 'neg' : 'pos'}">${l.type === 'bill' ? '+' : '−'} ${money(l.amount)}</span><button class="btn sec sm" onclick="event.stopPropagation();deleteSupEntry('${l.id}','${id}')">✕</button></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`);
+}
+function supEntryForm(id, type) {
+  openModal(mHead((type === 'payment' ? t('payToSup') : t('supBill')) + ' — ' + sup(id).name) + `
+    <label>${t('amount')} (Rs)</label><input id="seAmt" type="number" inputmode="decimal" autofocus>
+    ${type === 'payment' ? `<div class="seg" id="seVia"><button class="on" data-v="cash" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">💵 ${t('cashFromDrawer')}</button><button data-v="digital" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">📱 ${t('digital')}</button><button data-v="other" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">👛 ${t('otherMoney')}</button></div>` : `<label>${t('billNo')}</label><input id="seBill" dir="ltr">`}
+    <label>${t('note')}</label><input id="seNote">
+    <button class="btn ${type === 'payment' ? 'green' : 'red'} block" style="margin-top:12px" onclick="saveSupEntry('${id}','${type}')">${t('save')}</button>`);
+}
+function addSupEntry(supId, type, amount, extra) {
+  const l = Object.assign({ id: uid(), supId, date: new Date().toISOString(), type, amount, device: settings.device || '' }, extra || {});
+  supLedger.push(l); dbPut('supLedger', l); return l;
+}
+function saveSupEntry(id, type) {
+  const a = num($('#seAmt').value); if (a <= 0) { toast(t('invalid')); return; }
+  const via = type === 'payment' ? ($('#seVia .on') || {}).dataset.v || 'cash' : null;
+  addSupEntry(id, type, a, { note: $('#seNote').value.trim(), method: via, billNo: type === 'bill' ? $('#seBill').value.trim() : '' });
+  render(); supplierView(id); toast(t('saved'));
+}
+function deleteSupEntry(lid, id) {
+  if (!confirm(t('sure'))) return;
+  supLedger = supLedger.filter(l => l.id !== lid); dbDel('supLedger', lid); render(); supplierView(id);
+}
 function viewKhata() {
+  if (khataMode === 'sup') { viewSuppliers(); return; }
   const out = customers.reduce((s, c) => s + Math.max(custBalance(c.id), 0), 0);
-  $('#view').innerHTML = `
+  $('#view').innerHTML = khataSeg() + `
     <div class="stat big"><small>${t('totalOutstanding')}</small><b class="ltr">${money(out)}</b></div>
     <div class="row" style="margin-top:10px"><input type="search" placeholder="${t('search')}" value="${esc(khataQ)}" oninput="khataQ=this.value;renderKhataList()"><button class="btn" style="flex:0 0 auto" onclick="customerForm()">${t('addCustomer')}</button></div>
     <div id="khataList" class="card list" style="margin-top:10px"></div>`;
@@ -1867,7 +1968,7 @@ function saveSettings() {
   dbSettings(); render(); toast(t('saved'));
 }
 async function makeBackup() {
-  const data = { app: 'balochistan-dry-food', version: VERSION, date: new Date().toISOString(), settings, products, customers, ledger, sales, purchases, expenses, closings, counter };
+  const data = { app: 'balochistan-dry-food', version: VERSION, date: new Date().toISOString(), settings, products, customers, ledger, sales, purchases, expenses, closings, suppliers, supLedger, counter };
   const name = 'backup-' + ymd(new Date()) + '.json';
   const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
   let done = false;
@@ -1892,7 +1993,7 @@ $('#fileIn').addEventListener('change', e => {
       const keepLocal = { lang: settings.lang, device: settings.device, lastBackup: settings.lastBackup };
       settings = Object.assign({}, DEF_SETTINGS, d.settings || {}, keepLocal);
       products = d.products; customers = d.customers || []; ledger = d.ledger || []; sales = d.sales;
-      purchases = d.purchases || []; expenses = d.expenses || []; closings = d.closings || []; cart = [];
+      purchases = d.purchases || []; expenses = d.expenses || []; closings = d.closings || []; suppliers = d.suppliers || []; supLedger = d.supLedger || []; cart = [];
       saveAll(); render();
       if (CLOUD.on) { toast('☁ …'); uploadAll(false).then(() => toast(t('restored') + ' ☁')).catch(cerr); } else toast(t('restored'));
     } catch (err) { alert('Backup file not valid / بیک اپ فائل درست نہیں'); }
@@ -1953,16 +2054,16 @@ const FIREBASE_CONFIG = {
   appId: "1:116171352139:web:7092312d55e7b29c6285ce"
 };
 const FB_VER = '10.14.1';
-const COLS = ['products', 'customers', 'ledger', 'sales', 'purchases', 'expenses', 'closings', 'orders'];
+const COLS = ['products', 'customers', 'ledger', 'sales', 'purchases', 'expenses', 'closings', 'orders', 'suppliers', 'supLedger'];
 const HIST_COLS = ['sales', 'purchases', 'expenses', 'closings', 'orders'];
 const HISTORY_DAYS = 400;
 const SHARED_KEYS = ['shopName', 'address', 'phone', 'footer', 'paoG', 'seerG', 'ownerPhone', 'coverDays', 'warnDays', 'ownerHash', 'fixedCosts', 'workDays', 'targetNet', 'oosOnline', 'onlineOpen'];
 const CLOUD = { ready: false, on: false, user: null, auth: null, fs: null, m: null, unsubs: [], pendingMap: {}, pending: false, error: null };
 
-function arrOf(col) { return { products, customers, ledger, sales, purchases, expenses, closings, orders }[col]; }
+function arrOf(col) { return { products, customers, ledger, sales, purchases, expenses, closings, orders, suppliers, supLedger }[col]; }
 function setArr(col, v) {
   if (col === 'products') products = v; else if (col === 'customers') customers = v; else if (col === 'ledger') ledger = v;
-  else if (col === 'sales') sales = v; else if (col === 'purchases') purchases = v; else if (col === 'expenses') expenses = v; else if (col === 'closings') closings = v; else if (col === 'orders') { v = v.map(o => { const x = Object.assign({}, o); delete x.createdAt; return x; }); orderAlert(v); orders = v; }
+  else if (col === 'sales') sales = v; else if (col === 'purchases') purchases = v; else if (col === 'expenses') expenses = v; else if (col === 'closings') closings = v; else if (col === 'suppliers') suppliers = v; else if (col === 'supLedger') supLedger = v; else if (col === 'orders') { v = v.map(o => { const x = Object.assign({}, o); delete x.createdAt; return x; }); orderAlert(v); orders = v; }
 }
 const clean = o => JSON.parse(JSON.stringify(o));
 const cref = (col, id) => CLOUD.m.doc(CLOUD.fs, 'shops', CLOUD.user.uid, col, id);

@@ -28,7 +28,7 @@ header h1 .bn b{display:block;font-size:20px;color:var(--yellow);white-space:now
 header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 11px;font-size:15px}
 main{padding:12px;padding-bottom:calc(var(--nav) + var(--bar) + 24px);max-width:820px;margin:0 auto}
 nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);display:flex;z-index:30}
-nav button{flex:1;border:0;background:none;font-size:13px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button{flex:1;min-width:0;border:0;background:none;font-size:12px;padding:0 2px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav button .ic{font-size:22px}
 nav button.on{color:var(--brown);font-weight:700;box-shadow:inset 0 3px 0 var(--gold)}
 .billbar{position:fixed;left:8px;right:8px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 8px);height:var(--bar);background:var(--gold);color:#003d1b;border-radius:14px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:18px;font-weight:700;z-index:25;box-shadow:0 4px 14px rgba(0,0,0,.2);border:0;width:auto}
@@ -100,6 +100,12 @@ h2{font-size:18px;margin:16px 0 8px}
 .empty{color:var(--muted);text-align:center;padding:28px 0}
 .ltr{direction:ltr;unicode-bidi:isolate}
 #printArea{display:none}
+.badge{position:absolute;top:-4px;right:-12px;background:var(--red);color:#fff;font:700 11px system-ui;font-style:normal;border-radius:9px;padding:1px 6px;line-height:1.4}
+.ord{background:#fff;border:2px solid var(--gold);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.ord.old{border:1px solid var(--line);opacity:.8}
+.ord .ol{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);direction:ltr}
+.ord .oh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ord small{display:block;color:var(--muted)}
 #splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 35%,#0a7a3a,#00652D 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;direction:ltr;transition:opacity .4s}
 #splash svg{width:190px}
 #splash .n1{font:700 25px "BDF Serif",Georgia,serif;letter-spacing:2px;margin-top:8px}
@@ -263,6 +269,7 @@ let sales = load('sales', []);
 let purchases = load('purchases', []);
 let expenses = load('expenses', []);
 let closings = load('closings', []);
+let orders = load('orders', []);
 let counter = load('counter', 0);
 let cart = load('cart', []);
 
@@ -312,6 +319,7 @@ const T = {
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
     listening: 'Listening… speak now, it stops by itself after a short pause', micHelp: 'Allow the microphone: tap the lock next to the address (or the app settings) → Microphone → Allow.', voiceBlocked: 'Speech is blocked here. On iPhone open the app in Safari instead of from the home screen, or use the keyboard microphone in the text box.', noSpeech: 'Nothing heard. Tap Speak and talk a bit louder or closer.', noMic: 'No microphone found or it is used by another app.', voiceNet: 'Speech needs internet.', voiceLangNo: 'This language is not available for speech on this phone. Try the other language button.', kbMic: '(tip: the microphone on your keyboard also works here)',
+    orders: 'Orders', newOrder: 'New order', newShort: 'New', cancelled: 'Cancelled', pickup: 'Pickup', delivery: 'Delivery', makeBill: 'Make bill', noOrders: 'No online orders yet. Share your order link with customers.', ordersNeedCloud: 'Online orders work when this phone is logged in to Online sync (Settings).', orderLinkInfo: 'Customers order with this link (put it in your WhatsApp Business profile, status and welcome message). Orders arrive here and in your WhatsApp.', shareLink: 'Share link', copied: 'Link copied', orderLink: 'Order link', qrInfo: 'Print this and put it on the counter or on the bags.', onlineOrders: 'Online order page', open: 'Open', onlineOpen: 'Online ordering is open', oosOnline: 'Show "out of stock" for products with stock 0', showOnline: 'Show on the online order page', orderMissing: 'These products are no longer in the shop and were left out', replaceBill: 'The current bill will be replaced by this order. Continue?',
     printLogo: 'Print logo on the receipt (turn off if the printer prints strange marks)',
     voiceBill: 'Voice bill', voiceHint: 'Tap the microphone and say e.g. "aadha kilo kaghazi badam aur ek pao kaju sada"', speak: 'Speak', stop: 'Stop', voiceOrType: 'Or type it:', noVoice: 'Speech is not supported in this browser. You can type instead.', micDenied: 'Microphone not allowed', notUnderstood: 'Not understood',
     target: 'Daily target', targetPeriod: 'Target', grossProfit: 'Gross profit', afterFixed: 'Profit after fixed costs', fixedPerDay: 'Fixed costs per day', targetNet: 'Own target', avgMargin: 'avg margin', noFixed: 'Fill in the monthly costs (rent, electricity, staff) below in Hisaab to see your daily target.', monthlyCosts: 'Monthly costs', perMonthShort: 'month', fixedCosts: 'Fixed costs per month', fixedInfo: 'Rent, electricity, staff salaries… Do not also enter these as daily expenses.', addCost: 'Add cost', workDays: 'Shop open days per month', targetNetMonth: 'Extra profit wanted per month (optional)', perMonth: 'Fixed costs per month', needPerDay: 'Needed per day',
@@ -373,6 +381,7 @@ const T = {
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
     listening: 'سن رہا ہے… اب بولیں، تھوڑا رکنے پر خود بند ہو جائے گا', micHelp: 'مائیک کی اجازت دیں: ایڈریس کے ساتھ تالے کا نشان (یا ایپ کی ترتیبات) ← مائیکروفون ← اجازت۔', voiceBlocked: 'یہاں آواز بند ہے۔ آئی فون پر ایپ سفاری میں کھولیں، یا لکھنے کے خانے میں کی بورڈ کا مائیک استعمال کریں۔', noSpeech: 'کچھ سنائی نہیں دیا۔ دوبارہ دبائیں اور ذرا اونچا بولیں۔', noMic: 'مائیک نہیں ملا یا کوئی اور ایپ استعمال کر رہی ہے۔', voiceNet: 'آواز کے لیے انٹرنیٹ ضروری ہے۔', voiceLangNo: 'اس فون پر یہ زبان دستیاب نہیں۔ دوسری زبان کا بٹن آزمائیں۔', kbMic: '(کی بورڈ کا مائیک بھی یہاں چلتا ہے)',
+    orders: 'آرڈرز', newOrder: 'نیا آرڈر', newShort: 'نیا', cancelled: 'منسوخ', pickup: 'دکان سے', delivery: 'ڈیلیوری', makeBill: 'بل بنائیں', noOrders: 'ابھی کوئی آن لائن آرڈر نہیں۔ اپنا آرڈر لنک گاہکوں کو بھیجیں۔', ordersNeedCloud: 'آن لائن آرڈر تب چلتے ہیں جب یہ فون آن لائن سنک میں لاگ ان ہو (ترتیبات)۔', orderLinkInfo: 'گاہک اس لنک سے آرڈر کرتے ہیں (واٹس ایپ بزنس پروفائل، اسٹیٹس اور خوش آمدید پیغام میں لگائیں)۔ آرڈر یہاں اور آپ کے واٹس ایپ پر آتے ہیں۔', shareLink: 'لنک بھیجیں', copied: 'لنک کاپی ہو گیا', orderLink: 'آرڈر لنک', qrInfo: 'اسے پرنٹ کر کے کاؤنٹر یا تھیلوں پر لگائیں۔', onlineOrders: 'آن لائن آرڈر صفحہ', open: 'کھولیں', onlineOpen: 'آن لائن آرڈر کھلے ہیں', oosOnline: 'جن چیزوں کا اسٹاک 0 ہے انہیں "ختم" دکھائیں', showOnline: 'آن لائن آرڈر صفحے پر دکھائیں', orderMissing: 'یہ چیزیں اب دکان میں نہیں، چھوڑ دی گئیں', replaceBill: 'موجودہ بل اس آرڈر سے بدل جائے گا۔ جاری رکھیں؟',
     printLogo: 'رسید پر لوگو پرنٹ کریں (اگر پرنٹر عجیب نشان چھاپے تو بند کریں)',
     voiceBill: 'بول کر بل', voiceHint: 'مائیک دبائیں اور بولیں مثلاً "آدھا کلو کاغذی بادام اور ایک پاؤ کاجو سادہ"', speak: 'بولیں', stop: 'رکیں', voiceOrType: 'یا لکھیں:', noVoice: 'اس براؤزر میں آواز کی سہولت نہیں۔ آپ لکھ سکتے ہیں۔', micDenied: 'مائیک کی اجازت نہیں', notUnderstood: 'سمجھ نہیں آیا',
     target: 'روزانہ ہدف', targetPeriod: 'ہدف', grossProfit: 'مجموعی منافع', afterFixed: 'مقررہ اخراجات کے بعد منافع', fixedPerDay: 'روزانہ مقررہ خرچ', targetNet: 'اپنا ہدف', avgMargin: 'اوسط منافع', noFixed: 'روزانہ ہدف دیکھنے کے لیے نیچے حساب میں ماہانہ اخراجات (کرایہ، بجلی، عملہ) لکھیں۔', monthlyCosts: 'ماہانہ اخراجات', perMonthShort: 'مہینہ', fixedCosts: 'ماہانہ مقررہ اخراجات', fixedInfo: 'کرایہ، بجلی، عملے کی تنخواہ… انہیں روزانہ خرچے میں دوبارہ نہ لکھیں۔', addCost: 'خرچ شامل کریں', workDays: 'مہینے میں دکان کھلنے کے دن', targetNetMonth: 'ماہانہ اضافی منافع کا ہدف (اختیاری)', perMonth: 'ماہانہ مقررہ اخراجات', needPerDay: 'روزانہ ضرورت',
@@ -398,7 +407,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.0.0';
+const VERSION = '3.1.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -465,9 +474,10 @@ const mHead = title => `<h3><span>${esc(title)}</span><button class="x" onclick=
 
 /* ================= NAV ================= */
 let tab = 'sell';
-const TABS = [['sell', '🛒'], ['stock', '📦'], ['khata', '📒'], ['reports', '📊'], ['settings', '⚙️']];
+const TABS = [['sell', '🛒'], ['orders', '📥'], ['stock', '📦'], ['khata', '📒'], ['reports', '📊'], ['settings', '⚙️']];
 function renderNav() {
-  $('#nav').innerHTML = TABS.map(([k, ic]) => `<button class="${tab === k ? 'on' : ''}" onclick="go('${k}')"><span class="ic">${ic}</span>${t(k)}</button>`).join('');
+  const nNew = orders.filter(o => o.status === 'new').length;
+  $('#nav').innerHTML = TABS.map(([k, ic]) => `<button class="${tab === k ? 'on' : ''}" onclick="go('${k}')"><span class="ic" style="position:relative">${ic}${k === 'orders' && nNew ? `<i class="badge">${nNew}</i>` : ''}</span>${t(k)}</button>`).join('');
 }
 function go(k) { tab = k; render(); window.scrollTo(0, 0); }
 function applyLang() {
@@ -484,7 +494,7 @@ function applyLang() {
 function toggleLang() { settings.lang = settings.lang === 'ur' ? 'en' : 'ur'; store('settings', settings); render(); }
 function render() {
   applyLang(); renderNav();
-  ({ sell: viewSell, stock: viewStock, khata: viewKhata, reports: viewReportsLocked, settings: viewSettingsLocked })[tab]();
+  ({ sell: viewSell, orders: viewOrders, stock: viewStock, khata: viewKhata, reports: viewReportsLocked, settings: viewSettingsLocked })[tab]();
   renderBillbar(); renderStatus();
 }
 let rTimer = null;
@@ -863,6 +873,9 @@ function completeSale() {
   cart.forEach(i => { const p = prod(i.pid); if (p) { p.stock = +(p.stock - i.qty).toFixed(4); dbStock(p.id, -i.qty); } });
   if (udhaar > 0) { const l = { id: uid(), custId, date: now, type: 'udhaar', amount: udhaar, saleId: sale.id, note: t('billNo') + ' #' + sale.no, device: settings.device || '' }; ledger.push(l); dbPut('ledger', l); }
   cart = []; store('cart', cart);
+  // mark the online order as billed only if this bill still holds the order's lines
+  if (pendingOrder && pendingOrder.lines.every(l => sale.items.some(i => i.id === l))) { const o = orders.find(x => x.id === pendingOrder.id); if (o) { o.status = 'billed'; o.saleNo = sale.no; dbUpdate('orders', o.id, { status: 'billed', saleNo: sale.no }); } }
+  pendingOrder = null;
   closeModal(); render();
   showReceipt(sale.id);
   if (settings.autoPrint && (settings.printMode === 'bt' || settings.printMode === 'rawbt')) printReceipt(sale.id);
@@ -1216,6 +1229,122 @@ function sendOrderList() {
   openWA('', L.join('\n'));
 }
 
+
+/* ================= ONLINE ORDERS ================= */
+// The order page (bestel.html) reads a public copy of the product list: names and sale prices only, never purchase prices.
+let pubTimer = null, lastPub = load('lastPub', '');
+function publishCatalog() {
+  if (!CLOUD.on || !CLOUD.pLoaded) return;
+  clearTimeout(pubTimer);
+  pubTimer = setTimeout(() => {
+    const data = {
+      name: settings.shopName || 'Balochistan Dry Fruit', phone: settings.phone || '', waPhone: settings.phone || '', address: settings.address || '',
+      open: settings.onlineOpen !== false,
+      items: settings.onlineOpen === false ? [] : products.filter(p => p.online !== false && p.sell > 0).map(p => {
+        const o = { id: p.id, name: p.name, nameUr: p.nameUr || '', unit: p.unit === 'pc' ? 'pc' : 'kg', sell: p.sell, paoPrice: p.paoPrice || 0, cat: catOf(p) };
+        if (settings.oosOnline) o.inStock = p.stock > 0;
+        return o;
+      }).sort((a, b) => a.name.localeCompare(b.name))
+    };
+    const js = JSON.stringify(data);
+    if (js === lastPub) return;
+    lastPub = js; store('lastPub', js);
+    // quiet on failure (e.g. before the new Firebase rules are published); it is tried again on the next change
+    try { CLOUD.m.setDoc(CLOUD.m.doc(CLOUD.fs, 'public', CLOUD.user.uid), { ...data, updated: new Date().toISOString() }).catch(e => { console.warn('catalog', e); lastPub = ''; store('lastPub', ''); }); } catch (e) { lastPub = ''; }
+  }, 2500);
+}
+const orderLink = () => CLOUD.user ? location.origin + location.pathname.replace(/[^/]*$/, '') + 'bestel.html?s=' + CLOUD.user.uid : '';
+let seenOrders = null;
+function orderAlert(list) {
+  const ids = new Set(list.map(o => o.id));
+  if (seenOrders) {
+    const fresh = list.filter(o => o.status === 'new' && !seenOrders.has(o.id));
+    if (fresh.length) {
+      toast('📥 ' + t('newOrder') + ': ' + fresh.map(o => o.name).join(', '));
+      try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+      try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.value = .15; o.start(); setTimeout(() => { o.frequency.value = 1175; }, 150); setTimeout(() => { o.stop(); a.close(); }, 350); } catch (e) {}
+    }
+  }
+  seenOrders = ids;
+}
+let pendingOrder = null;
+function viewOrders() {
+  if (!CLOUD.on) { $('#view').innerHTML = `<div class="card"><p>${t('ordersNeedCloud')}</p></div>`; return; }
+  const L = orders.slice().sort((a, b) => (a.status === 'new') - (b.status === 'new') || a.date.localeCompare(b.date)).reverse();
+  const card = o => {
+    const nw = o.status === 'new';
+    return `<div class="ord ${nw ? '' : 'old'}">
+      <div class="oh"><b class="ltr">#${esc(o.no)} · ${esc(o.name)}</b>${nw ? `<span class="badge" style="position:static">${t('newShort')}</span>` : o.status === 'billed' ? `<span class="pos">✓ ${t('billNo')} ${esc(o.saleNo || '')}</span>` : `<span class="neg">${t('cancelled')}</span>`}</div>
+      <small class="ltr">${esc(o.phone)} · ${o.mode === 'delivery' ? '🛵 ' + t('delivery') : '🏪 ' + t('pickup')} · ${fmtDate(o.date)}</small>
+      ${o.mode === 'delivery' && o.address ? `<small>📍 ${esc(o.address)}</small>` : ''}
+      ${nw ? (o.items || []).map(i => { const p = prod(i.pid); return `<div class="ol"><span>${esc(p ? pname(p) : i.name)} · ${esc(i.label)}</span><b>${money(i.total)}</b></div>`; }).join('') : ''}
+      <div class="ol" style="border:0"><span>${t('total')}</span><b>${money(o.total)}</b></div>
+      ${o.note ? `<small>📝 ${esc(o.note)}</small>` : ''}
+      ${nw ? `<div class="actions"><button class="btn green" onclick="orderToBill('${o.id}')">✓ ${t('makeBill')}</button><button class="btn wa" onclick="orderReply('${o.id}')">${t('whatsapp')}</button><button class="btn sec" onclick="orderCancel('${o.id}')">${t('cancel')}</button></div>` : ''}
+    </div>`;
+  };
+  $('#view').innerHTML = `<h2 style="margin-top:4px">📥 ${t('orders')}</h2>` + (L.slice(0, 60).map(card).join('') || `<div class="card"><div class="empty">${t('noOrders')}</div></div>`) +
+    `<div class="card"><small class="muted">${t('orderLinkInfo')}</small><div class="actions"><button class="btn sec sm" onclick="shareOrderLink()">🔗 ${t('shareLink')}</button></div></div>`;
+}
+function orderToBill(id) {
+  const o = orders.find(x => x.id === id); if (!o) return;
+  const lines = [], missing = [];
+  (o.items || []).forEach(i => {
+    const p = prod(i.pid); if (!p || !(p.sell > 0)) { missing.push(i.name); return; }
+    const parts = p.unit === 'pc' ? [['pc', i.n]] : [['kg', Math.floor(i.n / 4)], ['pao', i.n % 4]];
+    parts.filter(([, v]) => v > 0).forEach(([u, v]) => {
+      const old = sm; sm = { pid: p.id, unit: u, val: String(v) }; const c = smCalc(); sm = old;
+      if (c) lines.push({ id: uid(), pid: p.id, name: p.name, nameUr: p.nameUr, unit: p.unit, qty: c.qty, label: c.label, labelEn: c.labelEn, rate: c.rate || '', price: p.sell, buy: p.buy || 0, total: c.total });
+    });
+  });
+  if (missing.length) alert(t('orderMissing') + ': ' + missing.join(', '));
+  if (!lines.length) return;
+  if (cart.length && !confirm(t('replaceBill'))) return;
+  cart = lines; store('cart', cart); pendingOrder = { id, lines: lines.map(l => l.id) };
+  tab = 'sell'; render(); openBill();
+  const digits = String(o.phone || '').replace(/\D/g, '').slice(-10);
+  const c = customers.find(x => digits && String(x.phone || '').replace(/\D/g, '').slice(-10) === digits);
+  co.custId = c ? c.id : '__new'; if (!c) { co.newName = o.name; co.newPhone = o.phone; }
+  if (o.mode === 'delivery') co.discount = '';
+  renderBill();
+}
+function orderReply(id) {
+  const o = orders.find(x => x.id === id); if (!o) return;
+  openWA(o.phone, `Assalam-o-Alaikum ${o.name},\n${settings.shopName}: aap ka order #${o.no} (${money(o.total)}) humein mil gaya hai. ${o.mode === 'delivery' ? 'Jald deliver kar diya jayega.' : 'Tayyar hone par aap utha sakte hain.'}\nShukriya!`);
+}
+function orderCancel(id) {
+  if (!confirm(t('sure'))) return;
+  const o = orders.find(x => x.id === id); if (!o) return;
+  o.status = 'cancelled'; dbUpdate('orders', id, { status: 'cancelled' }); render();
+}
+async function shareOrderLink() {
+  const url = orderLink(); if (!url) return;
+  const text = `${settings.shopName}: order online / آن لائن آرڈر کریں\n${url}`;
+  try { if (navigator.share) { await navigator.share({ title: settings.shopName, text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('✓ ' + t('copied')); } catch (e) { prompt(t('orderLink'), url); }
+}
+function loadQR(cb) { if (window.qrcode) return cb(); const s = document.createElement('script'); s.src = 'qrcode.js'; s.onload = cb; document.head.appendChild(s); }
+function showQR() {
+  const url = orderLink(); if (!url) return;
+  loadQR(() => {
+    const q = qrcode(0, 'M'); q.addData(url); q.make();
+    openModal(mHead('📱 QR · ' + t('orderLink')) + `<div style="background:#fff;padding:16px;border-radius:12px;text-align:center">${q.createSvgTag({ cellSize: 6, margin: 2, scalable: true })}<div style="font:700 18px 'BDF Serif',Georgia,serif;color:var(--brown);margin-top:8px">${esc(settings.shopName)}</div><div class="muted" style="font-size:14px">Scan to order · آرڈر کے لیے اسکین کریں</div></div>
+      <p class="muted" style="font-size:14px">${t('qrInfo')}</p><div class="actions"><button class="btn sec" onclick="window.print()">🖨 ${t('print')}</button><button class="btn sec" onclick="closeModal()">${t('close')}</button></div>`);
+    $('#printArea').innerHTML = '';
+  });
+}
+function onlineCard() {
+  if (!CLOUD.on) return '';
+  const url = orderLink();
+  return `<div class="card"><h2 style="margin-top:0">🛍 ${t('onlineOrders')}</h2>
+    <p class="muted" style="font-size:14px">${t('orderLinkInfo')}</p>
+    <input readonly value="${esc(url)}" dir="ltr" onclick="this.select()">
+    <div class="actions"><button class="btn green" onclick="shareOrderLink()">🔗 ${t('shareLink')}</button><button class="btn sec" onclick="showQR()">📱 QR</button><button class="btn sec" onclick="window.open('${esc(url)}','_blank')">👁 ${t('open')}</button></div>
+    <label style="display:flex;gap:10px;align-items:center;color:inherit;font-size:16px;margin-top:12px"><input type="checkbox" style="width:22px;height:22px" ${settings.onlineOpen !== false ? 'checked' : ''} onchange="settings.onlineOpen=this.checked;dbSettings();render()"> ${t('onlineOpen')}</label>
+    <label style="display:flex;gap:10px;align-items:center;color:inherit;font-size:16px"><input type="checkbox" style="width:22px;height:22px" ${settings.oosOnline ? 'checked' : ''} onchange="settings.oosOnline=this.checked;dbSettings();render()"> ${t('oosOnline')}</label>
+  </div>`;
+}
+
 /* ================= STOCK ================= */
 let stockQ = '';
 function viewStock() {
@@ -1252,13 +1381,14 @@ function productForm(id) {
     <label>${t('paoPrice')}</label><input id="pfPao" type="number" inputmode="decimal" value="${esc(p.paoPrice || '')}">
     <div class="row">${id ? '' : `<div><label>${t('inStock')}</label><input id="pfStock" type="number" inputmode="decimal" value="${esc(p.stock)}"></div>`}
     <div><label>${t('minStock')}</label><input id="pfMin" type="number" inputmode="decimal" value="${esc(p.min)}"></div></div>
+    <label style="display:flex;gap:10px;align-items:center;color:inherit;font-size:16px"><input id="pfOnline" type="checkbox" style="width:22px;height:22px" ${p.online !== false ? 'checked' : ''}> ${t('showOnline')}</label>
     <div class="actions">${id ? `<button class="btn sec" onclick="adjustForm('${id}')">${t('adjust')}</button>` : ''}<button class="btn" onclick="saveProduct('${id || ''}')">${t('save')}</button></div>
     ${id ? `<div class="actions"><button class="btn red sm" onclick="deleteProduct('${id}')">${t('delete')}</button></div>` : ''}`);
 }
 function saveProduct(id) {
   const name = $('#pfName').value.trim(), nameUr = $('#pfUr').value.trim();
   if (!name && !nameUr) { toast(t('name') + '?'); return; }
-  const data = { name: name || nameUr, nameUr, unit: $('#pfUnit').value, sell: num($('#pfSell').value), buy: num($('#pfBuy').value), paoPrice: num($('#pfPao').value), min: num($('#pfMin').value), cat: $('#pfCat').value };
+  const data = { name: name || nameUr, nameUr, unit: $('#pfUnit').value, sell: num($('#pfSell').value), buy: num($('#pfBuy').value), paoPrice: num($('#pfPao').value), min: num($('#pfMin').value), cat: $('#pfCat').value, online: $('#pfOnline').checked };
   if (id) { Object.assign(prod(id), data); dbUpdate('products', id, data); }
   else { const np = { id: uid(), ...data, stock: num($('#pfStock').value) }; products.push(np); dbPut('products', np); }
   closeModal(); render(); toast(t('saved'));
@@ -1569,6 +1699,7 @@ function viewSettings() {
     </div>
     <button class="btn sec block" style="margin-bottom:10px" onclick="lockOwner()">🔐 ${t('lock')}</button>
     ${cloudCard()}
+    ${onlineCard()}
     ${printerCard()}
     <div class="card"><h2 style="margin-top:0">${t('shopInfo')}</h2>
       <label>${t('shopName')}</label><input id="sName" value="${esc(settings.shopName)}">
@@ -1683,16 +1814,16 @@ const FIREBASE_CONFIG = {
   appId: "1:116171352139:web:7092312d55e7b29c6285ce"
 };
 const FB_VER = '10.14.1';
-const COLS = ['products', 'customers', 'ledger', 'sales', 'purchases', 'expenses', 'closings'];
-const HIST_COLS = ['sales', 'purchases', 'expenses', 'closings'];
+const COLS = ['products', 'customers', 'ledger', 'sales', 'purchases', 'expenses', 'closings', 'orders'];
+const HIST_COLS = ['sales', 'purchases', 'expenses', 'closings', 'orders'];
 const HISTORY_DAYS = 400;
-const SHARED_KEYS = ['shopName', 'address', 'phone', 'footer', 'paoG', 'seerG', 'ownerPhone', 'coverDays', 'warnDays', 'ownerHash', 'fixedCosts', 'workDays', 'targetNet'];
+const SHARED_KEYS = ['shopName', 'address', 'phone', 'footer', 'paoG', 'seerG', 'ownerPhone', 'coverDays', 'warnDays', 'ownerHash', 'fixedCosts', 'workDays', 'targetNet', 'oosOnline', 'onlineOpen'];
 const CLOUD = { ready: false, on: false, user: null, auth: null, fs: null, m: null, unsubs: [], pendingMap: {}, pending: false, error: null };
 
-function arrOf(col) { return { products, customers, ledger, sales, purchases, expenses, closings }[col]; }
+function arrOf(col) { return { products, customers, ledger, sales, purchases, expenses, closings, orders }[col]; }
 function setArr(col, v) {
   if (col === 'products') products = v; else if (col === 'customers') customers = v; else if (col === 'ledger') ledger = v;
-  else if (col === 'sales') sales = v; else if (col === 'purchases') purchases = v; else if (col === 'expenses') expenses = v; else if (col === 'closings') closings = v;
+  else if (col === 'sales') sales = v; else if (col === 'purchases') purchases = v; else if (col === 'expenses') expenses = v; else if (col === 'closings') closings = v; else if (col === 'orders') { orderAlert(v); orders = v; }
 }
 const clean = o => JSON.parse(JSON.stringify(o));
 const cref = (col, id) => CLOUD.m.doc(CLOUD.fs, 'shops', CLOUD.user.uid, col, id);
@@ -1708,7 +1839,7 @@ function dbPut(col, obj) { store(col, arrOf(col)); if (CLOUD.on) safe(() => CLOU
 function dbUpdate(col, id, fields) { store(col, arrOf(col)); if (CLOUD.on) safe(() => CLOUD.m.setDoc(cref(col, id), clean(fields), { merge: true })); }
 function dbDel(col, id) { store(col, arrOf(col)); if (CLOUD.on) safe(() => CLOUD.m.deleteDoc(cref(col, id))); }
 function dbStock(pid, delta) { store('products', products); if (CLOUD.on) safe(() => CLOUD.m.setDoc(cref('products', pid), { stock: CLOUD.m.increment(delta) }, { merge: true })); }
-function dbSettings() { store('settings', settings); if (CLOUD.on) safe(() => CLOUD.m.setDoc(sref(), sharedSettings(), { merge: true })); }
+function dbSettings() { store('settings', settings); if (CLOUD.on) { safe(() => CLOUD.m.setDoc(sref(), sharedSettings(), { merge: true })); publishCatalog(); } }
 
 async function cloudInit() {
   if (!FIREBASE_CONFIG) return;
@@ -1745,7 +1876,7 @@ async function cloudStart(u) {
     CLOUD.unsubs.push(onSnapshot(q, { includeMetadataChanges: true }, snap => {
       setArr(col, snap.docs.map(d => col === 'products' ? Object.assign({ unit: 'kg', sell: 0, buy: 0, stock: 0, min: 0 }, d.data()) : d.data()));
       store(col, arrOf(col));
-      if (col === 'products' && !snap.metadata.fromCache) { CLOUD.pLoaded = true; maybeCatalog(); }
+      if (col === 'products' && !snap.metadata.fromCache) { CLOUD.pLoaded = true; maybeCatalog(); publishCatalog(); }
       CLOUD.pendingMap[col] = snap.metadata.hasPendingWrites;
       CLOUD.pending = Object.values(CLOUD.pendingMap).some(Boolean);
       scheduleRender();

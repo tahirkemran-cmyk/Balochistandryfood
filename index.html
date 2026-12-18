@@ -285,6 +285,7 @@ const T = {
     uploadAsk: 'This phone has bills or customers that are not online yet. Add them to the online data?',
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
+    target: 'Daily target', targetPeriod: 'Target', grossProfit: 'Gross profit', afterFixed: 'Profit after fixed costs', fixedPerDay: 'Fixed costs per day', targetNet: 'Own target', avgMargin: 'avg margin', noFixed: 'Fill in the fixed costs (rent, electricity, staff) in Settings to see your daily target.', fixedCosts: 'Fixed costs per month', fixedInfo: 'Rent, electricity, staff salaries… Do not also enter these as daily expenses.', addCost: 'Add cost', workDays: 'Shop open days per month', targetNetMonth: 'Extra profit wanted per month (optional)', perMonth: 'Fixed costs per month', needPerDay: 'Needed per day',
     ownerCode: 'Owner code', ownerCodeInfo: 'Needed to open Hisaab and Settings, and to delete all data. Same code on all phones.', currentCode: 'Current code', newCode: 'New code', repeatCode: 'Repeat new code', changeCode: 'Change code', codeMismatch: 'New code must be at least 4 digits and both entries the same.', lockedInfo: 'Only for the owner. Enter the code.', unlock: 'Open', lock: 'Lock',
     viaBills: 'on bills', viaKhata: 'written in khata', wholeShop: 'Whole shop',
     enterCode: 'Enter the code to delete all data:', wrongCode: 'Wrong code. Nothing was deleted.',
@@ -342,6 +343,7 @@ const T = {
     uploadAsk: 'اس فون پر کچھ بل یا گاہک ہیں جو ابھی آن لائن نہیں۔ انہیں آن لائن ڈیٹا میں شامل کریں؟',
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
+    target: 'روزانہ ہدف', targetPeriod: 'ہدف', grossProfit: 'مجموعی منافع', afterFixed: 'مقررہ اخراجات کے بعد منافع', fixedPerDay: 'روزانہ مقررہ خرچ', targetNet: 'اپنا ہدف', avgMargin: 'اوسط منافع', noFixed: 'روزانہ ہدف دیکھنے کے لیے ترتیبات میں مقررہ اخراجات (کرایہ، بجلی، عملہ) لکھیں۔', fixedCosts: 'ماہانہ مقررہ اخراجات', fixedInfo: 'کرایہ، بجلی، عملے کی تنخواہ… انہیں روزانہ خرچے میں دوبارہ نہ لکھیں۔', addCost: 'خرچ شامل کریں', workDays: 'مہینے میں دکان کھلنے کے دن', targetNetMonth: 'ماہانہ اضافی منافع کا ہدف (اختیاری)', perMonth: 'ماہانہ مقررہ اخراجات', needPerDay: 'روزانہ ضرورت',
     ownerCode: 'مالک کا کوڈ', ownerCodeInfo: 'حساب اور ترتیبات کھولنے اور سارا ڈیٹا حذف کرنے کے لیے۔ سب فونز پر ایک ہی کوڈ۔', currentCode: 'موجودہ کوڈ', newCode: 'نیا کوڈ', repeatCode: 'نیا کوڈ دوبارہ', changeCode: 'کوڈ تبدیل کریں', codeMismatch: 'نیا کوڈ کم از کم 4 ہندسے اور دونوں ایک جیسے ہوں۔', lockedInfo: 'صرف مالک کے لیے۔ کوڈ لکھیں۔', unlock: 'کھولیں', lock: 'بند کریں',
     viaBills: 'بلوں پر', viaKhata: 'کھاتے میں لکھا', wholeShop: 'پوری دکان',
     enterCode: 'سارا ڈیٹا حذف کرنے کے لیے کوڈ لکھیں:', wrongCode: 'غلط کوڈ۔ کچھ حذف نہیں ہوا۔',
@@ -364,7 +366,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '2.4.1';
+const VERSION = '2.5.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -916,6 +918,10 @@ function closingText(c) {
   L.push(`Udhaar wasooli (cash): ${money(c.collected)}`, `Kharcha: ${money(c.expenses)}`, `Munafa: ${money(c.profit)}`, '',
     `Opening cash: ${money(c.opening)}`, `Cash expected: ${money(c.expected)}`, `Cash counted: ${money(c.counted)}`,
     `Farq: ${c.diff > 0 ? '+' : ''}${money(c.diff)}${Math.abs(c.diff) < 1 ? ' ✅' : ' ⚠️'}`, `Left in drawer: ${money(c.left)}`);
+  if (fixedMonth() > 0) {
+    const d = dailyTarget(), got = c.profit - c.expenses;
+    L.push('', `Target munafa/din: ${money(d.gp)} — haasil: ${money(got)} (${d.gp > 0 ? Math.round(got / d.gp * 100) : 0}%)`, `Target sale/din: ${money(d.revenue)} — haasil: ${money(c.sales)}`);
+  }
   if (c.top && c.top.length) { L.push('', 'Top:'); c.top.forEach(x => L.push(`- ${x.name}: ${x.unit === 'pc' ? (+x.qty.toFixed(2)) + ' pcs' : fmtKg(x.qty)} (${money(x.rev)})`)); }
   const low = reorderAdvice().filter(a => a.need);
   if (low.length) { L.push('', 'Khareedna hai:'); low.slice(0, 8).forEach(a => L.push(`- ${a.p.name}: ${a.daysLeft < 0.5 ? 'khatam' : '±' + Math.round(a.daysLeft) + ' din'}`)); }
@@ -1148,6 +1154,61 @@ function periodRange() {
     default: return [new Date(0), new Date(8.64e15)];
   }
 }
+/* ================= FIXED COSTS & DAILY TARGET ================= */
+const DEF_FIXED = [{ name: 'Kiraya (rent)', amount: 0 }, { name: 'Bijli (electricity)', amount: 0 }, { name: 'Staff salary', amount: 0 }];
+const fixedList = () => Array.isArray(settings.fixedCosts) ? settings.fixedCosts : DEF_FIXED;
+const fixedMonth = () => fixedList().reduce((a, x) => a + (num(x.amount) || 0), 0);
+const workDays = () => num(settings.workDays) || 30;
+// average gross margin (profit / sales) of the last 30 days; falls back to the product list
+function avgMargin() {
+  const S = sales.filter(x => Date.now() - new Date(x.date) <= 30 * 864e5);
+  const tot = S.reduce((a, x) => a + x.total, 0), pr = S.reduce((a, x) => a + x.profit, 0);
+  if (tot > 0 && pr > 0) return pr / tot;
+  const P = products.filter(p => p.sell > 0 && p.buy > 0);
+  return P.length ? P.reduce((a, p) => a + (p.sell - p.buy) / p.sell, 0) / P.length : 0.25;
+}
+function dailyTarget() {
+  const fixedDay = fixedMonth() / workDays();
+  const netDay = (num(settings.targetNet) || 0) / workDays();
+  const gp = fixedDay + netDay, m = avgMargin();
+  return { fixedDay, netDay, gp, margin: m, revenue: m > 0 ? gp / m : 0 };
+}
+function targetCard(prof, exp, tot, days) {
+  if (!(fixedMonth() > 0)) return `<div class="banner" onclick="go('settings')">🎯 ${t('noFixed')}</div>`;
+  const d = dailyTarget();
+  const needGP = d.gp * days, needRev = d.revenue * days, got = prof - exp;
+  const bar = (v, max) => { const pc = max > 0 ? Math.max(0, Math.min(100, v / max * 100)) : 0; return `<div style="height:10px;background:#efe4d4;border-radius:6px;overflow:hidden;margin:4px 0 8px"><div style="height:100%;width:${pc}%;background:${pc >= 100 ? 'var(--green)' : 'var(--amber)'}"></div></div>`; };
+  const net = prof - exp - d.fixedDay * days;
+  return `<div class="card"><h2 style="margin-top:0">🎯 ${days > 1 ? t('targetPeriod') + ' (' + days + ' ' + t('days') + ')' : t('target')}</h2>
+    <div class="row" style="justify-content:space-between"><span>${t('grossProfit')}</span><b class="ltr">${money(got)} / ${money(needGP)}</b></div>${bar(got, needGP)}
+    <div class="row" style="justify-content:space-between"><span>${t('sales')}</span><b class="ltr">${money(tot)} / ${money(needRev)}</b></div>${bar(tot, needRev)}
+    <div class="row" style="justify-content:space-between"><span>${t('afterFixed')}</span><b class="ltr ${net >= 0 ? 'pos' : 'neg'}">${money(net)}</b></div>
+    <small class="muted" style="display:block;margin-top:6px">${t('fixedPerDay')}: <span class="ltr">${money(d.fixedDay)}</span>${d.netDay ? ' · ' + t('targetNet') + ': <span class="ltr">' + money(d.netDay) + '</span>/' + t('day') : ''} · ${t('avgMargin')}: <span class="ltr">${Math.round(d.margin * 100)}%</span></small></div>`;
+}
+function fixedCard() {
+  const L = fixedList();
+  const d = dailyTarget();
+  return `<div class="card"><h2 style="margin-top:0">🏠 ${t('fixedCosts')}</h2>
+    <p class="muted" style="font-size:14px">${t('fixedInfo')}</p>
+    <div id="fxList">${L.map((x, i) => `<div class="row" style="margin-bottom:6px"><input value="${esc(x.name)}" data-i="${i}" class="fxN"><input type="number" inputmode="decimal" value="${esc(x.amount || '')}" placeholder="Rs" class="fxA" style="flex:0 0 110px" dir="ltr"><button class="btn sec sm" style="flex:0 0 auto" onclick="fxRemove(${i})">✕</button></div>`).join('')}</div>
+    <button class="btn sec sm" onclick="fxAdd()">+ ${t('addCost')}</button>
+    <div class="row"><div><label>${t('workDays')}</label><input id="fxDays" type="number" inputmode="numeric" value="${workDays()}" dir="ltr"></div>
+    <div><label>${t('targetNetMonth')}</label><input id="fxNet" type="number" inputmode="decimal" value="${esc(settings.targetNet || '')}" placeholder="0" dir="ltr"></div></div>
+    <button class="btn block" style="margin-top:10px" onclick="fxSave()">${t('save')}</button>
+    ${fixedMonth() > 0 ? `<div class="preview" style="font-size:15px">${t('perMonth')}: <b class="ltr" style="display:inline;font-size:18px">${money(fixedMonth())}</b><br>${t('needPerDay')}:<br>${t('grossProfit')} <b class="ltr" style="display:inline;font-size:18px">${money(d.gp)}</b> · ${t('sales')} <b class="ltr" style="display:inline;font-size:18px">${money(d.revenue)}</b></div>` : ''}
+  </div>`;
+}
+function fxRead() {
+  const n = [...document.querySelectorAll('.fxN')].map(i => i.value.trim()), a = [...document.querySelectorAll('.fxA')].map(i => num(i.value));
+  return n.map((x, i) => ({ name: x, amount: a[i] })).filter(x => x.name || x.amount);
+}
+function fxAdd() { settings.fixedCosts = [...fxRead(), { name: '', amount: 0 }]; viewSettings(); }
+function fxRemove(i) { const L = fxRead(); L.splice(i, 1); settings.fixedCosts = L; viewSettings(); }
+function fxSave() {
+  settings.fixedCosts = fxRead(); settings.workDays = Math.min(31, Math.max(1, num($('#fxDays').value) || 30)); settings.targetNet = num($('#fxNet').value);
+  dbSettings(); render(); toast(t('saved'));
+}
+
 function viewReports() {
   const [a, b] = periodRange();
   const inR = x => { const d = new Date(x.date); return d >= a && d < b; };
@@ -1173,10 +1234,16 @@ function viewReports() {
   if (!settings.lastBackup) banner = `<div class="banner" onclick="go('settings')">💾 ${t('neverBackup')}</div>`;
   else if (Date.now() - new Date(settings.lastBackup) > 7 * 864e5) banner = `<div class="banner" onclick="go('settings')">💾 ${t('backupOld')}</div>`;
   const per = ['today', 'yesterday', 'days7', 'month', 'all'];
+  // days in the chosen period (up to now) for the fixed-cost share
+  const firstDate = sales.length ? Math.min(...sales.map(x => +new Date(x.date))) : Date.now();
+  const pStart = rp.period === 'all' ? dayStart(firstDate) : a;
+  const pDays = Math.max(1, Math.ceil((Math.min(+b, +dayStart(new Date()) + 864e5) - +pStart) / 864e5));
+  const tgtCard = targetCard(prof, exp, tot, pDays);
   $('#view').innerHTML = banner + `
     <div class="row" style="margin-bottom:8px"><button class="btn green" onclick="closingForm()">🔒 ${t('closeDay')}</button><button class="btn sec" style="flex:0 0 auto" onclick="lockOwner()">🔐 ${t('lock')}</button></div>
     <div class="chips">${per.map(k => `<button class="chip ${rp.period === k ? 'on' : ''}" onclick="rp.period='${k}';viewReports()">${t(k)}</button>`).join('')}<button class="chip ${rp.period === 'custom' ? 'on' : ''}" onclick="rp.period='custom';viewReports()">📅</button></div>
     ${rp.period === 'custom' ? `<div class="row"><div><label>${t('from')}</label><input type="date" value="${rp.from}" onchange="rp.from=this.value;viewReports()"></div><div><label>${t('to')}</label><input type="date" value="${rp.to}" onchange="rp.to=this.value;viewReports()"></div></div>` : ''}
+    ${tgtCard}
     <div class="stats">
       <div class="stat big"><small>${t('sales')} · ${S.length} ${t('nSales')}</small><b class="ltr">${money(tot)}</b></div>
       <div class="stat"><small>${t('profit')}</small><b class="ltr ${prof >= 0 ? 'pos' : 'neg'}">${money(prof)}</b></div>
@@ -1275,6 +1342,7 @@ function viewSettings() {
       <p class="muted" style="font-size:14px">${settings.lastBackup ? fmtDate(settings.lastBackup) : t('neverBackup')}</p>
       <div class="actions"><button class="btn green" onclick="makeBackup()">${t('makeBackup')}</button><button class="btn sec" onclick="$('#fileIn').click()">${t('restore')}</button></div>
     </div>
+    ${fixedCard()}
     <div class="card"><h2 style="margin-top:0">🔐 ${t('ownerCode')}</h2>
       <p class="muted" style="font-size:14px">${t('ownerCodeInfo')}</p>
       <label>${t('currentCode')}</label><input id="ocOld" type="password" inputmode="numeric" dir="ltr">
@@ -1377,7 +1445,7 @@ const FB_VER = '10.14.1';
 const COLS = ['products', 'customers', 'ledger', 'sales', 'purchases', 'expenses', 'closings'];
 const HIST_COLS = ['sales', 'purchases', 'expenses', 'closings'];
 const HISTORY_DAYS = 400;
-const SHARED_KEYS = ['shopName', 'address', 'phone', 'footer', 'paoG', 'seerG', 'ownerPhone', 'coverDays', 'warnDays', 'ownerHash'];
+const SHARED_KEYS = ['shopName', 'address', 'phone', 'footer', 'paoG', 'seerG', 'ownerPhone', 'coverDays', 'warnDays', 'ownerHash', 'fixedCosts', 'workDays', 'targetNet'];
 const CLOUD = { ready: false, on: false, user: null, auth: null, fs: null, m: null, unsubs: [], pendingMap: {}, pending: false, error: null };
 
 function arrOf(col) { return { products, customers, ledger, sales, purchases, expenses, closings }[col]; }

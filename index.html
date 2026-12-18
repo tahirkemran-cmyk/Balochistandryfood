@@ -319,6 +319,7 @@ const T = {
     uploadNow: "Upload this phone's data", resetCloudAsk: 'This logs out and removes the data from THIS phone only. Online data stays safe. Continue?',
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
     listening: 'Listening… speak now, it stops by itself after a short pause', micHelp: 'Allow the microphone: tap the lock next to the address (or the app settings) → Microphone → Allow.', voiceBlocked: 'Speech is blocked here. On iPhone open the app in Safari instead of from the home screen, or use the keyboard microphone in the text box.', noSpeech: 'Nothing heard. Tap Speak and talk a bit louder or closer.', noMic: 'No microphone found or it is used by another app.', voiceNet: 'Speech needs internet.', voiceLangNo: 'This language is not available for speech on this phone. Try the other language button.', kbMic: '(tip: the microphone on your keyboard also works here)',
+    scanBill: 'Scan purchase bill', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
     onPage: 'Products on the order page', notOnPage: 'Not shown (no price, or "show online" switched off)',
     orders: 'Orders', newOrder: 'New order', newShort: 'New', cancelled: 'Cancelled', pickup: 'Pickup', delivery: 'Delivery', makeBill: 'Make bill', noOrders: 'No online orders yet. Share your order link with customers.', ordersNeedCloud: 'Online orders work when this phone is logged in to Online sync (Settings).', orderLinkInfo: 'Customers order with this link (put it in your WhatsApp Business profile, status and welcome message). Orders arrive here and in your WhatsApp.', shareLink: 'Share link', copied: 'Link copied', orderLink: 'Order link', qrInfo: 'Print this and put it on the counter or on the bags.', onlineOrders: 'Online order page', open: 'Open', onlineOpen: 'Online ordering is open', oosOnline: 'Show "out of stock" for products with stock 0', showOnline: 'Show on the online order page', orderMissing: 'These products are no longer in the shop and were left out', replaceBill: 'The current bill will be replaced by this order. Continue?',
     printLogo: 'Print logo on the receipt (turn off if the printer prints strange marks)',
@@ -382,6 +383,7 @@ const T = {
     uploadNow: 'اس فون کا ڈیٹا اپ لوڈ کریں', resetCloudAsk: 'یہ لاگ آؤٹ کر کے صرف اس فون سے ڈیٹا ہٹائے گا۔ آن لائن ڈیٹا محفوظ رہے گا۔ جاری رکھیں؟',
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
     listening: 'سن رہا ہے… اب بولیں، تھوڑا رکنے پر خود بند ہو جائے گا', micHelp: 'مائیک کی اجازت دیں: ایڈریس کے ساتھ تالے کا نشان (یا ایپ کی ترتیبات) ← مائیکروفون ← اجازت۔', voiceBlocked: 'یہاں آواز بند ہے۔ آئی فون پر ایپ سفاری میں کھولیں، یا لکھنے کے خانے میں کی بورڈ کا مائیک استعمال کریں۔', noSpeech: 'کچھ سنائی نہیں دیا۔ دوبارہ دبائیں اور ذرا اونچا بولیں۔', noMic: 'مائیک نہیں ملا یا کوئی اور ایپ استعمال کر رہی ہے۔', voiceNet: 'آواز کے لیے انٹرنیٹ ضروری ہے۔', voiceLangNo: 'اس فون پر یہ زبان دستیاب نہیں۔ دوسری زبان کا بٹن آزمائیں۔', kbMic: '(کی بورڈ کا مائیک بھی یہاں چلتا ہے)',
+    scanBill: 'خریداری کی رسید اسکین کریں', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
     onPage: 'آرڈر صفحے پر چیزیں', notOnPage: 'نہیں دکھائی جا رہیں (قیمت نہیں، یا آن لائن دکھانا بند)',
     orders: 'آرڈرز', newOrder: 'نیا آرڈر', newShort: 'نیا', cancelled: 'منسوخ', pickup: 'دکان سے', delivery: 'ڈیلیوری', makeBill: 'بل بنائیں', noOrders: 'ابھی کوئی آن لائن آرڈر نہیں۔ اپنا آرڈر لنک گاہکوں کو بھیجیں۔', ordersNeedCloud: 'آن لائن آرڈر تب چلتے ہیں جب یہ فون آن لائن سنک میں لاگ ان ہو (ترتیبات)۔', orderLinkInfo: 'گاہک اس لنک سے آرڈر کرتے ہیں (واٹس ایپ بزنس پروفائل، اسٹیٹس اور خوش آمدید پیغام میں لگائیں)۔ آرڈر یہاں اور آپ کے واٹس ایپ پر آتے ہیں۔', shareLink: 'لنک بھیجیں', copied: 'لنک کاپی ہو گیا', orderLink: 'آرڈر لنک', qrInfo: 'اسے پرنٹ کر کے کاؤنٹر یا تھیلوں پر لگائیں۔', onlineOrders: 'آن لائن آرڈر صفحہ', open: 'کھولیں', onlineOpen: 'آن لائن آرڈر کھلے ہیں', oosOnline: 'جن چیزوں کا اسٹاک 0 ہے انہیں "ختم" دکھائیں', showOnline: 'آن لائن آرڈر صفحے پر دکھائیں', orderMissing: 'یہ چیزیں اب دکان میں نہیں، چھوڑ دی گئیں', replaceBill: 'موجودہ بل اس آرڈر سے بدل جائے گا۔ جاری رکھیں؟',
     printLogo: 'رسید پر لوگو پرنٹ کریں (اگر پرنٹر عجیب نشان چھاپے تو بند کریں)',
@@ -409,7 +411,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.1.4';
+const VERSION = '3.2.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1353,6 +1355,7 @@ let stockQ = '';
 function viewStock() {
   const value = products.reduce((s, p) => s + Math.max(p.stock, 0) * (p.buy || 0), 0);
   $('#view').innerHTML = `
+    <button class="btn green block" style="margin-bottom:8px;font-size:17px" onclick="scanStart()">📷 ${t('scanBill')}</button>
     <div class="row"><input type="search" placeholder="${t('search')}" value="${esc(stockQ)}" oninput="stockQ=this.value;renderStockList()"><button class="btn" style="flex:0 0 auto" onclick="productForm()">${t('addProduct')}</button></div>
     <div class="stat" style="margin-top:10px"><small>${t('stockValue')}</small><b class="ltr">${money(value)}</b></div>
     ${adviceCard()}
@@ -1421,6 +1424,139 @@ function savePurchase(id) {
   const pu = { id: uid(), date: new Date().toISOString(), pid: id, name: p.name, qty: q, price: pr, total: q * pr, supplier: $('#puSup').value.trim(), device: settings.device || '' };
   purchases.push(pu); dbPut('purchases', pu);
   closeModal(); render(); toast(t('saved'));
+}
+/* ================= SCAN PURCHASE BILL (AI) ================= */
+// A photo of a supplier's bill is read by Gemini (Google AI, free tier) through Firebase AI Logic.
+// Nothing is booked until the shop checks every line and taps Save.
+const AI_VER = '13.5.1';
+const AI_MODELS = ['gemini-3.7-flash', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite'];
+let aiApi = null;
+async function aiModel(name) {
+  if (!aiApi) {
+    const base = 'https://www.gstatic.com/firebasejs/' + AI_VER + '/';
+    const [appM, aiM] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-ai.js')]);
+    const app = appM.getApps().find(a => a.name === 'ai') || appM.initializeApp(FIREBASE_CONFIG, 'ai');
+    aiApi = { aiM, ai: aiM.getAI(app, { backend: new aiM.GoogleAIBackend() }) };
+  }
+  return aiApi.aiM.getGenerativeModel(aiApi.ai, { model: name, generationConfig: { responseMimeType: 'application/json', temperature: 0.1 } });
+}
+// make the photo smaller before sending (faster on mobile data)
+function shrinkImage(file, max = 1600) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.85).split(',')[1]);
+    };
+    img.onerror = rej; img.src = url;
+  });
+}
+function scanPrompt() {
+  const list = products.map(p => `${p.id} | ${p.name} | ${p.nameUr || ''} | ${p.unit === 'pc' ? 'pieces' : 'kg'} | last buy price ${p.buy || 0}`).join('\n');
+  return `You read handwritten or printed purchase bills from dry-fruit wholesalers in Pakistan (mostly Urdu handwriting, sometimes English).
+Typical columns: تعداد (count of bags/cartons/packets), تفصیل (description), ٹوٹل وزن (gross weight), صافی وزن or وزن (net weight), نرخ (rate per kg or per piece), رقم or روپے (amount in rupees).
+Weights are often written as "3-150" meaning 3 kg 150 g = 3.15 kg, "4-500" = 4.5 kg, "5-00" = 5 kg. Use the NET weight when two weights are given. Rate x weight should equal the amount: use that to check your reading.
+Words like کارٹن (carton), بوری (bag), پیکٹ (packet), عدد (pieces) describe the packing, not the product.
+At the bottom there can be the bill total (ٹوٹل / موجودہ بل), the amount paid, a previous balance (سابقہ بقایا) and the remaining balance (ٹوٹل بقایا).
+
+These are the shop's own products (id | English name | Urdu name | unit | last buy price):
+${list}
+
+For every line on the bill return:
+- "text": what is written (short, as read),
+- "productId": the id of the matching product from the list, or null if nothing matches (for example packing boxes or bags),
+- "qty": quantity in the product's unit (kg, or pieces for piece products). If no weight is written, compute qty = amount / rate; if there is no rate either, use amount / last buy price and set "estimated": true,
+- "rate": price per kg (or per piece), computed as amount / qty if not written,
+- "amount": the line amount in rupees,
+- "estimated": true when qty or rate was guessed, else false.
+Return only JSON in this form:
+{"supplier": string|null, "billNo": string|null, "date": "YYYY-MM-DD"|null, "items": [ ... ], "billTotal": number|null, "paid": number|null, "balance": number|null}`;
+}
+let scan = null;
+function scanStart() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.capture = 'environment';
+  inp.onchange = () => { if (inp.files[0]) scanRun(inp.files[0]); };
+  inp.click();
+}
+async function scanRun(file) {
+  openModal(mHead('📷 ' + t('scanBill')) + `<div class="preview" id="scanSt">⏳ ${t('scanReading')}</div>`);
+  let b64;
+  try { b64 = await shrinkImage(file); } catch (e) { $('#scanSt').innerHTML = '⚠ ' + t('scanNoImage'); return; }
+  let lastErr = null, data = null;
+  for (const m of AI_MODELS) {
+    try {
+      const model = await aiModel(m);
+      const r = await model.generateContent([scanPrompt(), { inlineData: { data: b64, mimeType: 'image/jpeg' } }]);
+      const txt = r.response.text().replace(/^```(?:json)?|```$/g, '').trim();
+      data = JSON.parse(txt); break;
+    } catch (e) {
+      lastErr = e; console.warn('AI', m, e);
+      const msg = String(e && e.message || e);
+      if (/API has not been used|disabled|PERMISSION_DENIED|firebasevertexai|api-not-enabled|403/i.test(msg)) break;   // not switched on: other models will fail too
+    }
+  }
+  if (!data) {
+    const msg = String(lastErr && lastErr.message || lastErr || '');
+    const el = $('#scanSt'); if (!el) return;
+    el.innerHTML = /API has not been used|disabled|PERMISSION_DENIED|firebasevertexai|api-not-enabled|403/i.test(msg) ? '⚠ ' + t('scanNotOn')
+      : /quota|429|RESOURCE_EXHAUSTED/i.test(msg) ? '⚠ ' + t('scanQuota') : !navigator.onLine ? '⚠ ' + t('voiceNet') : '⚠ ' + t('scanFail') + `<br><small class="ltr">${esc(msg.slice(0, 160))}</small>`;
+    return;
+  }
+  scan = {
+    supplier: data.supplier || '', billNo: data.billNo || '', date: data.date || '', billTotal: num(data.billTotal), paid: num(data.paid), balance: num(data.balance),
+    rows: (Array.isArray(data.items) ? data.items : []).map(i => ({ text: String(i.text || ''), pid: prod(i.productId) ? i.productId : '', qty: num(i.qty), amount: num(i.amount), est: !!i.estimated, on: true }))
+  };
+  scan.rows.forEach(r => { if (!r.pid) r.on = false; });
+  scanReview();
+}
+function scanReview() {
+  const opts = sel => `<option value="">— ${t('scanSkip')} —</option><option value="__exp" ${sel === '__exp' ? 'selected' : ''}>➕ ${t('expenses')}</option>` +
+    products.slice().sort((a, b) => pname(a).localeCompare(pname(b))).map(p => `<option value="${p.id}" ${sel === p.id ? 'selected' : ''}>${esc(pname(p))}</option>`).join('');
+  const sum = scan.rows.filter(r => r.on).reduce((a, r) => a + r.amount, 0);
+  const allSum = scan.rows.reduce((a, r) => a + r.amount, 0);
+  openModal(mHead('📷 ' + t('scanCheck')) + `
+    <div class="row"><div><label>${t('supplier')}</label><input value="${esc(scan.supplier)}" oninput="scan.supplier=this.value"></div><div style="flex:0 0 34%"><label>${t('billNo')}</label><input dir="ltr" value="${esc(scan.billNo)}" oninput="scan.billNo=this.value"></div></div>
+    <p class="muted" style="font-size:13px">${t('scanCheckInfo')}</p>
+    ${scan.rows.map((r, i) => {
+      const p = prod(r.pid), rate = r.qty > 0 ? r.amount / r.qty : 0;
+      return `<div class="card" style="padding:9px;margin-bottom:8px;${r.on ? '' : 'opacity:.55'}">
+        <div class="row" style="align-items:flex-start"><input type="checkbox" style="flex:0 0 22px;width:22px;height:22px;margin-top:4px" ${r.on ? 'checked' : ''} onchange="scan.rows[${i}].on=this.checked;scanReview()">
+        <div style="flex:1"><small class="muted">"${esc(r.text)}"</small><select onchange="scan.rows[${i}].pid=this.value;scan.rows[${i}].on=!!this.value;scanReview()">${opts(r.pid)}</select></div></div>
+        ${r.pid === '__exp' ? `<div class="row"><div><label>${t('amount')} (Rs)</label><input type="number" inputmode="decimal" value="${r.amount || ''}" onchange="scan.rows[${i}].amount=num(this.value);scanReview()"></div></div>` :
+        `<div class="row"><div><label>${t('qty')} (${p && p.unit === 'pc' ? t('pcs') : t('kg')})</label><input type="number" inputmode="decimal" step="any" value="${r.qty || ''}" onchange="scan.rows[${i}].qty=num(this.value);scan.rows[${i}].est=false;scanReview()" ${r.est ? 'style="border-color:var(--amber);background:#fff8e6"' : ''}></div>
+        <div><label>${t('amount')} (Rs)</label><input type="number" inputmode="decimal" value="${r.amount || ''}" onchange="scan.rows[${i}].amount=num(this.value);scanReview()"></div></div>
+        <small class="${r.est ? 'warn' : 'muted'}">${r.est ? '⚠ ' + t('scanEst') + ' · ' : ''}${t('buyPrice')}: <span class="ltr">${rate ? money(rate) : '—'}</span>${p && p.buy && rate ? ` (${t('scanWas')} <span class="ltr">${money(p.buy)}</span>)` : ''}</small>`}
+      </div>`;
+    }).join('') || `<div class="empty">${t('nothing')}</div>`}
+    <div class="card list">
+      <div class="it"><div class="grow">${t('scanLinesSum')}</div><b class="ltr">${money(allSum)}</b></div>
+      ${scan.billTotal ? `<div class="it"><div class="grow">${t('scanBillTotal')}</div><b class="ltr ${Math.abs(scan.billTotal - allSum) < 1 ? 'pos' : 'neg'}">${money(scan.billTotal)}</b></div>` : ''}
+      ${scan.paid ? `<div class="it"><div class="grow">${t('scanPaid')}</div><b class="ltr">${money(scan.paid)}</b></div>` : ''}
+      ${scan.balance ? `<div class="it"><div class="grow">${t('scanBalance')}</div><b class="ltr neg">${money(scan.balance)}</b></div>` : ''}
+      <div class="it"><div class="grow"><b>${t('scanToBook')}</b></div><b class="ltr">${money(sum)}</b></div>
+    </div>
+    <button class="btn green block" onclick="scanSave()">✓ ${t('scanSave')} (${scan.rows.filter(r => r.on && r.pid).length})</button>`);
+}
+function scanSave() {
+  const rows = scan.rows.filter(r => r.on && r.pid);
+  if (rows.some(r => r.pid !== '__exp' && !(r.qty > 0))) { toast(t('invalid')); return; }
+  const now = new Date().toISOString(), sup = (scan.supplier || '').trim(), bill = (scan.billNo || '').trim();
+  rows.forEach(r => {
+    if (r.pid === '__exp') {
+      const ex = { id: uid(), date: now, desc: (sup ? sup + ': ' : '') + r.text, amount: r.amount, device: settings.device || '' };
+      expenses.push(ex); dbPut('expenses', ex); return;
+    }
+    const p = prod(r.pid); if (!p) return;
+    const pr = r.qty > 0 ? +(r.amount / r.qty).toFixed(2) : 0, old = Math.max(p.stock, 0);
+    if (pr > 0) p.buy = old > 0 && p.buy > 0 ? +((old * p.buy + r.qty * pr) / (old + r.qty)).toFixed(2) : pr;
+    p.stock = +(p.stock + r.qty).toFixed(4);
+    dbUpdate('products', p.id, { buy: p.buy || 0 }); dbStock(p.id, r.qty);
+    const pu = { id: uid(), date: now, pid: p.id, name: p.name, qty: r.qty, price: pr, total: r.amount, supplier: sup + (bill ? ' #' + bill : ''), device: settings.device || '', scanned: true };
+    purchases.push(pu); dbPut('purchases', pu);
+  });
+  scan = null; closeModal(); render(); toast('✓ ' + rows.length + ' ' + t('items'));
 }
 function adjustForm(id) {
   const p = prod(id);

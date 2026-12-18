@@ -409,7 +409,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.1.1';
+const VERSION = '3.1.2';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1255,7 +1255,7 @@ function publishCatalog() {
     try { CLOUD.m.setDoc(CLOUD.m.doc(CLOUD.fs, 'public', CLOUD.user.uid), { ...data, updated: new Date().toISOString() }).catch(e => { console.warn('catalog', e); lastPub = ''; store('lastPub', ''); }); } catch (e) { lastPub = ''; }
   }, 2500);
 }
-const orderLink = () => CLOUD.user ? location.origin + location.pathname.replace(/[^/]*$/, '') + 'bestel.html?s=' + CLOUD.user.uid : '';
+const orderLink = () => CLOUD.user ? location.origin + location.pathname.replace(/[^/]*$/, '') + 'order' : '';   // short link; the page finds the shop itself
 let seenOrders = null;
 function orderAlert(list) {
   const ids = new Set(list.map(o => o.id));

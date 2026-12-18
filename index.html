@@ -182,7 +182,13 @@ const CATALOG = [
   { id: 'cat-dangri', name: 'Dangri', nameUr: 'ڈنگری', sell: 480, buy: 280, stock: 5 },
   { id: 'cat-popcorn', name: 'Popcorn', nameUr: 'پاپ کارن', sell: 1000, paoPrice: 250, buy: 700, stock: 5 },
   { id: 'cat-gur-mix-dry-fruit', name: 'Gur Mix Dry Fruit', nameUr: 'گڑ مکس ڈرائی فروٹ', sell: 1000, buy: 800, stock: 10 },
-  { id: 'cat-gur-peanut', name: 'Gur Peanut Wala', nameUr: 'گڑ مونگ پھلی والا', sell: 400, buy: 280, stock: 10 }
+  { id: 'cat-gur-peanut', name: 'Gur Peanut Wala', nameUr: 'گڑ مونگ پھلی والا', sell: 400, buy: 280, stock: 10 },
+  // Premium khajoor (added with starting stock)
+  { id: 'cat-sukari-khajoor', name: 'Sukari Khajoor (Kafi)', nameUr: 'سکری کھجور (کافی)', sell: 3000, buy: 2200, stock: 3 },
+  { id: 'cat-mashroob', name: 'Mashroob (Carton)', nameUr: 'مشروب کھجور (کارٹن)', sell: 3000, buy: 2400, stock: 5 },
+  { id: 'cat-anbar', name: 'Anbar (Carton)', nameUr: 'عنبر کھجور (کارٹن)', sell: 4000, buy: 3000, stock: 4.5 },
+  { id: 'cat-sanawi', name: 'Sanawi (Carton)', nameUr: 'سناوی کھجور (کارٹن)', sell: 3000, buy: 2400, stock: 5 },
+  { id: 'cat-ajwa-khajoor', name: 'Ajwa Khajoor', nameUr: 'عجوہ کھجور', sell: 3200, buy: 2400, stock: 5 }
 ];
 // Categories for the sell screen
 const CATS = [
@@ -200,7 +206,7 @@ const CAT_OF = {};
 [['badam', 'china-badam kaghazi-badam golden-badam badam-giri-bari badam-giri australia-giri-badam'],
  ['kaju', 'kaju-roasted kaju-sada pista-maghz pista-sulphur'],
  ['akhrot', 'giri-akhrot-white giri-akhrot-desi akhrot-china-1 akhrot-china-white'],
- ['mewa', 'rabi-khajoor irani-khajoor china-kishmish qandahari-kishmish singharkhani-1 singharkhani-2 sundarkhani-nimko khubani-gol irani-mewa mix-dry-fruit-2 khopra-slice khopa-dhula'],
+ ['mewa', 'sukari-khajoor mashroob anbar sanawi ajwa-khajoor rabi-khajoor irani-khajoor china-kishmish qandahari-kishmish singharkhani-1 singharkhani-2 sundarkhani-nimko khubani-gol irani-mewa mix-dry-fruit-2 khopra-slice khopa-dhula'],
  ['chana', 'pumpkin-seeds desi-chana-giri irani-chana-giri moong-phali-filter daal-chana meetha-makhana sago-dana'],
  ['mithai', 'desi-ghee-patti aam-sada-patti noor-rewri noor-rewri-gol misri mix-moti-nimko bareek-nimko nimko'],
  ['masala', 'kali-mirch haldi-powder mirch-powder dhania-powder bari-mirch sabz-qahwa'],
@@ -358,7 +364,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '2.4.0';
+const VERSION = '2.4.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1441,7 +1447,7 @@ async function cloudStart(u) {
   }, e => console.error(e)));
 }
 // One-time product list update (runs once for the whole shop, from whichever phone is online first).
-const CATALOG_V = 8;
+const CATALOG_V = 9;
 // Name corrections applied once (only the name changes, prices and stock stay)
 const RENAMES = { 6: ['cat-singharkhani-1', 'cat-singharkhani-2'] };
 

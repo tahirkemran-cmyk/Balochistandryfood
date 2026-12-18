@@ -409,7 +409,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.1.2';
+const VERSION = '3.1.3';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1826,7 +1826,7 @@ const CLOUD = { ready: false, on: false, user: null, auth: null, fs: null, m: nu
 function arrOf(col) { return { products, customers, ledger, sales, purchases, expenses, closings, orders }[col]; }
 function setArr(col, v) {
   if (col === 'products') products = v; else if (col === 'customers') customers = v; else if (col === 'ledger') ledger = v;
-  else if (col === 'sales') sales = v; else if (col === 'purchases') purchases = v; else if (col === 'expenses') expenses = v; else if (col === 'closings') closings = v; else if (col === 'orders') { orderAlert(v); orders = v; }
+  else if (col === 'sales') sales = v; else if (col === 'purchases') purchases = v; else if (col === 'expenses') expenses = v; else if (col === 'closings') closings = v; else if (col === 'orders') { v = v.map(o => { const x = Object.assign({}, o); delete x.createdAt; return x; }); orderAlert(v); orders = v; }
 }
 const clean = o => JSON.parse(JSON.stringify(o));
 const cref = (col, id) => CLOUD.m.doc(CLOUD.fs, 'shops', CLOUD.user.uid, col, id);
@@ -1877,7 +1877,8 @@ async function cloudStart(u) {
     let q = collection(CLOUD.fs, 'shops', u.uid, col);
     if (HIST_COLS.includes(col)) q = query(q, where('date', '>=', cutoff));
     CLOUD.unsubs.push(onSnapshot(q, { includeMetadataChanges: true }, snap => {
-      setArr(col, snap.docs.map(d => col === 'products' ? Object.assign({ unit: 'kg', sell: 0, buy: 0, stock: 0, min: 0 }, d.data()) : d.data()));
+      // always take the record's id from the database (orders placed by customers do not carry it inside)
+      setArr(col, snap.docs.map(d => col === 'products' ? Object.assign({ unit: 'kg', sell: 0, buy: 0, stock: 0, min: 0 }, d.data(), { id: d.id }) : Object.assign({}, d.data(), { id: d.id })));
       store(col, arrOf(col));
       if (col === 'products' && !snap.metadata.fromCache) { CLOUD.pLoaded = true; maybeCatalog(); publishCatalog(); }
       CLOUD.pendingMap[col] = snap.metadata.hasPendingWrites;

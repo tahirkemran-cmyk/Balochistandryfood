@@ -419,7 +419,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.5.1';
+const VERSION = '3.5.2';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -865,11 +865,10 @@ function coUpdate() {
   const el = $('#coSum'); if (el) el.innerHTML = (disc ? `<small class="ltr">${money(sub)} − ${money(disc)}</small>` : '') + `${t('total')}<b class="ltr">${money(total)}</b>${extra}`;
 }
 function removeItem(id) { cart = cart.filter(i => i.id !== id); store('cart', cart); renderBillbar(); if (cart.length) renderBill(); else closeModal(); }
-// Bill numbers start again at 1 after every day closing (per phone letter: A1, A2 … / B1, B2 …)
+// One running number for the whole shop (A1, B2, A3 … letter = phone), back to 1 after every day closing
 function nextBillNo() {
-  const dev = settings.device || '';
   const last = closings.filter(c => c.device === '*').reduce((m, c) => c.date > m ? c.date : m, '');
-  return sales.filter(x => (!last || x.date > last) && devOf(x) === dev)
+  return sales.filter(x => !last || x.date > last)
     .reduce((m, x) => Math.max(m, parseInt(String(x.no || '').replace(/^\D+/, '')) || 0), 0) + 1;
 }
 function completeSale() {

@@ -323,6 +323,7 @@ const T = {
     listening: 'Listening… speak now, it stops by itself after a short pause', micHelp: 'Allow the microphone: tap the lock next to the address (or the app settings) → Microphone → Allow.', voiceBlocked: 'Speech is blocked here. On iPhone open the app in Safari instead of from the home screen, or use the keyboard microphone in the text box.', noSpeech: 'Nothing heard. Tap Speak and talk a bit louder or closer.', noMic: 'No microphone found or it is used by another app.', voiceNet: 'Speech needs internet.', voiceLangNo: 'This language is not available for speech on this phone. Try the other language button.', kbMic: '(tip: the microphone on your keyboard also works here)',
     otherMoney: 'Other (not from drawer)',
     enterBill: 'Enter purchase bill', billInfo: 'Add every product on the bill with quantity and amount. Stock goes up and the supplier khata is updated in one go.', addLine: 'Add product', chooseProduct: 'choose product', newPurchase: 'Purchase (stock + bill)', amountOnly: 'Only an amount (old balance, no stock)', onCredit: 'Not paid yet — put on supplier khata',
+    zeroIfNothing: '0 if nothing paid', tooLittle: 'Too little received, missing', restToKhata: 'Put the rest on the khata', toKhata: 'On khata', fillPaid: 'Fill in how much the customer paid now (0 if nothing)', allPaidCash: 'Everything is paid — choose Cash or Digital',
     suppliers: 'Suppliers', weOwe: 'We still owe suppliers', weOweThem: 'We still owe', addSupplier: '+ Add supplier', newSupplier: 'New supplier', payToSup: 'Paid to supplier', supBill: 'Bill (on credit)', cashFromDrawer: 'Cash from drawer', paidSuppliers: 'Cash paid to suppliers', scanToSupKhata: 'Add to supplier khata', scanStillOpen: 'Still to pay after this', scanned: 'scanned bill', paidAtPurchase: 'paid at purchase',
     scanBill: 'Scan purchase bill', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
     onPage: 'Products on the order page', notOnPage: 'Not shown (no price, or "show online" switched off)',
@@ -390,6 +391,7 @@ const T = {
     listening: 'سن رہا ہے… اب بولیں، تھوڑا رکنے پر خود بند ہو جائے گا', micHelp: 'مائیک کی اجازت دیں: ایڈریس کے ساتھ تالے کا نشان (یا ایپ کی ترتیبات) ← مائیکروفون ← اجازت۔', voiceBlocked: 'یہاں آواز بند ہے۔ آئی فون پر ایپ سفاری میں کھولیں، یا لکھنے کے خانے میں کی بورڈ کا مائیک استعمال کریں۔', noSpeech: 'کچھ سنائی نہیں دیا۔ دوبارہ دبائیں اور ذرا اونچا بولیں۔', noMic: 'مائیک نہیں ملا یا کوئی اور ایپ استعمال کر رہی ہے۔', voiceNet: 'آواز کے لیے انٹرنیٹ ضروری ہے۔', voiceLangNo: 'اس فون پر یہ زبان دستیاب نہیں۔ دوسری زبان کا بٹن آزمائیں۔', kbMic: '(کی بورڈ کا مائیک بھی یہاں چلتا ہے)',
     otherMoney: 'دیگر (دراز سے نہیں)',
     enterBill: 'خریداری کا بل لکھیں', billInfo: 'بل کی ہر چیز مقدار اور رقم کے ساتھ لکھیں۔ مال بڑھے گا اور سپلائر کھاتہ ایک ساتھ اپ ڈیٹ ہوگا۔', addLine: 'چیز شامل کریں', chooseProduct: 'چیز چنیں', newPurchase: 'خریداری (مال + بل)', amountOnly: 'صرف رقم (پرانا باقی، مال نہیں)', onCredit: 'ابھی ادا نہیں — سپلائر کھاتے میں ڈالیں',
+    zeroIfNothing: 'کچھ نہیں دیا تو 0', tooLittle: 'کم ملے، باقی', restToKhata: 'باقی کھاتے میں ڈالیں', toKhata: 'کھاتے میں', fillPaid: 'لکھیں گاہک نے ابھی کتنے دیے (کچھ نہیں تو 0)', allPaidCash: 'پوری رقم ادا ہے — نقد یا ڈیجیٹل چنیں',
     suppliers: 'سپلائرز', weOwe: 'سپلائرز کو کل دینا ہے', weOweThem: 'ہمیں دینا ہے', addSupplier: '+ نیا سپلائر', newSupplier: 'نیا سپلائر', payToSup: 'سپلائر کو ادا کیا', supBill: 'بل (ادھار)', cashFromDrawer: 'دراز سے نقد', paidSuppliers: 'سپلائرز کو نقد دیا', scanToSupKhata: 'سپلائر کھاتے میں ڈالیں', scanStillOpen: 'اس کے بعد باقی', scanned: 'اسکین شدہ بل', paidAtPurchase: 'خریداری پر ادا',
     scanBill: 'خریداری کی رسید اسکین کریں', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
     onPage: 'آرڈر صفحے پر چیزیں', notOnPage: 'نہیں دکھائی جا رہیں (قیمت نہیں، یا آن لائن دکھانا بند)',
@@ -419,7 +421,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.5.2';
+const VERSION = '3.6.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -842,8 +844,8 @@ function renderBill() {
     <label>${t('customer')}${co.method !== 'khata' ? ' (' + (settings.lang === 'ur' ? 'اختیاری' : 'optional') + ')' : ''}</label>
     <select id="coCust" onchange="co.custId=this.value;renderBill()"><option value="">${t('chooseCustomer')}</option>${custOpts}<option value="__new" ${co.custId === '__new' ? 'selected' : ''}>${t('newCustomer')}</option></select>
     ${co.custId === '__new' ? `<div class="row"><div><label>${t('name')}</label><input value="${esc(co.newName)}" oninput="co.newName=this.value"></div><div><label>${t('phone')}</label><input type="tel" value="${esc(co.newPhone)}" oninput="co.newPhone=this.value"></div></div>` : ''}
-    ${co.method === 'digital' ? '' : `<label>${co.method === 'cash' ? t('received') : t('paidNow')} (Rs)</label>
-    <input id="coRec" type="number" inputmode="decimal" value="${esc(co.received)}" oninput="co.received=this.value;coUpdate()">`}
+    ${co.method === 'digital' ? '' : `<label>${co.method === 'cash' ? t('received') : t('paidNow')} (Rs) <b style="color:var(--red)">*</b></label>
+    <input id="coRec" type="number" inputmode="decimal" value="${esc(co.received)}" placeholder="${co.method === 'khata' ? t('zeroIfNothing') : ''}" oninput="co.received=this.value;coUpdate()">`}
     ${co.method === 'khata' ? `<div class="seg"><button class="${co.payVia !== 'digital' ? 'on' : ''}" onclick="co.payVia='cash';renderBill()">💵 ${t('cash')}</button><button class="${co.payVia === 'digital' ? 'on' : ''}" onclick="co.payVia='digital';renderBill()">📱 ${t('digital')}</button></div>` : ''}
     <div class="preview" id="coSum"></div>
     <div class="actions"><button class="btn sec" onclick="if(confirm(t('sure'))){cart=[];store('cart',cart);closeModal();renderBillbar()}">${t('clear')}</button><button class="btn green" onclick="completeSale()">✓ ${t('confirmSale')}</button></div>`);
@@ -859,9 +861,11 @@ function coTotals() {
 function coUpdate() {
   const { sub, disc, total, rec } = coTotals();
   let extra = '';
-  if (co.method === 'cash' && rec > 0) extra = `<small>${t('change')}: <b class="ltr" style="display:inline;font-size:20px;color:${rec >= total ? 'var(--green)' : 'var(--red)'}">${money(rec - total)}</b></small>`;
-  if (co.method === 'digital') extra = `<small>📱 ${esc(chLabel(co.channel))}</small>`;
-  if (co.method === 'khata') extra = `<small>${t('udhaar')}: <b class="ltr neg" style="display:inline;font-size:20px">${money(Math.max(total - rec, 0))}</b></small>`;
+  const filled = co.received !== '' && co.received !== null && co.received !== undefined;
+  if (co.method === 'cash' && filled && rec >= total) extra = `<small>${t('change')}: <b class="ltr" style="display:inline;font-size:20px;color:var(--green)">${money(rec - total)}</b></small>`;
+  if (co.method === 'cash' && filled && rec < total) extra = `<small style="color:var(--red)">⚠ ${t('tooLittle')}: <b class="ltr" style="display:inline">${money(total - rec)}</b></small><button class="btn red sm" style="margin-top:6px" onclick="co.method='khata';renderBill()">📒 ${t('restToKhata')}</button>`;
+  if (co.method === 'digital') extra = `<small>📱 ${esc(chLabel(co.channel))}: <b class="ltr" style="display:inline">${money(total)}</b></small>`;
+  if (co.method === 'khata') extra = filled ? `<small>${co.payVia === 'digital' ? '📱' : '💵'} ${t('paidNow')}: <b class="ltr pos" style="display:inline;font-size:18px">${money(Math.min(rec, total))}</b> · 📒 ${t('toKhata')}: <b class="ltr neg" style="display:inline;font-size:20px">${money(Math.max(total - rec, 0))}</b></small>` : `<small style="color:var(--red)">⚠ ${t('fillPaid')}</small>`;
   const el = $('#coSum'); if (el) el.innerHTML = (disc ? `<small class="ltr">${money(sub)} − ${money(disc)}</small>` : '') + `${t('total')}<b class="ltr">${money(total)}</b>${extra}`;
 }
 function removeItem(id) { cart = cart.filter(i => i.id !== id); store('cart', cart); renderBillbar(); if (cart.length) renderBill(); else closeModal(); }
@@ -881,6 +885,10 @@ function completeSale() {
     customers.push(c); dbPut('customers', c); custId = c.id;
   }
   if (co.method === 'khata' && !custId) { toast(t('noCust')); return; }
+  const filled = co.received !== '' && co.received !== null && co.received !== undefined;
+  if (co.method !== 'digital' && !filled) { toast('⚠ ' + t('fillPaid')); const i = $('#coRec'); if (i) i.focus(); return; }
+  if (co.method === 'cash' && rec < total) { toast('⚠ ' + t('tooLittle') + ' — ' + t('restToKhata')); return; }
+  if (co.method === 'khata' && num(co.received) >= total) { toast(t('allPaidCash')); co.method = 'cash'; renderBill(); return; }
   const now = new Date().toISOString();
   counter = nextBillNo(); store('counter', counter);
   const cost = cart.reduce((s, i) => s + i.qty * (i.buy || 0), 0);

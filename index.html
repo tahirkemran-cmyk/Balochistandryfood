@@ -419,7 +419,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.5.0';
+const VERSION = '3.5.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -865,6 +865,13 @@ function coUpdate() {
   const el = $('#coSum'); if (el) el.innerHTML = (disc ? `<small class="ltr">${money(sub)} − ${money(disc)}</small>` : '') + `${t('total')}<b class="ltr">${money(total)}</b>${extra}`;
 }
 function removeItem(id) { cart = cart.filter(i => i.id !== id); store('cart', cart); renderBillbar(); if (cart.length) renderBill(); else closeModal(); }
+// Bill numbers start again at 1 after every day closing (per phone letter: A1, A2 … / B1, B2 …)
+function nextBillNo() {
+  const dev = settings.device || '';
+  const last = closings.filter(c => c.device === '*').reduce((m, c) => c.date > m ? c.date : m, '');
+  return sales.filter(x => (!last || x.date > last) && devOf(x) === dev)
+    .reduce((m, x) => Math.max(m, parseInt(String(x.no || '').replace(/^\D+/, '')) || 0), 0) + 1;
+}
 function completeSale() {
   if (closingDue()) { closeModal(); go('sell'); toast(t('closeFirst')); return; }
   const { sub, disc, total, rec } = coTotals();
@@ -876,7 +883,7 @@ function completeSale() {
   }
   if (co.method === 'khata' && !custId) { toast(t('noCust')); return; }
   const now = new Date().toISOString();
-  counter += 1; store('counter', counter);
+  counter = nextBillNo(); store('counter', counter);
   const cost = cart.reduce((s, i) => s + i.qty * (i.buy || 0), 0);
   const paid = co.method === 'khata' ? Math.min(co.method === 'khata' ? num(co.received) : rec, total) : total;
   const udhaar = co.method === 'khata' ? total - paid : 0;

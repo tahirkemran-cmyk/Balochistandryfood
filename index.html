@@ -421,7 +421,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.6.0';
+const VERSION = '3.6.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -539,6 +539,13 @@ function renderBillbar() {
 }
 
 /* ================= SELL ================= */
+// Product search: every typed word must appear (any order), in English or Urdu name or category
+const normQ = x => String(x || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f]/g, '').replace(/[-_.,()\/]+/g, ' ');
+function matchQ(p, q) {
+  if (!q) return true;
+  const hay = normQ(p.name + ' ' + (p.nameUr || '') + ' ' + (typeof catOf === 'function' ? t(catOf(p)) || '' : ''));
+  return normQ(q).split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+}
 let sellQ = '';
 let sellCat = 'all';
 function viewSell() {
@@ -554,10 +561,10 @@ function renderCats() {
   const on = el.querySelector('.cat.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 function renderGrid() {
-  const q = sellQ.trim().toLowerCase();
+  const q = sellQ.trim();
   const cnt = salesCount();
   renderCats();
-  const list = products.filter(p => q ? (p.name + ' ' + (p.nameUr || '')).toLowerCase().includes(q) : (sellCat === 'all' || catOf(p) === sellCat))
+  const list = products.filter(p => q ? matchQ(p, q) : (sellCat === 'all' || catOf(p) === sellCat))
     .sort((a, b) => (cnt.recent[b.id] || 0) - (cnt.recent[a.id] || 0) || (cnt.all[b.id] || 0) - (cnt.all[a.id] || 0) || (b.sell > 0) - (a.sell > 0) || pname(a).localeCompare(pname(b)));
   $('#grid').innerHTML = list.map(p => {
     const low = p.stock <= (p.min || 0);
@@ -1410,14 +1417,15 @@ function viewStock() {
   $('#view').innerHTML = `
     <div class="row" style="margin-bottom:8px"><button class="btn green" style="font-size:16px" onclick="scanStart()">📷 ${t('scanBill')}</button><button class="btn" style="font-size:16px" onclick="billStart()">🧾 ${t('enterBill')}</button></div>
     <div class="row"><input type="search" placeholder="${t('search')}" value="${esc(stockQ)}" oninput="stockQ=this.value;renderStockList()"><button class="btn" style="flex:0 0 auto" onclick="productForm()">${t('addProduct')}</button></div>
-    <div class="stat" style="margin-top:10px"><small>${t('stockValue')}</small><b class="ltr">${money(value)}</b></div>
-    ${adviceCard()}
-    <div id="stockList" class="card list" style="margin-top:10px"></div>`;
+    <div id="stockList" class="card list" style="margin-top:10px"></div>
+    <div id="stockExtra"><div class="stat" style="margin-top:10px"><small>${t('stockValue')}</small><b class="ltr">${money(value)}</b></div>
+    ${adviceCard()}</div>`;
   renderStockList();
 }
 function renderStockList() {
-  const q = stockQ.trim().toLowerCase();
-  const list = products.filter(p => !q || (p.name + ' ' + (p.nameUr || '')).toLowerCase().includes(q))
+  const q = stockQ.trim();
+  const ex = $('#stockExtra'); if (ex) ex.style.display = q ? 'none' : '';
+  const list = products.filter(p => matchQ(p, q))
     .sort((a, b) => ((a.stock <= (a.min || 0)) === (b.stock <= (b.min || 0)) ? pname(a).localeCompare(pname(b)) : (a.stock <= (a.min || 0) ? -1 : 1)));
   $('#stockList').innerHTML = list.map(p => {
     const low = p.stock <= (p.min || 0);

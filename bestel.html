@@ -29,6 +29,8 @@ textarea{min-height:64px}
 .cat.on{background:var(--g);color:#fff;border-color:var(--g)}
 .it{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e7da;border-left:6px solid var(--cc,#8c7b6b);border-radius:12px;padding:9px 10px;margin-bottom:8px}
 .it .gr{flex:1;min-width:0;display:flex;flex-direction:column}
+.it .pim{width:76px;height:76px;flex:0 0 auto;border-radius:10px;object-fit:cover;background:#eef1e6;cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px}.zoom img{max-width:100%;max-height:100%;border-radius:14px}
 .it b{font-size:16px}.it .u{font-family:"BDF Nastaliq",serif;font-size:15px;line-height:1.9;margin-top:2px;color:#334;direction:rtl;text-align:left}
 .it small{font-size:13px;color:var(--muted)}.it .oos{color:var(--red);font-weight:600}
 .add{border:0;background:var(--g);color:#fff;font:inherit;font-weight:700;padding:9px 14px;border-radius:10px}
@@ -169,9 +171,28 @@ function renderList() {
     const n = cart[p.id] || 0, oos = p.inStock === false;
     const pr = p.unit === 'pc' ? `<span class="ltr">${money(p.sell)}</span>${tt('perPc')}` : `<span class="ltr">${money(p.sell)}</span>${tt('perKg')} · <span class="ltr">${money(p.paoPrice > 0 ? p.paoPrice : p.sell / 4)}</span>${tt('perPao')}`;
     const ur = lang === 'ur' && p.nameUr;
-    return `<div class="it" style="--cc:${COLORS[p.cat] || COLORS.other}"><div class="gr">${ur ? `<b class="u" style="font-size:18px">${esc(p.nameUr)}</b><small>${esc(p.name)}</small>` : `<b>${esc(p.name)}</b>${p.nameUr ? `<span class="u">${esc(p.nameUr)}</span>` : ''}`}<small>${pr}</small>${oos ? `<small class="oos">${tt('oos')}</small>` : ''}</div>
+    return `<div class="it" style="--cc:${COLORS[p.cat] || COLORS.other}">${p.ph ? `<img class="pim" data-pid="${esc(p.id)}" alt="" ${photos[p.id] && photos[p.id].d ? `src="${photos[p.id].d}"` : ''} onclick="zoom(this)">` : ''}<div class="gr">${ur ? `<b class="u" style="font-size:18px">${esc(p.nameUr)}</b><small>${esc(p.name)}</small>` : `<b>${esc(p.name)}</b>${p.nameUr ? `<span class="u">${esc(p.nameUr)}</span>` : ''}`}<small>${pr}</small>${oos ? `<small class="oos">${tt('oos')}</small>` : ''}</div>
       ${n ? `<div class="qty"><button onclick="chg('${p.id}',-1)">−</button><span>${qtyLabel(p, n)}</span><button onclick="chg('${p.id}',1)">+</button></div>` : `<button class="add" ${oos ? 'disabled' : ''} onclick="chg('${p.id}',1)">${tt('add')}</button>`}</div>`;
   }).join('') || `<div class="empty">${tt('nothing')}</div>`;
+  loadPhotos(list);
+}
+// Product photos: public/{shop}/photos/{productId}, loaded only for products that have one ('ph' = version).
+const photos = {};
+function loadPhotos(list) {
+  if (!fs || !m) return;
+  list.filter(p => p.ph && !(photos[p.id] && photos[p.id].v === p.ph) && !(photos[p.id] && photos[p.id].busy === p.ph)).forEach(p => {
+    photos[p.id] = { busy: p.ph };
+    m.getDoc(m.doc(fs, 'public', SHOP, 'photos', p.id)).then(d => {
+      if (!d.exists()) return;
+      photos[p.id] = { v: p.ph, d: d.data().d };
+      document.querySelectorAll('img.pim').forEach(x => { if (x.dataset.pid === p.id) x.src = photos[p.id].d; });
+    }).catch(() => { delete photos[p.id]; });
+  });
+}
+function zoom(img) {
+  if (!img.src) return;
+  const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${img.src}" alt="">`;
+  z.onclick = () => z.remove(); document.body.appendChild(z);
 }
 function chg(id, d) {
   cart[id] = Math.max(0, (cart[id] || 0) + d);

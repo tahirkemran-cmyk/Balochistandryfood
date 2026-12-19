@@ -31,5 +31,15 @@ service cloud.firestore {
       allow get: if shopId == 'IniPHoTqVxNVlK7ViYVWmUw53Pk1';
       allow write: if isOwner(shopId);
     }
+
+    // Product photos for the order page: anyone may look, only the shop may add or change them (small JPEGs only)
+    match /public/{shopId}/photos/{productId} {
+      allow get: if shopId == 'IniPHoTqVxNVlK7ViYVWmUw53Pk1';
+      allow delete: if isOwner(shopId);
+      allow create, update: if isOwner(shopId)
+        && request.resource.data.keys().hasOnly(['d', 'v'])
+        && request.resource.data.d is string
+        && request.resource.data.d.size() < 400000;
+    }
   }
 }

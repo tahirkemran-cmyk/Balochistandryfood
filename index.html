@@ -70,6 +70,9 @@ body[dir=ltr] .tile .tp{justify-content:flex-start}
 .list .it:last-child{border-bottom:0}
 .it .grow{flex:1;min-width:0}
 .it small{color:var(--muted);display:block}
+.pth{width:52px;height:52px;flex:0 0 auto;border-radius:10px;object-fit:cover;background:#eef1e6}
+.phBox{display:flex;gap:10px;align-items:center;margin:6px 0 4px}.phBox img,.phBox .ph0{width:96px;height:96px;flex:0 0 auto;border-radius:12px;object-fit:cover;background:#eef1e6;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:34px}
+.phBox .phB{display:flex;flex-direction:column;gap:6px;flex:1}.phBox label.btn{margin:0;text-align:center;color:#fff}
 .amt{font-weight:700;white-space:nowrap}
 .pos{color:var(--green)}.neg{color:var(--red)}.warn{color:var(--amber)}
 .muted{color:var(--muted)}
@@ -328,7 +331,7 @@ const T = {
     suppliers: 'Suppliers', weOwe: 'We still owe suppliers', weOweThem: 'We still owe', addSupplier: '+ Add supplier', newSupplier: 'New supplier', payToSup: 'Paid to supplier', supBill: 'Bill (on credit)', cashFromDrawer: 'Cash from drawer', paidSuppliers: 'Cash paid to suppliers', scanToSupKhata: 'Add to supplier khata', scanStillOpen: 'Still to pay after this', scanned: 'scanned bill', paidAtPurchase: 'paid at purchase',
     scanBill: 'Scan purchase bill', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
     onPage: 'Products on the order page', notOnPage: 'Not shown (no price, or "show online" switched off)',
-    orders: 'Orders', newOrder: 'New order', newShort: 'New', cancelled: 'Cancelled', pickup: 'Pickup', delivery: 'Delivery', makeBill: 'Make bill', noOrders: 'No online orders yet. Share your order link with customers.', ordersNeedCloud: 'Online orders work when this phone is logged in to Online sync (Settings).', orderLinkInfo: 'Customers order with this link (put it in your WhatsApp Business profile, status and welcome message). Orders arrive here and in your WhatsApp.', shareLink: 'Share link', copied: 'Link copied', orderLink: 'Order link', qrInfo: 'Print this and put it on the counter or on the bags.', onlineOrders: 'Online order page', open: 'Open', onlineOpen: 'Online ordering is open', oosOnline: 'Show "out of stock" for products with stock 0', showOnline: 'Show on the online order page', orderMissing: 'These products are no longer in the shop and were left out', replaceBill: 'The current bill will be replaced by this order. Continue?',
+    orders: 'Orders', newOrder: 'New order', newShort: 'New', cancelled: 'Cancelled', pickup: 'Pickup', delivery: 'Delivery', makeBill: 'Make bill', noOrders: 'No online orders yet. Share your order link with customers.', ordersNeedCloud: 'Online orders work when this phone is logged in to Online sync (Settings).', orderLinkInfo: 'Customers order with this link (put it in your WhatsApp Business profile, status and welcome message). Orders arrive here and in your WhatsApp.', shareLink: 'Share link', copied: 'Link copied', orderLink: 'Order link', qrInfo: 'Print this and put it on the counter or on the bags.', onlineOrders: 'Online order page', open: 'Open', onlineOpen: 'Online ordering is open', oosOnline: 'Show "out of stock" for products with stock 0', showOnline: 'Show on the online order page', photo: 'Photo (order page)', takePhoto: 'Take photo', choosePhoto: 'Choose file', removePhoto: 'Remove photo', photoSaved: 'Photo saved', photoOnline: 'Photos need Online sync (Settings).', photoBad: 'Could not read this picture', orderMissing: 'These products are no longer in the shop and were left out', replaceBill: 'The current bill will be replaced by this order. Continue?',
     printLogo: 'Print logo on the receipt (turn off if the printer prints strange marks)',
     voiceBill: 'Voice bill', voiceHint: 'Tap the microphone and say e.g. "aadha kilo kaghazi badam aur ek pao kaju sada"', speak: 'Speak', stop: 'Stop', voiceOrType: 'Or type it:', noVoice: 'Speech is not supported in this browser. You can type instead.', micDenied: 'Microphone not allowed', notUnderstood: 'Not understood',
     target: 'Daily target', targetPeriod: 'Target', grossProfit: 'Gross profit', afterFixed: 'Profit after fixed costs', fixedPerDay: 'Fixed costs per day', targetNet: 'Own target', avgMargin: 'avg margin', noFixed: 'Fill in the monthly costs (rent, electricity, staff) below in Hisaab to see your daily target.', monthlyCosts: 'Monthly costs', perMonthShort: 'month', fixedCosts: 'Fixed costs per month', fixedInfo: 'Rent, electricity, staff salaries… Do not also enter these as daily expenses.', addCost: 'Add cost', workDays: 'Shop open days per month', targetNetMonth: 'Extra profit wanted per month (optional)', perMonth: 'Fixed costs per month', needPerDay: 'Needed per day',
@@ -397,7 +400,7 @@ const T = {
     suppliers: 'سپلائرز', weOwe: 'سپلائرز کو کل دینا ہے', weOweThem: 'ہمیں دینا ہے', addSupplier: '+ نیا سپلائر', newSupplier: 'نیا سپلائر', payToSup: 'سپلائر کو ادا کیا', supBill: 'بل (ادھار)', cashFromDrawer: 'دراز سے نقد', paidSuppliers: 'سپلائرز کو نقد دیا', scanToSupKhata: 'سپلائر کھاتے میں ڈالیں', scanStillOpen: 'اس کے بعد باقی', scanned: 'اسکین شدہ بل', paidAtPurchase: 'خریداری پر ادا',
     scanBill: 'خریداری کی رسید اسکین کریں', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
     onPage: 'آرڈر صفحے پر چیزیں', notOnPage: 'نہیں دکھائی جا رہیں (قیمت نہیں، یا آن لائن دکھانا بند)',
-    orders: 'آرڈرز', newOrder: 'نیا آرڈر', newShort: 'نیا', cancelled: 'منسوخ', pickup: 'دکان سے', delivery: 'ڈیلیوری', makeBill: 'بل بنائیں', noOrders: 'ابھی کوئی آن لائن آرڈر نہیں۔ اپنا آرڈر لنک گاہکوں کو بھیجیں۔', ordersNeedCloud: 'آن لائن آرڈر تب چلتے ہیں جب یہ فون آن لائن سنک میں لاگ ان ہو (ترتیبات)۔', orderLinkInfo: 'گاہک اس لنک سے آرڈر کرتے ہیں (واٹس ایپ بزنس پروفائل، اسٹیٹس اور خوش آمدید پیغام میں لگائیں)۔ آرڈر یہاں اور آپ کے واٹس ایپ پر آتے ہیں۔', shareLink: 'لنک بھیجیں', copied: 'لنک کاپی ہو گیا', orderLink: 'آرڈر لنک', qrInfo: 'اسے پرنٹ کر کے کاؤنٹر یا تھیلوں پر لگائیں۔', onlineOrders: 'آن لائن آرڈر صفحہ', open: 'کھولیں', onlineOpen: 'آن لائن آرڈر کھلے ہیں', oosOnline: 'جن چیزوں کا اسٹاک 0 ہے انہیں "ختم" دکھائیں', showOnline: 'آن لائن آرڈر صفحے پر دکھائیں', orderMissing: 'یہ چیزیں اب دکان میں نہیں، چھوڑ دی گئیں', replaceBill: 'موجودہ بل اس آرڈر سے بدل جائے گا۔ جاری رکھیں؟',
+    orders: 'آرڈرز', newOrder: 'نیا آرڈر', newShort: 'نیا', cancelled: 'منسوخ', pickup: 'دکان سے', delivery: 'ڈیلیوری', makeBill: 'بل بنائیں', noOrders: 'ابھی کوئی آن لائن آرڈر نہیں۔ اپنا آرڈر لنک گاہکوں کو بھیجیں۔', ordersNeedCloud: 'آن لائن آرڈر تب چلتے ہیں جب یہ فون آن لائن سنک میں لاگ ان ہو (ترتیبات)۔', orderLinkInfo: 'گاہک اس لنک سے آرڈر کرتے ہیں (واٹس ایپ بزنس پروفائل، اسٹیٹس اور خوش آمدید پیغام میں لگائیں)۔ آرڈر یہاں اور آپ کے واٹس ایپ پر آتے ہیں۔', shareLink: 'لنک بھیجیں', copied: 'لنک کاپی ہو گیا', orderLink: 'آرڈر لنک', qrInfo: 'اسے پرنٹ کر کے کاؤنٹر یا تھیلوں پر لگائیں۔', onlineOrders: 'آن لائن آرڈر صفحہ', open: 'کھولیں', onlineOpen: 'آن لائن آرڈر کھلے ہیں', oosOnline: 'جن چیزوں کا اسٹاک 0 ہے انہیں "ختم" دکھائیں', showOnline: 'آن لائن آرڈر صفحے پر دکھائیں', photo: 'تصویر (آرڈر صفحہ)', takePhoto: 'تصویر کھینچیں', choosePhoto: 'فائل چنیں', removePhoto: 'تصویر ہٹائیں', photoSaved: 'تصویر محفوظ ہو گئی', photoOnline: 'تصویر کے لیے آن لائن سنک ضروری ہے (ترتیبات)۔', photoBad: 'یہ تصویر نہیں کھل سکی', orderMissing: 'یہ چیزیں اب دکان میں نہیں، چھوڑ دی گئیں', replaceBill: 'موجودہ بل اس آرڈر سے بدل جائے گا۔ جاری رکھیں؟',
     printLogo: 'رسید پر لوگو پرنٹ کریں (اگر پرنٹر عجیب نشان چھاپے تو بند کریں)',
     voiceBill: 'بول کر بل', voiceHint: 'مائیک دبائیں اور بولیں مثلاً "آدھا کلو کاغذی بادام اور ایک پاؤ کاجو سادہ"', speak: 'بولیں', stop: 'رکیں', voiceOrType: 'یا لکھیں:', noVoice: 'اس براؤزر میں آواز کی سہولت نہیں۔ آپ لکھ سکتے ہیں۔', micDenied: 'مائیک کی اجازت نہیں', notUnderstood: 'سمجھ نہیں آیا',
     target: 'روزانہ ہدف', targetPeriod: 'ہدف', grossProfit: 'مجموعی منافع', afterFixed: 'مقررہ اخراجات کے بعد منافع', fixedPerDay: 'روزانہ مقررہ خرچ', targetNet: 'اپنا ہدف', avgMargin: 'اوسط منافع', noFixed: 'روزانہ ہدف دیکھنے کے لیے نیچے حساب میں ماہانہ اخراجات (کرایہ، بجلی، عملہ) لکھیں۔', monthlyCosts: 'ماہانہ اخراجات', perMonthShort: 'مہینہ', fixedCosts: 'ماہانہ مقررہ اخراجات', fixedInfo: 'کرایہ، بجلی، عملے کی تنخواہ… انہیں روزانہ خرچے میں دوبارہ نہ لکھیں۔', addCost: 'خرچ شامل کریں', workDays: 'مہینے میں دکان کھلنے کے دن', targetNetMonth: 'ماہانہ اضافی منافع کا ہدف (اختیاری)', perMonth: 'ماہانہ مقررہ اخراجات', needPerDay: 'روزانہ ضرورت',
@@ -1308,6 +1311,7 @@ function publishCatalog() {
       items: settings.onlineOpen === false ? [] : products.filter(p => p.online !== false && p.sell > 0).map(p => {
         const o = { id: p.id, name: p.name, nameUr: p.nameUr || '', unit: p.unit === 'pc' ? 'pc' : 'kg', sell: p.sell, paoPrice: p.paoPrice || 0, cat: catOf(p) };
         if (settings.oosOnline) o.inStock = p.stock > 0;
+        if (p.ph) o.ph = p.ph;
         return o;
       }).sort((a, b) => a.name.localeCompare(b.name))
     };
@@ -1412,6 +1416,68 @@ function onlineCard() {
   </div>`;
 }
 
+/* ================= PRODUCT PHOTOS ================= */
+// A photo is stored as a small JPEG in public/{shop}/photos/{productId}, so the order page can show it.
+// The product only keeps 'ph' (a version), which also goes into the public product list.
+const photoCache = {};
+let phPending;            // undefined: no change · null: remove · string: new photo (data URL)
+const phRef = pid => CLOUD.m.doc(CLOUD.fs, 'public', CLOUD.user.uid, 'photos', pid);
+function shrinkPhoto(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      // square crop from the centre, 480 px
+      const S = 480, side = Math.min(img.naturalWidth, img.naturalHeight);
+      const c = document.createElement('canvas'); c.width = c.height = S;
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, S, S);
+      g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, S, S);
+      let q = .78, d = c.toDataURL('image/jpeg', q);
+      while (d.length > 140000 && q > .35) { q -= .1; d = c.toDataURL('image/jpeg', q); }
+      res(d);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+    img.src = url;
+  });
+}
+async function pickPhoto(inp) {
+  const f = inp.files && inp.files[0]; inp.value = '';
+  if (!f) return;
+  if (!CLOUD.on) { toast(t('photoOnline')); return; }
+  try {
+    phPending = await shrinkPhoto(f);
+    $('#phPrev').innerHTML = `<img src="${phPending}" alt="">`;
+    const d = $('#phDel'); if (d) d.style.display = '';
+  } catch (e) { toast('⚠ ' + t('photoBad')); }
+}
+function savePhoto(pid, data) {
+  if (!CLOUD.on) { toast(t('photoOnline')); return; }
+  const p = prod(pid); if (!p) return;
+  if (data) {
+    const v = Date.now().toString(36);
+    photoCache[pid] = data;
+    safe(() => CLOUD.m.setDoc(phRef(pid), { d: data, v }).then(() => { p.ph = v; dbUpdate('products', pid, { ph: v }); publishCatalog(); render(); toast('📷 ' + t('photoSaved')); }));
+  } else {
+    delete photoCache[pid]; p.ph = '';
+    dbUpdate('products', pid, { ph: '' });
+    safe(() => CLOUD.m.deleteDoc(phRef(pid)));
+    publishCatalog();
+  }
+}
+// Fill in <img class="pth" data-pid="..."> once the photo is loaded.
+function fillPhotos() {
+  document.querySelectorAll('img.pth[data-pid]').forEach(el => {
+    const pid = el.dataset.pid;
+    if (photoCache[pid]) { el.src = photoCache[pid]; return; }
+    if (!CLOUD.on) return;
+    CLOUD.m.getDoc(phRef(pid)).then(d => {
+      if (!d.exists()) return;
+      photoCache[pid] = d.data().d;
+      document.querySelectorAll(`img.pth[data-pid="${pid}"]`).forEach(x => { x.src = photoCache[pid]; });
+    }).catch(() => {});
+  });
+}
+
 /* ================= STOCK ================= */
 let stockQ = '';
 function viewStock() {
@@ -1433,13 +1499,15 @@ function renderStockList() {
   $('#stockList').innerHTML = list.map(p => {
     const low = p.stock <= (p.min || 0);
     const mg = p.sell > 0 && p.buy > 0 ? p.sell - p.buy : null;
-    return `<div class="it"><div class="grow"><b>${esc(pname(p))}</b>
+    return `<div class="it">${p.ph ? `<img class="pth" data-pid="${p.id}" alt="">` : ''}<div class="grow"><b>${esc(pname(p))}</b>
       <small>${t('salePrice')}: <span class="ltr">${p.sell > 0 ? money(p.sell) : '—'}</span> · ${t('buyPrice')}: <span class="ltr">${p.buy > 0 ? money(p.buy) : '—'}</span>${mg !== null ? ' · <span class="' + (mg >= 0 ? 'pos' : 'neg') + '">' + t('margin') + ' <span class="ltr">' + money(mg) + '</span></span>' : ''}</small>
       <small class="${low ? 'neg' : ''}">${low ? '⚠ ' : ''}${t('inStock')}: <span class="ltr">${fmtQty(p, p.stock)}</span></small></div>
       <div style="display:flex;flex-direction:column;gap:6px"><button class="btn green sm" onclick="purchaseForm('${p.id}')">+ ${t('stock')}</button><button class="btn sec sm" onclick="productForm('${p.id}')">${t('edit')}</button></div></div>`;
   }).join('') || `<div class="empty">${t('nothing')}</div>`;
+  fillPhotos();
 }
 function productForm(id) {
+  phPending = undefined;
   const p = id ? prod(id) : { name: '', nameUr: '', unit: 'kg', sell: '', buy: '', stock: '', min: 2, cat: sellCat !== 'all' ? sellCat : 'other' };
   openModal(mHead(id ? t('editProduct') : t('addProduct')) + `
     <label>${t('nameEn')}</label><input id="pfName" value="${esc(p.name)}" ${id ? '' : 'autofocus'}>
@@ -1451,20 +1519,28 @@ function productForm(id) {
     <label>${t('paoPrice')}</label><input id="pfPao" type="number" inputmode="decimal" value="${esc(p.paoPrice || '')}">
     <div class="row">${id ? '' : `<div><label>${t('inStock')}</label><input id="pfStock" type="number" inputmode="decimal" value="${esc(p.stock)}"></div>`}
     <div><label>${t('minStock')}</label><input id="pfMin" type="number" inputmode="decimal" value="${esc(p.min)}"></div></div>
+    <label>📷 ${t('photo')}</label>
+    <div class="phBox"><div id="phPrev">${p.ph ? `<img class="pth" data-pid="${p.id}" alt="">` : '<div class="ph0">🥜</div>'}</div>
+      <div class="phB"><label class="btn green sm">📷 ${t('takePhoto')}<input type="file" accept="image/*" capture="environment" hidden onchange="pickPhoto(this)"></label>
+      <label class="btn sec sm" style="color:inherit">🖼 ${t('choosePhoto')}<input type="file" accept="image/*" hidden onchange="pickPhoto(this)"></label>
+      <button id="phDel" class="btn red sm" style="display:${p.ph ? '' : 'none'}" onclick="phPending=null;$('#phPrev').innerHTML='<div class=ph0>🥜</div>';this.style.display='none'">✕ ${t('removePhoto')}</button></div></div>
     <label style="display:flex;gap:10px;align-items:center;color:inherit;font-size:16px"><input id="pfOnline" type="checkbox" style="width:22px;height:22px" ${p.online !== false ? 'checked' : ''}> ${t('showOnline')}</label>
     <div class="actions">${id ? `<button class="btn sec" onclick="adjustForm('${id}')">${t('adjust')}</button>` : ''}<button class="btn" onclick="saveProduct('${id || ''}')">${t('save')}</button></div>
     ${id ? `<div class="actions"><button class="btn red sm" onclick="deleteProduct('${id}')">${t('delete')}</button></div>` : ''}`);
+  fillPhotos();
 }
 function saveProduct(id) {
   const name = $('#pfName').value.trim(), nameUr = $('#pfUr').value.trim();
   if (!name && !nameUr) { toast(t('name') + '?'); return; }
   const data = { name: name || nameUr, nameUr, unit: $('#pfUnit').value, sell: num($('#pfSell').value), buy: num($('#pfBuy').value), paoPrice: num($('#pfPao').value), min: num($('#pfMin').value), cat: $('#pfCat').value, online: $('#pfOnline').checked };
   if (id) { Object.assign(prod(id), data); dbUpdate('products', id, data); }
-  else { const np = { id: uid(), ...data, stock: num($('#pfStock').value) }; products.push(np); dbPut('products', np); }
+  else { const np = { id: uid(), ...data, stock: num($('#pfStock').value) }; products.push(np); dbPut('products', np); id = np.id; }
+  if (phPending !== undefined) savePhoto(id, phPending);
   closeModal(); render(); toast(t('saved'));
 }
 function deleteProduct(id) {
   if (!confirm(t('sure'))) return;
+  if (prod(id) && prod(id).ph) savePhoto(id, null);
   products = products.filter(p => p.id !== id); dbDel('products', id);
   closeModal(); render();
 }

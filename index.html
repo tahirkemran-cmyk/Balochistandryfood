@@ -423,7 +423,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.7.0';
+const VERSION = '3.7.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1417,10 +1417,11 @@ let stockQ = '';
 function viewStock() {
   const value = products.reduce((s, p) => s + Math.max(p.stock, 0) * (p.buy || 0), 0);
   $('#view').innerHTML = `
-    <div class="row" style="margin-bottom:8px"><button class="btn green" style="font-size:16px" onclick="scanStart()">📷 ${t('scanBill')}</button><button class="btn" style="font-size:16px" onclick="billStart()">🧾 ${t('enterBill')}</button></div>
+    <div class="row" style="margin-bottom:8px;align-items:stretch"><button class="btn green" style="font-size:16px" onclick="scanStart()">📷 ${t('scanBill')}</button><button class="btn green" style="font-size:16px" onclick="countForm()">📋 ${t('stockCount')}</button></div>
+    <button class="btn block" style="margin-bottom:8px;font-size:16px" onclick="billStart()">🧾 ${t('enterBill')}</button>
     <div class="row"><input type="search" placeholder="${t('search')}" value="${esc(stockQ)}" oninput="stockQ=this.value;renderStockList()"><button class="btn" style="flex:0 0 auto" onclick="productForm()">${t('addProduct')}</button></div>
     <div id="stockList" class="card list" style="margin-top:10px"></div>
-    <div id="stockExtra"><button class="btn sec block" style="margin-top:10px" onclick="countForm()">📋 ${t('stockCount')}</button><div class="stat" style="margin-top:10px"><small>${t('stockValue')}</small><b class="ltr">${money(value)}</b></div>
+    <div id="stockExtra"><div class="stat" style="margin-top:10px"><small>${t('stockValue')}</small><b class="ltr">${money(value)}</b></div>
     ${adviceCard()}</div>`;
   renderStockList();
 }

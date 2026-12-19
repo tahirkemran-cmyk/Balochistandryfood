@@ -417,7 +417,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.4.2';
+const VERSION = '3.4.3';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1846,6 +1846,14 @@ function fxSave() {
   dbSettings(); closeModal(); render(); toast(t('saved'));
 }
 
+// Hisaab: what is still open with suppliers (always the current total, not per period)
+function supOpenCard() {
+  const open = suppliers.map(s => ({ s, bal: supBalance(s.id) })).filter(x => Math.abs(x.bal) >= 1).sort((a, b) => b.bal - a.bal);
+  const tot = open.reduce((a, x) => a + x.bal, 0);
+  return `<div class="card"><h2 style="margin-top:0">🚚 ${t('weOwe')}</h2>
+    <div class="it" style="display:flex;justify-content:space-between;align-items:center"><span class="muted">${t('total')}</span><b class="ltr ${tot > 0 ? 'neg' : ''}" style="font-size:22px">${money(tot)}</b></div>
+    ${open.length ? `<div class="list">${open.map(x => `<div class="it" onclick="khataMode='sup';go('khata');supplierView('${x.s.id}')"><div class="grow">${esc(x.s.name)}</div><b class="ltr ${x.bal > 0 ? 'neg' : 'pos'}">${money(x.bal)}</b></div>`).join('')}</div>` : `<p class="muted">✓ ${t('allPaid')}</p>`}</div>`;
+}
 function viewReports() {
   const [a, b] = periodRange();
   const inR = x => { const d = new Date(x.date); return d >= a && d < b; };
@@ -1892,6 +1900,7 @@ function viewReports() {
       <div class="stat"><small>${t('collected')}</small><b class="ltr pos">${money(col)}</b></div>
       <div class="stat"><small>${t('purchases')}</small><b class="ltr">${money(pur)}</b></div>
     </div>
+    ${supOpenCard()}
     ${missingCost ? `<p class="warn" style="font-size:14px">⚠ ${settings.lang === 'ur' ? 'کچھ چیزوں کی خرید قیمت نہیں لکھی، منافع پورا درست نہیں۔' : 'Some products have no purchase price, so profit is not fully correct.'}</p>` : ''}
     <h2>${t('topProducts')}</h2>
     <div class="card list">${top.map(x => `<div class="it"><div class="grow"><b>${esc(x.name)}</b><small><span class="ltr">${x.unit === 'pc' ? (+x.qty.toFixed(2)) + ' pcs' : fmtKg(x.qty)}</span> · ${t('profit')} <span class="ltr">${money(x.prof)}</span></small></div><span class="amt ltr">${money(x.rev)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>

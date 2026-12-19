@@ -322,6 +322,7 @@ const T = {
     loginFail: 'Login failed — check email and password', cloudLoading: 'Connecting…', cloudInfo: 'Log in with the shop account on every phone. All phones then see and sell the same stock, khata and sales.',
     listening: 'Listening… speak now, it stops by itself after a short pause', micHelp: 'Allow the microphone: tap the lock next to the address (or the app settings) → Microphone → Allow.', voiceBlocked: 'Speech is blocked here. On iPhone open the app in Safari instead of from the home screen, or use the keyboard microphone in the text box.', noSpeech: 'Nothing heard. Tap Speak and talk a bit louder or closer.', noMic: 'No microphone found or it is used by another app.', voiceNet: 'Speech needs internet.', voiceLangNo: 'This language is not available for speech on this phone. Try the other language button.', kbMic: '(tip: the microphone on your keyboard also works here)',
     otherMoney: 'Other (not from drawer)',
+    enterBill: 'Enter purchase bill', billInfo: 'Add every product on the bill with quantity and amount. Stock goes up and the supplier khata is updated in one go.', addLine: 'Add product', chooseProduct: 'choose product', newPurchase: 'Purchase (stock + bill)', amountOnly: 'Only an amount (old balance, no stock)', onCredit: 'Not paid yet — put on supplier khata',
     suppliers: 'Suppliers', weOwe: 'We still owe suppliers', weOweThem: 'We still owe', addSupplier: '+ Add supplier', newSupplier: 'New supplier', payToSup: 'Paid to supplier', supBill: 'Bill (on credit)', cashFromDrawer: 'Cash from drawer', paidSuppliers: 'Cash paid to suppliers', scanToSupKhata: 'Add to supplier khata', scanStillOpen: 'Still to pay after this', scanned: 'scanned bill', paidAtPurchase: 'paid at purchase',
     scanBill: 'Scan purchase bill', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
     onPage: 'Products on the order page', notOnPage: 'Not shown (no price, or "show online" switched off)',
@@ -388,6 +389,7 @@ const T = {
     loginFail: 'لاگ ان ناکام — ای میل اور پاس ورڈ چیک کریں', cloudLoading: 'جڑ رہا ہے…', cloudInfo: 'ہر فون پر دکان کے اکاؤنٹ سے لاگ ان کریں۔ پھر سب فون ایک ہی مال، کھاتہ اور فروخت دیکھیں اور بیچ سکیں گے۔',
     listening: 'سن رہا ہے… اب بولیں، تھوڑا رکنے پر خود بند ہو جائے گا', micHelp: 'مائیک کی اجازت دیں: ایڈریس کے ساتھ تالے کا نشان (یا ایپ کی ترتیبات) ← مائیکروفون ← اجازت۔', voiceBlocked: 'یہاں آواز بند ہے۔ آئی فون پر ایپ سفاری میں کھولیں، یا لکھنے کے خانے میں کی بورڈ کا مائیک استعمال کریں۔', noSpeech: 'کچھ سنائی نہیں دیا۔ دوبارہ دبائیں اور ذرا اونچا بولیں۔', noMic: 'مائیک نہیں ملا یا کوئی اور ایپ استعمال کر رہی ہے۔', voiceNet: 'آواز کے لیے انٹرنیٹ ضروری ہے۔', voiceLangNo: 'اس فون پر یہ زبان دستیاب نہیں۔ دوسری زبان کا بٹن آزمائیں۔', kbMic: '(کی بورڈ کا مائیک بھی یہاں چلتا ہے)',
     otherMoney: 'دیگر (دراز سے نہیں)',
+    enterBill: 'خریداری کا بل لکھیں', billInfo: 'بل کی ہر چیز مقدار اور رقم کے ساتھ لکھیں۔ مال بڑھے گا اور سپلائر کھاتہ ایک ساتھ اپ ڈیٹ ہوگا۔', addLine: 'چیز شامل کریں', chooseProduct: 'چیز چنیں', newPurchase: 'خریداری (مال + بل)', amountOnly: 'صرف رقم (پرانا باقی، مال نہیں)', onCredit: 'ابھی ادا نہیں — سپلائر کھاتے میں ڈالیں',
     suppliers: 'سپلائرز', weOwe: 'سپلائرز کو کل دینا ہے', weOweThem: 'ہمیں دینا ہے', addSupplier: '+ نیا سپلائر', newSupplier: 'نیا سپلائر', payToSup: 'سپلائر کو ادا کیا', supBill: 'بل (ادھار)', cashFromDrawer: 'دراز سے نقد', paidSuppliers: 'سپلائرز کو نقد دیا', scanToSupKhata: 'سپلائر کھاتے میں ڈالیں', scanStillOpen: 'اس کے بعد باقی', scanned: 'اسکین شدہ بل', paidAtPurchase: 'خریداری پر ادا',
     scanBill: 'خریداری کی رسید اسکین کریں', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
     onPage: 'آرڈر صفحے پر چیزیں', notOnPage: 'نہیں دکھائی جا رہیں (قیمت نہیں، یا آن لائن دکھانا بند)',
@@ -417,7 +419,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.4.3';
+const VERSION = '3.5.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1392,7 +1394,7 @@ let stockQ = '';
 function viewStock() {
   const value = products.reduce((s, p) => s + Math.max(p.stock, 0) * (p.buy || 0), 0);
   $('#view').innerHTML = `
-    <button class="btn green block" style="margin-bottom:8px;font-size:17px" onclick="scanStart()">📷 ${t('scanBill')}</button>
+    <div class="row" style="margin-bottom:8px"><button class="btn green" style="font-size:16px" onclick="scanStart()">📷 ${t('scanBill')}</button><button class="btn" style="font-size:16px" onclick="billStart()">🧾 ${t('enterBill')}</button></div>
     <div class="row"><input type="search" placeholder="${t('search')}" value="${esc(stockQ)}" oninput="stockQ=this.value;renderStockList()"><button class="btn" style="flex:0 0 auto" onclick="productForm()">${t('addProduct')}</button></div>
     <div class="stat" style="margin-top:10px"><small>${t('stockValue')}</small><b class="ltr">${money(value)}</b></div>
     ${adviceCard()}
@@ -1446,7 +1448,8 @@ function purchaseForm(id) {
   openModal(mHead(t('purchase') + ' — ' + pname(p)) + `
     <label>${t('qty')} (${p.unit === 'pc' ? t('pcs') : t('kg')})</label><input id="puQty" type="number" inputmode="decimal" autofocus oninput="puCalc()">
     <label>${t('priceUnit')} (Rs)</label><input id="puPrice" type="number" inputmode="decimal" value="${esc(p.buy || '')}" oninput="puCalc()">
-    <label>${t('supplier')}</label><input id="puSup">
+    <label>${t('supplier')}</label><select id="puSup" onchange="$('#puCredW').style.display=this.value?'':'none'"><option value="">—</option>${suppliers.slice().sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>
+    <label id="puCredW" style="display:none;gap:10px;align-items:center;color:inherit;font-size:16px"><input type="checkbox" id="puCred" style="width:22px;height:22px"> 🚚 ${t('onCredit')}</label>
     <div class="preview" id="puSum">—</div>
     <button class="btn green block" onclick="savePurchase('${id}')">${t('save')}</button>`);
 }
@@ -1458,8 +1461,10 @@ function savePurchase(id) {
   if (pr > 0) p.buy = old > 0 && p.buy > 0 ? +((old * p.buy + q * pr) / (old + q)).toFixed(2) : pr;
   p.stock = +(p.stock + q).toFixed(4);
   dbUpdate('products', id, { buy: p.buy || 0 }); dbStock(id, q);
-  const pu = { id: uid(), date: new Date().toISOString(), pid: id, name: p.name, qty: q, price: pr, total: q * pr, supplier: $('#puSup').value.trim(), device: settings.device || '' };
+  const sid = $('#puSup').value, s = sid ? sup(sid) : null;
+  const pu = { id: uid(), date: new Date().toISOString(), pid: id, name: p.name, qty: q, price: pr, total: q * pr, supplier: s ? s.name : '', device: settings.device || '' };
   purchases.push(pu); dbPut('purchases', pu);
+  if (s && $('#puCred').checked && q * pr > 0) addSupEntry(s.id, 'bill', q * pr, { note: p.name + ' ' + (+q.toFixed(3)) + (p.unit === 'pc' ? ' pcs' : ' kg'), stock: true });
   closeModal(); render(); toast(t('saved'));
 }
 /* ================= SCAN PURCHASE BILL (AI) ================= */
@@ -1551,25 +1556,35 @@ async function scanRun(file) {
   scan.kBill = scan.billTotal || scan.rows.reduce((a, r) => a + r.amount, 0); scan.kPaid = scan.paid || 0; scan.kVia = 'other';
   scanReview();
 }
+// Purchase bill typed by hand: same check screen as a scanned bill -> stock + supplier khata in one go
+function billStart(supId) {
+  const s = supId ? sup(supId) : null;
+  scan = { manual: true, supplier: s ? s.name : '', billNo: '', billTotal: 0, paid: 0, balance: 0, rows: [{ text: '', pid: '', qty: 0, amount: 0, on: true }],
+    toKhata: !!s, supId: s ? s.id : '__new', kBill: 0, kBillSet: false, kPaid: 0, kVia: 'other' };
+  scanReview();
+}
+function billAddRow() { scan.rows.push({ text: '', pid: '', qty: 0, amount: 0, on: true }); scanReview(); }
 function scanReview() {
-  const opts = sel => `<option value="">— ${t('scanSkip')} —</option><option value="__exp" ${sel === '__exp' ? 'selected' : ''}>➕ ${t('expenses')}</option>` +
+  const opts = sel => `<option value="">— ${scan.manual ? t('chooseProduct') : t('scanSkip')} —</option><option value="__exp" ${sel === '__exp' ? 'selected' : ''}>➕ ${t('expenses')}</option>` +
     products.slice().sort((a, b) => pname(a).localeCompare(pname(b))).map(p => `<option value="${p.id}" ${sel === p.id ? 'selected' : ''}>${esc(pname(p))}</option>`).join('');
   const sum = scan.rows.filter(r => r.on).reduce((a, r) => a + r.amount, 0);
   const allSum = scan.rows.reduce((a, r) => a + r.amount, 0);
-  openModal(mHead('📷 ' + t('scanCheck')) + `
+  if (scan.manual && !scan.kBillSet) scan.kBill = sum;
+  openModal(mHead(scan.manual ? '🧾 ' + t('enterBill') : '📷 ' + t('scanCheck')) + `
     <div class="row"><div><label>${t('supplier')}</label><input value="${esc(scan.supplier)}" oninput="scan.supplier=this.value"></div><div style="flex:0 0 34%"><label>${t('billNo')}</label><input dir="ltr" value="${esc(scan.billNo)}" oninput="scan.billNo=this.value"></div></div>
-    <p class="muted" style="font-size:13px">${t('scanCheckInfo')}</p>
+    <p class="muted" style="font-size:13px">${scan.manual ? t('billInfo') : t('scanCheckInfo')}</p>
     ${scan.rows.map((r, i) => {
       const p = prod(r.pid), rate = r.qty > 0 ? r.amount / r.qty : 0;
       return `<div class="card" style="padding:9px;margin-bottom:8px;${r.on ? '' : 'opacity:.55'}">
         <div class="row" style="align-items:flex-start"><input type="checkbox" style="flex:0 0 22px;width:22px;height:22px;margin-top:4px" ${r.on ? 'checked' : ''} onchange="scan.rows[${i}].on=this.checked;scanReview()">
-        <div style="flex:1"><small class="muted">"${esc(r.text)}"</small><select onchange="scan.rows[${i}].pid=this.value;scan.rows[${i}].on=!!this.value;scanReview()">${opts(r.pid)}</select></div></div>
+        <div style="flex:1">${r.text ? `<small class="muted">"${esc(r.text)}"</small>` : ''}<select onchange="scan.rows[${i}].pid=this.value;scan.rows[${i}].on=!!this.value;scanReview()">${opts(r.pid)}</select></div></div>
         ${r.pid === '__exp' ? `<div class="row"><div><label>${t('amount')} (Rs)</label><input type="number" inputmode="decimal" value="${r.amount || ''}" onchange="scan.rows[${i}].amount=num(this.value);scanReview()"></div></div>` :
         `<div class="row"><div><label>${t('qty')} (${p && p.unit === 'pc' ? t('pcs') : t('kg')})</label><input type="number" inputmode="decimal" step="any" value="${r.qty || ''}" onchange="scan.rows[${i}].qty=num(this.value);scan.rows[${i}].est=false;scanReview()" ${r.est ? 'style="border-color:var(--amber);background:#fff8e6"' : ''}></div>
         <div><label>${t('amount')} (Rs)</label><input type="number" inputmode="decimal" value="${r.amount || ''}" onchange="scan.rows[${i}].amount=num(this.value);scanReview()"></div></div>
         <small class="${r.est ? 'warn' : 'muted'}">${r.est ? '⚠ ' + t('scanEst') + ' · ' : ''}${t('buyPrice')}: <span class="ltr">${rate ? money(rate) : '—'}</span>${p && p.buy && rate ? ` (${t('scanWas')} <span class="ltr">${money(p.buy)}</span>)` : ''}</small>`}
       </div>`;
     }).join('') || `<div class="empty">${t('nothing')}</div>`}
+    ${scan.manual ? `<button class="btn sec block" style="margin-bottom:10px" onclick="billAddRow()">➕ ${t('addLine')}</button>` : ''}
     <div class="card list">
       <div class="it"><div class="grow">${t('scanLinesSum')}</div><b class="ltr">${money(allSum)}</b></div>
       ${scan.billTotal ? `<div class="it"><div class="grow">${t('scanBillTotal')}</div><b class="ltr ${Math.abs(scan.billTotal - allSum) < 1 ? 'pos' : 'neg'}">${money(scan.billTotal)}</b></div>` : ''}
@@ -1579,7 +1594,7 @@ function scanReview() {
     </div>
     <div class="card"><label style="display:flex;gap:10px;align-items:center;color:inherit;font-size:16px;margin:0"><input type="checkbox" style="width:22px;height:22px" ${scan.toKhata ? 'checked' : ''} onchange="scan.toKhata=this.checked;scanReview()"> 🚚 ${t('scanToSupKhata')}</label>
       ${scan.toKhata ? `<label>${t('supplier')}</label><select onchange="scan.supId=this.value;scanReview()"><option value="__new" ${scan.supId === '__new' ? 'selected' : ''}>➕ ${t('newSupplier')}: ${esc(scan.supplier || '?')}</option>${suppliers.map(x => `<option value="${x.id}" ${scan.supId === x.id ? 'selected' : ''}>${esc(x.name)} (${money(supBalance(x.id))})</option>`).join('')}</select>
-      <div class="row"><div><label>${t('supBill')} (Rs)</label><input type="number" inputmode="decimal" value="${scan.kBill}" onchange="scan.kBill=num(this.value);scanReview()"></div><div><label>${t('paidNow')} (Rs)</label><input type="number" inputmode="decimal" value="${scan.kPaid}" onchange="scan.kPaid=num(this.value);scanReview()"></div></div>
+      <div class="row"><div><label>${t('supBill')} (Rs)</label><input type="number" inputmode="decimal" value="${scan.kBill}" onchange="scan.kBill=num(this.value);scan.kBillSet=true;scanReview()"></div><div><label>${t('paidNow')} (Rs)</label><input type="number" inputmode="decimal" value="${scan.kPaid}" onchange="scan.kPaid=num(this.value);scanReview()"></div></div>
       <label>${t('paidHow')}</label><div class="seg"><button class="${scan.kVia === 'cash' ? 'on' : ''}" onclick="scan.kVia='cash';scanReview()">💵 ${t('cashFromDrawer')}</button><button class="${scan.kVia === 'digital' ? 'on' : ''}" onclick="scan.kVia='digital';scanReview()">📱 ${t('digital')}</button><button class="${scan.kVia === 'other' ? 'on' : ''}" onclick="scan.kVia='other';scanReview()">👛 ${t('otherMoney')}</button></div>
       <small class="muted">${t('scanStillOpen')}: <b class="ltr neg">${money(Math.max(scan.kBill - scan.kPaid, 0))}</b></small>` : ''}</div>
     <button class="btn green block" onclick="scanSave()">✓ ${t('scanSave')} (${scan.rows.filter(r => r.on && r.pid).length})</button>`);
@@ -1587,6 +1602,8 @@ function scanReview() {
 function scanSave() {
   const rows = scan.rows.filter(r => r.on && r.pid);
   if (rows.some(r => r.pid !== '__exp' && !(r.qty > 0))) { toast(t('invalid')); return; }
+  if (!rows.length && !(scan.toKhata && scan.kBill > 0)) { toast(t('chooseProduct')); return; }
+  if (scan.toKhata && scan.supId === '__new' && !(scan.supplier || '').trim()) { toast(t('supplier') + '?'); return; }
   const now = new Date().toISOString(), supName = (scan.supplier || '').trim(), bill = (scan.billNo || '').trim();
   rows.forEach(r => {
     if (r.pid === '__exp') {
@@ -1604,7 +1621,8 @@ function scanSave() {
   if (scan.toKhata && scan.kBill > 0) {
     let sid = scan.supId;
     if (sid === '__new' || !sup(sid)) { const s = { id: uid(), name: supName || t('supplier'), phone: '' }; suppliers.push(s); dbPut('suppliers', s); sid = s.id; }
-    addSupEntry(sid, 'bill', scan.kBill, { billNo: bill, note: t('scanned') });
+    const lines = rows.filter(r => r.pid !== '__exp').map(r => { const p = prod(r.pid); return p ? p.name + ' ' + (+r.qty.toFixed(3)) + (p.unit === 'pc' ? ' pcs' : ' kg') : ''; }).filter(Boolean).join(', ');
+    addSupEntry(sid, 'bill', scan.kBill, { billNo: bill, note: (scan.manual ? '' : t('scanned') + ': ') + lines, stock: true });
     if (scan.kPaid > 0) addSupEntry(sid, 'payment', scan.kPaid, { method: scan.kVia || 'other', note: (bill ? '#' + bill + ' ' : '') + t('paidAtPurchase') });
   }
   scan = null; closeModal(); render(); toast('✓ ' + rows.length + ' ' + t('items'));
@@ -1674,7 +1692,8 @@ function supplierView(id) {
   const E = supLedger.filter(l => l.supId === id).sort((a, b) => b.date.localeCompare(a.date));
   openModal(mHead('🚚 ' + s.name) + `
     <div class="stat big"><small>${t('weOweThem')}</small><b class="ltr">${money(supBalance(id))}</b></div>
-    <div class="actions"><button class="btn green" onclick="supEntryForm('${id}','payment')">💵 ${t('payToSup')}</button><button class="btn red" onclick="supEntryForm('${id}','bill')">🧾 ${t('supBill')}</button></div>
+    <div class="actions"><button class="btn green" onclick="supEntryForm('${id}','payment')">💵 ${t('payToSup')}</button><button class="btn red" onclick="billStart('${id}')">🧾 ${t('newPurchase')}</button></div>
+    <button class="btn sec sm block" style="margin-top:6px" onclick="supEntryForm('${id}','bill')">${t('amountOnly')}</button>
     <div class="actions">${s.phone ? `<button class="btn wa" onclick="openWA('${esc(s.phone)}','')">${t('whatsapp')}</button>` : ''}<button class="btn sec" onclick="supplierForm('${id}')">${t('edit')}</button></div>
     <h2>${t('history')}</h2>
     <div class="card list">${E.map(l => `<div class="it"><div class="grow"><b>${l.type === 'bill' ? '🧾 ' + t('supBill') : '💵 ' + t('payToSup') + (l.method === 'digital' ? ' · 📱' : l.method === 'other' ? ' · 👛' : ' · 💵')}${l.billNo ? ' #' + esc(l.billNo) : ''}</b><small><span class="ltr">${fmtDate(l.date)}</span> ${esc(l.note || '')}</small></div><span class="amt ltr ${l.type === 'bill' ? 'neg' : 'pos'}">${l.type === 'bill' ? '+' : '−'} ${money(l.amount)}</span><button class="btn sec sm" onclick="event.stopPropagation();deleteSupEntry('${l.id}','${id}')">✕</button></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`);

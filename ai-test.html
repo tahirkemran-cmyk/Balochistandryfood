@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>AI test</title>
+<pre id="o" style="white-space:pre-wrap;font:14px monospace"></pre><img id="r" style="max-width:300px;background:#ccc">
+<script type="module">
+const o = document.getElementById('o'), log = s => o.textContent += s + '\n';
+log('start ' + navigator.userAgent);
+try {
+  const lib = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.4.5/+esm');
+  log('lib loaded: ' + Object.keys(lib).join(','));
+  const blob = await lib.removeBackground('./icon-512.png', { model: 'small', output: { format: 'image/png' }, debug: true,
+    progress: (k, c, t) => { if (c === t) log('done ' + k); } });
+  log('OK ' + blob.size); document.getElementById('r').src = URL.createObjectURL(blob);
+} catch (e) { log('ERROR: ' + (e && (e.stack || e.message) || e)); }
+</script>

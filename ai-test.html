@@ -4,7 +4,7 @@
 const o = document.getElementById('o'), log = s => o.textContent += s + '\n';
 log('start ' + navigator.userAgent);
 try {
-  const lib = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.4.5/+esm');
+  const lib = await import('./bgremove-1.4.5.mjs');
   log('lib loaded: ' + Object.keys(lib).join(','));
   const blob = await lib.removeBackground('./icon-512.png', { model: 'small', output: { format: 'image/png' }, debug: true,
     progress: (k, c, t) => { if (c === t) log('done ' + k); } });

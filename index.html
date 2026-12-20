@@ -1486,7 +1486,7 @@ async function aiBackground() {
   const show = txt => { btn.innerHTML = '⏳ ' + txt; };
   show(t('aiBusy'));
   try {
-    if (!bgrLib) bgrLib = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@' + BGR_VER + '/+esm');
+    if (!bgrLib) bgrLib = await import('./bgremove-' + BGR_VER + '.mjs');
     const blob = await bgrLib.removeBackground(src, {
       model: 'small',
       output: { format: 'image/png' },
@@ -1500,7 +1500,7 @@ async function aiBackground() {
     const d = $('#phDel'); if (d) d.style.display = '';
     toast('✨ ' + t('aiDone'));
   } catch (e) {
-    console.error(e); toast('⚠ ' + t('aiFail'));
+    console.error(e); bgrLib = null; toast('⚠ ' + t('aiFail') + ' (' + String(e && e.message || e).slice(0, 80) + ')');
   } finally {
     btn.disabled = false; btn.innerHTML = label; phAiButtons();
   }

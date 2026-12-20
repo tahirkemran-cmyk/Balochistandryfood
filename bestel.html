@@ -54,6 +54,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 .wa:disabled{opacity:.6}
 .err{color:var(--red);font-size:14px;margin-top:6px}
 .empty{color:var(--muted);text-align:center;padding:30px 0}
+.ln.cl{flex-direction:column;gap:6px}.ln.cl .cn{display:flex;justify-content:space-between;gap:10px}.ln.cl .qty{justify-content:flex-end}.qty .del{background:#fbe3e0;font-size:16px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:80px;background:#003d1b;color:#fff;padding:10px 16px;border-radius:20px;z-index:60}
 .done{text-align:center;padding:30px 10px}.done div{font-size:54px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 0}
@@ -213,8 +214,7 @@ function openCheckout() {
   o.addEventListener('click', e => { if (e.target === o) o.remove(); });
   const nm = p => lang === 'ur' && p.nameUr ? p.nameUr : p.name;
   o.innerHTML = `<div class="modal"><h3>${tt('your')} <button class="x" onclick="$('#ov').remove()">✕</button></h3>
-    ${L.map(x => `<div class="ln"><span>${esc(nm(x.p))} · ${qtyLabel(x.p, x.n)}</span><b class="ltr">${money(x.total)}</b></div>`).join('')}
-    <div class="ln tot"><span>${tt('total')}</span><span class="ltr">${money(tot)}</span></div>
+    <div id="ovLines">${ovLines()}</div>
     <label>${tt('name')}</label><input id="cName" value="${esc(info.name || '')}" autocomplete="name">
     <label>${tt('phone')}</label><input id="cPhone" type="tel" dir="ltr" value="${esc(info.phone || '')}" placeholder="03xx-xxxxxxx" autocomplete="tel">
     <div class="seg"><button id="mP" class="${mode === 'pickup' ? 'on' : ''}" onclick="setMode('pickup')">${tt('pickup')}</button><button id="mD" class="${mode === 'delivery' ? 'on' : ''}" onclick="setMode('delivery')">${tt('delivery')}</button></div>
@@ -224,6 +224,18 @@ function openCheckout() {
     <div id="cErr" class="err"></div>
     <button class="wa" id="send" onclick="send()">${tt('send')}</button></div>`;
   document.body.appendChild(o);
+}
+function ovLines() {
+  const L = lines(), tot = L.reduce((a, x) => a + x.total, 0);
+  const nm = p => lang === 'ur' && p.nameUr ? p.nameUr : p.name;
+  return L.map(x => `<div class="ln cl"><div class="cn"><span>${esc(nm(x.p))}</span><b class="ltr">${money(x.total)}</b></div><div class="qty"><button onclick="cchg('${x.p.id}',-1)">−</button><span>${qtyLabel(x.p, x.n)}</span><button onclick="cchg('${x.p.id}',1)">+</button><button class="del" aria-label="Remove" onclick="cchg('${x.p.id}',0)">🗑</button></div></div>`).join('')
+    + `<div class="ln tot"><span>${tt('total')}</span><span class="ltr">${money(tot)}</span></div>`;
+}
+function cchg(id, d) {
+  if (d === 0) delete cart[id]; else { cart[id] = Math.max(0, (cart[id] || 0) + d); if (!cart[id]) delete cart[id]; }
+  save(); renderList(); renderCart();
+  if (!lines().length) { const o = $('#ov'); if (o) o.remove(); return; }
+  const b = $('#ovLines'); if (b) b.innerHTML = ovLines();
 }
 function setMode(x) { mode = x; $('#mP').classList.toggle('on', x === 'pickup'); $('#mD').classList.toggle('on', x === 'delivery'); $('#addrBox').style.display = x === 'delivery' ? 'block' : 'none'; }
 async function send() {

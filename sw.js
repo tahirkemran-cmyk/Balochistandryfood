@@ -1,5 +1,6 @@
 // Offline support: app files network-first (so updates arrive), Firebase library cache-first.
-const CACHE = 'bdf-v53';
+const CACHE = 'bdf-v54';
+const AI_CACHE = 'bdf-ai-1';   // AI model for removing photo backgrounds (~55 MB): kept across app updates
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './fonts/nastaliq-400.woff2', './fonts/nastaliq-700.woff2', './fonts/serif-700.woff2', './icon-180.png'];
 
 self.addEventListener('install', e => {
@@ -8,7 +9,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== AI_CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -25,6 +26,17 @@ self.addEventListener('fetch', e => {
         if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
         return res;
       }))
+    );
+    return;
+  }
+
+  // AI background removal: library + model files are versioned, keep them after the first download.
+  if ((url.origin === 'https://cdn.jsdelivr.net' && url.pathname.startsWith('/npm/@imgly/')) || url.origin === 'https://staticimgly.com') {
+    e.respondWith(
+      caches.open(AI_CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
+        if (res && res.ok) c.put(req, res.clone());
+        return res;
+      })))
     );
     return;
   }

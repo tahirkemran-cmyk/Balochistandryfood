@@ -1,5 +1,5 @@
 // Offline support: app files network-first (so updates arrive), Firebase library cache-first.
-const CACHE = 'bdf-v56';
+const CACHE = 'bdf-v57';
 const AI_CACHE = 'bdf-ai-1';   // AI model for removing photo backgrounds (~55 MB): kept across app updates
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './fonts/nastaliq-400.woff2', './fonts/nastaliq-700.woff2', './fonts/serif-700.woff2', './icon-180.png'];
 

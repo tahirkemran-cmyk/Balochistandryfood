@@ -426,7 +426,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.8.1';
+const VERSION = '3.8.2';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1643,7 +1643,7 @@ async function scanRun(file) {
   if (!data) {
     const msg = String(lastErr && lastErr.message || lastErr || '');
     const el = $('#scanSt'); if (!el) return;
-    el.innerHTML = /API has not been used|disabled|PERMISSION_DENIED|firebasevertexai|api-not-enabled|403/i.test(msg) ? '⚠ ' + t('scanNotOn')
+    el.innerHTML = /API has not been used|disabled|PERMISSION_DENIED|firebasevertexai|api-not-enabled|403/i.test(msg) ? '⚠ ' + t('scanNotOn') + `<br><small class="ltr" style="word-break:break-word">${esc(msg.slice(0, 300))}</small>`
       : /quota|429|RESOURCE_EXHAUSTED/i.test(msg) ? '⚠ ' + t('scanQuota') : !navigator.onLine ? '⚠ ' + t('voiceNet') : '⚠ ' + t('scanFail') + `<br><small class="ltr">${esc(msg.slice(0, 160))}</small>`;
     return;
   }

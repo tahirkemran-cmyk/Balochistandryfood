@@ -1625,9 +1625,13 @@ function scanChoose() {
     <button class="btn block" onclick="scanStart(true)">📁 ${t('uploadBill')}</button>`);
 }
 function scanStart(fromFile) {
-  const inp = document.createElement('input'); inp.type = 'file';
+  // The input must stay in the page: iPhone forgets a loose one while the camera / gallery is open, and then nothing happens.
+  document.querySelectorAll('.scanIn').forEach(x => x.remove());
+  const inp = document.createElement('input'); inp.type = 'file'; inp.className = 'scanIn';
+  inp.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.appendChild(inp);
   if (fromFile) inp.accept = 'image/*,application/pdf'; else { inp.accept = 'image/*'; inp.capture = 'environment'; }
-  inp.onchange = () => { if (inp.files[0]) scanRun(inp.files[0]); };
+  inp.onchange = () => { const f = inp.files[0]; inp.remove(); if (f) scanRun(f); };
   inp.click();
 }
 async function scanRun(file) {
@@ -2443,7 +2447,7 @@ async function checkUpdate() {
   try {
     const txt = await (await fetch('index.html?v=' + Date.now(), { cache: 'no-store' })).text();
     const m = txt.match(/const VERSION = '([^']+)'/);
-    if (m && m[1] !== VERSION && !$('#overlay') && !cart.length) { toast('⬆ ' + m[1]); setTimeout(() => location.reload(), 800); }
+    if (m && m[1] !== VERSION && !$('#overlay') && !cart.length) { toast('⬆ ' + m[1]); setTimeout(() => { if (!$('#overlay') && !cart.length) location.reload(); }, 800); }
   } catch (e) { /* offline */ }
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });

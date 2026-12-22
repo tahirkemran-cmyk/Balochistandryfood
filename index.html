@@ -426,7 +426,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.9.0';
+const VERSION = '3.9.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1483,7 +1483,7 @@ let stockQ = '';
 function viewStock() {
   const value = products.reduce((s, p) => s + Math.max(p.stock, 0) * (p.buy || 0), 0);
   $('#view').innerHTML = `
-    <div class="row" style="margin-bottom:8px;align-items:stretch"><button class="btn green" style="font-size:16px" onclick="scanStart()">📷 ${t('scanBill')}</button><button class="btn green" style="font-size:16px" onclick="scanStart(true)">📁 ${t('uploadBill')}</button></div>
+    <button class="btn green block" style="margin-bottom:8px;font-size:16px" onclick="scanChoose()">📷 ${t('scanBill')}</button>
     <div class="row" style="margin-bottom:8px;align-items:stretch"><button class="btn green" style="font-size:16px" onclick="countForm()">📋 ${t('stockCount')}</button><button class="btn" style="font-size:16px" onclick="billStart()">🧾 ${t('enterBill')}</button></div>
     <div class="row"><input type="search" placeholder="${t('search')}" value="${esc(stockQ)}" oninput="stockQ=this.value;renderStockList()"><button class="btn" style="flex:0 0 auto" onclick="productForm()">${t('addProduct')}</button></div>
     <div id="stockList" class="card list" style="margin-top:10px"></div>
@@ -1618,6 +1618,12 @@ Return only JSON in this form:
 {"supplier": string|null, "billNo": string|null, "date": "YYYY-MM-DD"|null, "items": [ ... ], "billTotal": number|null, "paid": number|null, "balance": number|null}`;
 }
 let scan = null;
+// One button for a purchase bill: choose camera, or a photo / PDF from the phone
+function scanChoose() {
+  openModal(mHead('📷 ' + t('scanBill')) + `
+    <button class="btn green block" style="margin-bottom:10px" onclick="scanStart()">📷 ${t('takePhoto')}</button>
+    <button class="btn block" onclick="scanStart(true)">📁 ${t('uploadBill')}</button>`);
+}
 function scanStart(fromFile) {
   const inp = document.createElement('input'); inp.type = 'file';
   if (fromFile) inp.accept = 'image/*,application/pdf'; else { inp.accept = 'image/*'; inp.capture = 'environment'; }

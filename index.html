@@ -1572,13 +1572,15 @@ function savePurchase(id) {
 // A photo of a supplier's bill is read by Gemini (Google AI, free tier) through Firebase AI Logic.
 // Nothing is booked until the shop checks every line and taps Save.
 const AI_VER = '13.5.1';
+const APPCHECK_KEY = '';   // public reCAPTCHA Enterprise site key: Firebase only accepts bill scans with it
 const AI_MODELS = ['gemini-3.7-flash', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite'];
 let aiApi = null;
 async function aiModel(name) {
   if (!aiApi) {
     const base = 'https://www.gstatic.com/firebasejs/' + AI_VER + '/';
-    const [appM, aiM] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-ai.js')]);
+    const [appM, aiM, acM] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-ai.js'), APPCHECK_KEY ? import(base + 'firebase-app-check.js') : null]);
     const app = appM.getApps().find(a => a.name === 'ai') || appM.initializeApp(FIREBASE_CONFIG, 'ai');
+    if (acM) acM.initializeAppCheck(app, { provider: new acM.ReCaptchaEnterpriseProvider(APPCHECK_KEY), isTokenAutoRefreshEnabled: false });
     aiApi = { aiM, ai: aiM.getAI(app, { backend: new aiM.GoogleAIBackend() }) };
   }
   return aiApi.aiM.getGenerativeModel(aiApi.ai, { model: name, generationConfig: { responseMimeType: 'application/json', temperature: 0.1 } });

@@ -72,6 +72,17 @@ label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
 .hch i{display:block;width:100%;max-width:24px;background:#8db99d;border-radius:4px 4px 0 0}.hch .on i{background:var(--green)}
 .hch small{height:20px;line-height:20px;font-size:11.5px;color:var(--muted);white-space:nowrap}.hch .on small{color:var(--brown);font-weight:700}
 .hf>summary{font-size:16px}.hf .ft{flex:1}.hf>summary b{font-weight:600}
+.cam{position:fixed;inset:0;z-index:60;background:#0c120e;color:#fff;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none}
+.camV{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-top:env(safe-area-inset-top)}
+.camV video,.camV>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cam polygon{fill:rgba(247,197,30,.18);stroke:var(--gold);stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.camT{text-align:center;padding:12px 16px;font-size:16px;min-height:50px}
+.camB{display:flex;align-items:center;justify-content:space-between;padding:6px 24px calc(20px + env(safe-area-inset-bottom))}
+.cb{width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:22px}
+.shot{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:var(--gold);background-clip:content-box;padding:4px}
+.camI{position:relative}.camI .camC{display:block;width:100%;height:auto}.camI svg{position:absolute;inset:0;width:100%;height:100%}
+.camI i{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;touch-action:none}.camI i::after{content:'';position:absolute;inset:12px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+.scanned{display:block;max-width:100%;max-height:46vh;margin:0 auto 10px;border:1px solid var(--line);border-radius:8px}
 .btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
 .row{display:flex;gap:8px;align-items:center}
 .row>*{flex:1}
@@ -361,7 +372,7 @@ const T = {
     zeroIfNothing: '0 if nothing paid', tooLittle: 'Too little received, missing', restToKhata: 'Put the rest on the khata', toKhata: 'On khata', fillPaid: 'Fill in how much the customer paid now (0 if nothing)', allPaidCash: 'Everything is paid — choose Cash or Digital',
     stockCount: 'Count stock', countInfo: 'Count what is really on the shelf and type it in (kg or pieces). Leave empty what you did not count. You can stop and continue later — what you typed is kept on this phone. Nothing changes until you save.', inApp: 'In app', countCheck: 'Check & save', counted: 'counted', countValue: 'Difference in value (purchase price)', countSave: 'Set stock to these numbers', countClear: 'Clear counts', back: 'Back',
     suppliers: 'Suppliers', weOwe: 'We still owe suppliers', weOweThem: 'We still owe', addSupplier: '+ Add supplier', newSupplier: 'New supplier', payToSup: 'Paid to supplier', supBill: 'Bill (on credit)', cashFromDrawer: 'Cash from drawer', paidSuppliers: 'Cash paid to suppliers', scanToSupKhata: 'Add to supplier khata', scanStillOpen: 'Still to pay after this', scanned: 'scanned bill', paidAtPurchase: 'paid at purchase',
-    scanBill: 'Scan purchase bill', billByHand: 'Type it by hand', mergedTitle: 'Double products merged', mergedInfo: 'The stock of both was added up. Was the same stock entered twice? Then correct it with Settings > Count stock.', dblTitle: 'Correct double stock', dblInfo: 'These products had stock under both names, and that was added up. Tap the right amount. Sales since then are still counted.', dblNow: 'Now', dblOnce: 'once', dblSum: 'both together', dblChoose: 'Choose the right amount for every product.', costGoods: 'What the goods cost', perDaily: 'per day', perMonthly: 'per month', best: 'best', more: 'Show more', less: 'Show less', howPaid: 'How customers paid', cashInInfo: '(cash − expenses)', targetMore: 'Still to sell to reach the target: about', targetDone: 'Target reached', vs_today: 'vs yesterday at this time', vs_yesterday: 'vs the day before', vs_days7: 'vs the 7 days before', vs_month: 'vs last month up to this day', vs_custom: 'vs the period before', manage: 'Manage', setup: 'Setup', mergeUnit: 'One is sold per kg and the other per piece. Make that the same first.', categories: 'Categories', newCategory: 'New category', editCategory: 'Change category', color: 'Colour', categoryExists: 'This category already exists.', deleteCategoryAsk: 'Delete category "{c}"? {n} products move to "{o}".', deleteBill: 'Delete whole bill', deleteBillAsk: 'Delete this whole bill? This cannot be undone. It is taken off the stock again:', billDeleted: 'Bill deleted', savedBills: 'Change / delete a saved bill', savedBillsInfo: 'Tap a bill to change or delete it. Stock and supplier khata are corrected automatically.', editBill: 'Change bill', editBillInfo: 'Change what is wrong and save. Untick a line to remove it from the bill and the stock.', saveChanges: 'Save changes', billDate: 'Date of the bill', billDateInfo: 'The purchase is counted on this day.', billDateRead: 'Read from the bill. Please check it.', billDateNone: 'No clear date found on the bill. Choose the right day.', billDateWrong: 'This date is not possible (in the future or too old).', newProduct: 'New product', newProductInfo: 'Stock and purchase price come from this bill when you save it.', scanBusyWait: 'Google is very busy. Trying again…', scanBusy: 'Google is too busy right now. Try again in a few minutes, or type the bill by hand.', scanCheckKey: 'Google could not verify the app (App Check). Try again in a minute.', uploadBill: 'Upload bill (photo / PDF)', pdfTooBig: 'This PDF is too big (max 15 MB).', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
+    scanBill: 'Scan purchase bill', billByHand: 'Type it by hand', mergedTitle: 'Double products merged', mergedInfo: 'The stock of both was added up. Was the same stock entered twice? Then correct it with Settings > Count stock.', dblTitle: 'Correct double stock', dblInfo: 'These products had stock under both names, and that was added up. Tap the right amount. Sales since then are still counted.', dblNow: 'Now', dblOnce: 'once', dblSum: 'both together', dblChoose: 'Choose the right amount for every product.', costGoods: 'What the goods cost', perDaily: 'per day', perMonthly: 'per month', best: 'best', more: 'Show more', less: 'Show less', howPaid: 'How customers paid', cashInInfo: '(cash − expenses)', targetMore: 'Still to sell to reach the target: about', targetDone: 'Target reached', vs_today: 'vs yesterday at this time', vs_yesterday: 'vs the day before', vs_days7: 'vs the 7 days before', vs_month: 'vs last month up to this day', vs_custom: 'vs the period before', camFind: 'Put the whole bill in view, on a dark surface', camHold: 'Bill found. Hold still…', camNo: 'The camera did not open. Allow the camera, or take a photo.', camCheck: 'Is the bill inside the lines? Drag a corner if not.', camDrag: 'Drag the corners to the edges of the bill', camUse: 'Scan', manage: 'Manage', setup: 'Setup', mergeUnit: 'One is sold per kg and the other per piece. Make that the same first.', categories: 'Categories', newCategory: 'New category', editCategory: 'Change category', color: 'Colour', categoryExists: 'This category already exists.', deleteCategoryAsk: 'Delete category "{c}"? {n} products move to "{o}".', deleteBill: 'Delete whole bill', deleteBillAsk: 'Delete this whole bill? This cannot be undone. It is taken off the stock again:', billDeleted: 'Bill deleted', savedBills: 'Change / delete a saved bill', savedBillsInfo: 'Tap a bill to change or delete it. Stock and supplier khata are corrected automatically.', editBill: 'Change bill', editBillInfo: 'Change what is wrong and save. Untick a line to remove it from the bill and the stock.', saveChanges: 'Save changes', billDate: 'Date of the bill', billDateInfo: 'The purchase is counted on this day.', billDateRead: 'Read from the bill. Please check it.', billDateNone: 'No clear date found on the bill. Choose the right day.', billDateWrong: 'This date is not possible (in the future or too old).', newProduct: 'New product', newProductInfo: 'Stock and purchase price come from this bill when you save it.', scanBusyWait: 'Google is very busy. Trying again…', scanBusy: 'Google is too busy right now. Try again in a few minutes, or type the bill by hand.', scanCheckKey: 'Google could not verify the app (App Check). Try again in a minute.', uploadBill: 'Upload bill (photo / PDF)', pdfTooBig: 'This PDF is too big (max 15 MB).', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
     onPage: 'Products on the order page', notOnPage: 'Not shown (no price, or "show online" switched off)',
     orders: 'Orders', newOrder: 'New order', newShort: 'New', cancelled: 'Cancelled', pickup: 'Pickup', delivery: 'Delivery', makeBill: 'Make bill', noOrders: 'No online orders yet. Share your order link with customers.', ordersNeedCloud: 'Online orders work when this phone is logged in to Online sync (Settings).', orderLinkInfo: 'Customers order with this link (put it in your WhatsApp Business profile, status and welcome message). Orders arrive here and in your WhatsApp.', shareLink: 'Share link', copied: 'Link copied', orderLink: 'Order link', qrInfo: 'Print this and put it on the counter or on the bags.', onlineOrders: 'Online order page', open: 'Open', onlineOpen: 'Online ordering is open', oosOnline: 'Show "out of stock" for products with stock 0', showOnline: 'Show on the online order page', photo: 'Photo (order page)', takePhoto: 'Take photo', choosePhoto: 'Choose file', removePhoto: 'Remove photo', photoSaved: 'Photo saved', photoOnline: 'Photos need Online sync (Settings).', photoBad: 'Could not read this picture', orderMissing: 'These products are no longer in the shop and were left out', replaceBill: 'The current bill will be replaced by this order. Continue?',
     printLogo: 'Print logo on the receipt (turn off if the printer prints strange marks)',
@@ -430,7 +441,7 @@ const T = {
     zeroIfNothing: 'کچھ نہیں دیا تو 0', tooLittle: 'کم ملے، باقی', restToKhata: 'باقی کھاتے میں ڈالیں', toKhata: 'کھاتے میں', fillPaid: 'لکھیں گاہک نے ابھی کتنے دیے (کچھ نہیں تو 0)', allPaidCash: 'پوری رقم ادا ہے — نقد یا ڈیجیٹل چنیں',
     stockCount: 'مال کی گنتی', countInfo: 'شیلف پر اصل مال گنیں اور لکھیں (کلو یا عدد)۔ جو نہیں گنا وہ خالی چھوڑیں۔ بیچ میں رک کر بعد میں جاری رکھ سکتے ہیں۔ محفوظ کرنے تک کچھ نہیں بدلے گا۔', inApp: 'ایپ میں', countCheck: 'چیک کر کے محفوظ کریں', counted: 'گنے گئے', countValue: 'مالیت میں فرق (خرید قیمت)', countSave: 'مال یہ گنتی کر دیں', countClear: 'گنتی صاف کریں', back: 'واپس',
     suppliers: 'سپلائرز', weOwe: 'سپلائرز کو کل دینا ہے', weOweThem: 'ہمیں دینا ہے', addSupplier: '+ نیا سپلائر', newSupplier: 'نیا سپلائر', payToSup: 'سپلائر کو ادا کیا', supBill: 'بل (ادھار)', cashFromDrawer: 'دراز سے نقد', paidSuppliers: 'سپلائرز کو نقد دیا', scanToSupKhata: 'سپلائر کھاتے میں ڈالیں', scanStillOpen: 'اس کے بعد باقی', scanned: 'اسکین شدہ بل', paidAtPurchase: 'خریداری پر ادا',
-    scanBill: 'خریداری کی رسید اسکین کریں', billByHand: 'ہاتھ سے لکھیں', mergedTitle: 'ڈبل چیزیں ملا دی گئیں', mergedInfo: 'دونوں کا اسٹاک جمع کر دیا گیا۔ اگر ایک ہی مال دو بار لکھا گیا تھا تو مال کی گنتی سے درست کریں۔', dblTitle: 'ڈبل اسٹاک درست کریں', dblInfo: 'ان چیزوں کا اسٹاک دونوں ناموں پر لکھا تھا اور جمع ہو گیا۔ درست مقدار پر ٹیپ کریں۔ اس کے بعد کی فروخت شمار رہے گی۔', dblNow: 'ابھی', dblOnce: 'ایک بار', dblSum: 'دونوں جمع', dblChoose: 'ہر چیز کی درست مقدار چنیں۔', costGoods: 'مال کی لاگت', perDaily: 'فی دن', perMonthly: 'فی مہینہ', best: 'سب سے زیادہ', more: 'مزید دکھائیں', less: 'کم دکھائیں', howPaid: 'ادائیگی کیسے ہوئی', cashInInfo: '(نقد − اخراجات)', targetMore: 'ہدف کے لیے ابھی تقریباً اتنی فروخت باقی:', targetDone: 'ہدف پورا ہو گیا', vs_today: 'کل اسی وقت کے مقابلے میں', vs_yesterday: 'اس سے پچھلے دن کے مقابلے میں', vs_days7: 'پچھلے 7 دن کے مقابلے میں', vs_month: 'پچھلے مہینے اسی دن تک کے مقابلے میں', vs_custom: 'پچھلی مدت کے مقابلے میں', manage: 'انتظام', setup: 'سیٹنگز', mergeUnit: 'ایک کلو میں اور دوسری عدد میں بکتی ہے۔ پہلے دونوں ایک جیسی کریں۔', categories: 'اقسام', newCategory: 'نئی قسم', editCategory: 'قسم تبدیل کریں', color: 'رنگ', categoryExists: 'یہ قسم پہلے سے موجود ہے۔', deleteCategoryAsk: 'قسم "{c}" حذف کریں؟ {n} چیزیں "{o}" میں چلی جائیں گی۔', deleteBill: 'پورا بل حذف کریں', deleteBillAsk: 'یہ پورا بل حذف کریں؟ یہ واپس نہیں ہو سکتا۔ اسٹاک سے یہ واپس نکلے گا:', billDeleted: 'بل حذف ہو گیا', savedBills: 'محفوظ بل تبدیل / حذف کریں', savedBillsInfo: 'تبدیل یا حذف کرنے کے لیے بل پر ٹیپ کریں۔ اسٹاک اور سپلائر کھاتہ خود درست ہو جائے گا۔', editBill: 'بل تبدیل کریں', editBillInfo: 'جو غلط ہے درست کر کے محفوظ کریں۔ کسی چیز کو بل اور اسٹاک سے ہٹانے کے لیے ٹک ہٹا دیں۔', saveChanges: 'تبدیلی محفوظ کریں', billDate: 'بل کی تاریخ', billDateInfo: 'خریداری اسی دن میں شمار ہو گی۔', billDateRead: 'بل سے پڑھی گئی۔ براہ کرم چیک کریں۔', billDateNone: 'بل پر واضح تاریخ نہیں ملی۔ درست دن چنیں۔', billDateWrong: 'یہ تاریخ ممکن نہیں (آگے کی یا بہت پرانی)۔', newProduct: 'نئی چیز', newProductInfo: 'بل محفوظ کرنے پر اسٹاک اور خرید قیمت خود آ جائے گی۔', scanBusyWait: 'گوگل بہت مصروف ہے۔ دوبارہ کوشش ہو رہی ہے…', scanBusy: 'گوگل ابھی بہت مصروف ہے۔ چند منٹ بعد دوبارہ کوشش کریں، یا بل ہاتھ سے لکھیں۔', scanCheckKey: 'گوگل ایپ کی تصدیق نہیں کر سکا (App Check)۔ ایک منٹ بعد دوبارہ کوشش کریں۔', uploadBill: 'رسید اپ لوڈ کریں (تصویر / PDF)', pdfTooBig: 'یہ PDF بہت بڑی ہے (زیادہ سے زیادہ 15 MB)۔', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
+    scanBill: 'خریداری کی رسید اسکین کریں', billByHand: 'ہاتھ سے لکھیں', mergedTitle: 'ڈبل چیزیں ملا دی گئیں', mergedInfo: 'دونوں کا اسٹاک جمع کر دیا گیا۔ اگر ایک ہی مال دو بار لکھا گیا تھا تو مال کی گنتی سے درست کریں۔', dblTitle: 'ڈبل اسٹاک درست کریں', dblInfo: 'ان چیزوں کا اسٹاک دونوں ناموں پر لکھا تھا اور جمع ہو گیا۔ درست مقدار پر ٹیپ کریں۔ اس کے بعد کی فروخت شمار رہے گی۔', dblNow: 'ابھی', dblOnce: 'ایک بار', dblSum: 'دونوں جمع', dblChoose: 'ہر چیز کی درست مقدار چنیں۔', costGoods: 'مال کی لاگت', perDaily: 'فی دن', perMonthly: 'فی مہینہ', best: 'سب سے زیادہ', more: 'مزید دکھائیں', less: 'کم دکھائیں', howPaid: 'ادائیگی کیسے ہوئی', cashInInfo: '(نقد − اخراجات)', targetMore: 'ہدف کے لیے ابھی تقریباً اتنی فروخت باقی:', targetDone: 'ہدف پورا ہو گیا', vs_today: 'کل اسی وقت کے مقابلے میں', vs_yesterday: 'اس سے پچھلے دن کے مقابلے میں', vs_days7: 'پچھلے 7 دن کے مقابلے میں', vs_month: 'پچھلے مہینے اسی دن تک کے مقابلے میں', vs_custom: 'پچھلی مدت کے مقابلے میں', camFind: 'پورا بل نظر میں لائیں، گہرے رنگ کی سطح پر', camHold: 'بل مل گیا۔ ہلائیں نہیں…', camNo: 'کیمرا نہیں کھلا۔ کیمرے کی اجازت دیں یا تصویر کھینچیں۔', camCheck: 'کیا بل لکیروں کے اندر ہے؟ ورنہ کونا گھسیٹیں۔', camDrag: 'کونے بل کے کناروں تک گھسیٹیں', camUse: 'اسکین', manage: 'انتظام', setup: 'سیٹنگز', mergeUnit: 'ایک کلو میں اور دوسری عدد میں بکتی ہے۔ پہلے دونوں ایک جیسی کریں۔', categories: 'اقسام', newCategory: 'نئی قسم', editCategory: 'قسم تبدیل کریں', color: 'رنگ', categoryExists: 'یہ قسم پہلے سے موجود ہے۔', deleteCategoryAsk: 'قسم "{c}" حذف کریں؟ {n} چیزیں "{o}" میں چلی جائیں گی۔', deleteBill: 'پورا بل حذف کریں', deleteBillAsk: 'یہ پورا بل حذف کریں؟ یہ واپس نہیں ہو سکتا۔ اسٹاک سے یہ واپس نکلے گا:', billDeleted: 'بل حذف ہو گیا', savedBills: 'محفوظ بل تبدیل / حذف کریں', savedBillsInfo: 'تبدیل یا حذف کرنے کے لیے بل پر ٹیپ کریں۔ اسٹاک اور سپلائر کھاتہ خود درست ہو جائے گا۔', editBill: 'بل تبدیل کریں', editBillInfo: 'جو غلط ہے درست کر کے محفوظ کریں۔ کسی چیز کو بل اور اسٹاک سے ہٹانے کے لیے ٹک ہٹا دیں۔', saveChanges: 'تبدیلی محفوظ کریں', billDate: 'بل کی تاریخ', billDateInfo: 'خریداری اسی دن میں شمار ہو گی۔', billDateRead: 'بل سے پڑھی گئی۔ براہ کرم چیک کریں۔', billDateNone: 'بل پر واضح تاریخ نہیں ملی۔ درست دن چنیں۔', billDateWrong: 'یہ تاریخ ممکن نہیں (آگے کی یا بہت پرانی)۔', newProduct: 'نئی چیز', newProductInfo: 'بل محفوظ کرنے پر اسٹاک اور خرید قیمت خود آ جائے گی۔', scanBusyWait: 'گوگل بہت مصروف ہے۔ دوبارہ کوشش ہو رہی ہے…', scanBusy: 'گوگل ابھی بہت مصروف ہے۔ چند منٹ بعد دوبارہ کوشش کریں، یا بل ہاتھ سے لکھیں۔', scanCheckKey: 'گوگل ایپ کی تصدیق نہیں کر سکا (App Check)۔ ایک منٹ بعد دوبارہ کوشش کریں۔', uploadBill: 'رسید اپ لوڈ کریں (تصویر / PDF)', pdfTooBig: 'یہ PDF بہت بڑی ہے (زیادہ سے زیادہ 15 MB)۔', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
     onPage: 'آرڈر صفحے پر چیزیں', notOnPage: 'نہیں دکھائی جا رہیں (قیمت نہیں، یا آن لائن دکھانا بند)',
     orders: 'آرڈرز', newOrder: 'نیا آرڈر', newShort: 'نیا', cancelled: 'منسوخ', pickup: 'دکان سے', delivery: 'ڈیلیوری', makeBill: 'بل بنائیں', noOrders: 'ابھی کوئی آن لائن آرڈر نہیں۔ اپنا آرڈر لنک گاہکوں کو بھیجیں۔', ordersNeedCloud: 'آن لائن آرڈر تب چلتے ہیں جب یہ فون آن لائن سنک میں لاگ ان ہو (ترتیبات)۔', orderLinkInfo: 'گاہک اس لنک سے آرڈر کرتے ہیں (واٹس ایپ بزنس پروفائل، اسٹیٹس اور خوش آمدید پیغام میں لگائیں)۔ آرڈر یہاں اور آپ کے واٹس ایپ پر آتے ہیں۔', shareLink: 'لنک بھیجیں', copied: 'لنک کاپی ہو گیا', orderLink: 'آرڈر لنک', qrInfo: 'اسے پرنٹ کر کے کاؤنٹر یا تھیلوں پر لگائیں۔', onlineOrders: 'آن لائن آرڈر صفحہ', open: 'کھولیں', onlineOpen: 'آن لائن آرڈر کھلے ہیں', oosOnline: 'جن چیزوں کا اسٹاک 0 ہے انہیں "ختم" دکھائیں', showOnline: 'آن لائن آرڈر صفحے پر دکھائیں', photo: 'تصویر (آرڈر صفحہ)', takePhoto: 'تصویر کھینچیں', choosePhoto: 'فائل چنیں', removePhoto: 'تصویر ہٹائیں', photoSaved: 'تصویر محفوظ ہو گئی', photoOnline: 'تصویر کے لیے آن لائن سنک ضروری ہے (ترتیبات)۔', photoBad: 'یہ تصویر نہیں کھل سکی', orderMissing: 'یہ چیزیں اب دکان میں نہیں، چھوڑ دی گئیں', replaceBill: 'موجودہ بل اس آرڈر سے بدل جائے گا۔ جاری رکھیں؟',
     printLogo: 'رسید پر لوگو پرنٹ کریں (اگر پرنٹر عجیب نشان چھاپے تو بند کریں)',
@@ -458,7 +469,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.10.1';
+const VERSION = '3.11.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1679,7 +1690,7 @@ let scan = null;
 // One button for a purchase bill: scan with the camera, a photo / PDF from the phone, or type it by hand
 function billChoose() {
   openModal(mHead('🧾 ' + t('enterBill')) + `
-    <button class="btn green block" style="margin-bottom:10px" onclick="scanStart()">📷 ${t('scanBill')}</button>
+    <button class="btn green block" style="margin-bottom:10px" onclick="camOpen()">📷 ${t('scanBill')}</button>
     <button class="btn green block" style="margin-bottom:10px" onclick="scanStart(true)">📁 ${t('uploadBill')}</button>
     <button class="btn block" onclick="billStart()">✍️ ${t('billByHand')}</button>
     ${billList().length ? `<button class="btn sec block" style="margin-top:10px" onclick="billsView()">✏️ ${t('savedBills')}</button>` : ''}`);
@@ -1691,15 +1702,160 @@ function scanStart(fromFile) {
   inp.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
   document.body.appendChild(inp);
   if (fromFile) inp.accept = 'image/*,application/pdf'; else { inp.accept = 'image/*'; inp.capture = 'environment'; }
-  inp.onchange = () => { const f = inp.files[0]; inp.remove(); if (f) scanRun(f); };
+  inp.onchange = () => { const f = inp.files[0]; inp.remove(); if (!f) return; if (fromFile) scanRun(f); else camFromFile(f); };
   inp.click();
 }
+/* ---- document scanner: finds the edges of the bill, cuts it out, makes it straight and the paper white ---- */
+const CAM = { stream: null, last: null, still: 0, src: null, q: null };
+function camStop() { if (CAM.stream) CAM.stream.getTracks().forEach(x => x.stop()); CAM.stream = null; }
+function camScreen(html) {
+  closeModal();
+  const o = document.createElement('div'); o.id = 'overlay'; o.className = 'cam'; o.dir = 'ltr'; o.innerHTML = html;
+  document.body.appendChild(o); return o;
+}
+async function camOpen() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { scanStart(); return; }
+  camStop();
+  const o = camScreen(`<div class="camV"><video playsinline muted autoplay></video><svg><polygon/></svg></div>
+    <div class="camT">${t('camFind')}</div>
+    <div class="camB"><button class="cb" onclick="camStop();closeModal()">✕</button><button class="shot" aria-label="${t('takePhoto')}" onclick="camShot()"></button><button class="cb" onclick="camStop();closeModal();scanStart(true)">📁</button></div>`);
+  const v = o.querySelector('video');
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 2560 }, height: { ideal: 1440 } } });
+    if (!o.isConnected) { st.getTracks().forEach(x => x.stop()); return; }
+    CAM.stream = st; v.srcObject = st; await v.play().catch(() => {});
+  } catch (e) {
+    if (!o.isConnected) return;
+    o.querySelector('.camT').innerHTML = `${t('camNo')}<br><button class="btn" style="margin-top:12px" onclick="scanStart()">📷 ${t('takePhoto')}</button>`; o.querySelector('.shot').style.visibility = 'hidden'; return;
+  }
+  CAM.last = null; CAM.still = 0;
+  const c = document.createElement('canvas'), poly = o.querySelector('polygon'), svg = o.querySelector('svg');
+  const tick = () => {
+    if (!o.isConnected || !CAM.stream) { if (!document.querySelector('.cam video')) camStop(); return; }
+    if (v.videoWidth) {
+      const q = findPaper(v, v.videoWidth, v.videoHeight, c), W = v.videoWidth, H = v.videoHeight;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      poly.setAttribute('points', q ? q.map(p => p.join()).join(' ') : '');
+      const near = q && CAM.last && q.every((p, i) => Math.hypot(p[0] - CAM.last[i][0], p[1] - CAM.last[i][1]) < Math.max(W, H) * .012);
+      CAM.still = near ? CAM.still + 1 : 0; CAM.last = q;
+      o.querySelector('.camT').textContent = q ? t('camHold') : t('camFind');
+      if (CAM.still >= 7) { camShot(); return; }      // held still for about a second: take it
+    }
+    setTimeout(tick, 150);
+  };
+  tick();
+}
+function camShot() {
+  const v = document.querySelector('.cam video'); if (!v || !v.videoWidth) return;
+  const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0); camStop(); camCrop(c);
+}
+function camFromFile(f) {
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const k = Math.min(1, 2600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); camCrop(c);
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('⚠ ' + t('scanNoImage')); };
+  img.src = url;
+}
+// Paper = the largest bright area. Returns its corners [top-left, top-right, bottom-right, bottom-left] or null.
+function findPaper(src, W, H, c) {
+  c = c || document.createElement('canvas');
+  const k = 220 / Math.max(W, H), w = Math.round(W * k), h = Math.round(H * k); c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.filter = 'blur(1px)'; g.drawImage(src, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data, n = w * h, G = new Uint8Array(n), hist = new Uint32Array(256);
+  for (let i = 0; i < n; i++) { const a = d[i * 4], b = d[i * 4 + 1], e = d[i * 4 + 2]; G[i] = Math.min(255, (a + b + e) / 3 - (Math.max(a, b, e) - Math.min(a, b, e)) * .35 + .5); hist[G[i]]++; }   // colourful = less likely paper
+  let sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i];
+  let wB = 0, sB = 0, best = -1, th = 128;
+  for (let i = 0; i < 256; i++) { wB += hist[i]; if (!wB) continue; const wF = n - wB; if (!wF) break; sB += i * hist[i]; const m = sB / wB - (sum - sB) / wF, v = wB * wF * m * m; if (v > best) { best = v; th = i; } }
+  const seen = new Uint8Array(n), st = new Int32Array(n); let top = null;
+  for (let s = 0; s < n; s++) {
+    if (seen[s] || G[s] <= th) continue;
+    let p = 0, cnt = 0, tl = s, tr = s, br = s, bl = s; st[p++] = s; seen[s] = 1;
+    const S = i => i % w + (i / w | 0), D = i => i % w - (i / w | 0);
+    while (p) {
+      const i = st[--p], x = i % w; cnt++;
+      if (S(i) < S(tl)) tl = i; if (S(i) > S(br)) br = i; if (D(i) > D(tr)) tr = i; if (D(i) < D(bl)) bl = i;
+      if (x > 0 && !seen[i - 1] && G[i - 1] > th) { seen[i - 1] = 1; st[p++] = i - 1; }
+      if (x < w - 1 && !seen[i + 1] && G[i + 1] > th) { seen[i + 1] = 1; st[p++] = i + 1; }
+      if (i >= w && !seen[i - w] && G[i - w] > th) { seen[i - w] = 1; st[p++] = i - w; }
+      if (i < n - w && !seen[i + w] && G[i + w] > th) { seen[i + w] = 1; st[p++] = i + w; }
+    }
+    if (!top || cnt > top.cnt) top = { cnt, q: [tl, tr, br, bl].map(i => [i % w, i / w | 0]) };
+  }
+  if (!top) return null;
+  const q = top.q; let area = 0; const sg = [];
+  q.forEach((p, i) => { const a = q[(i + 1) % 4], b = q[(i + 2) % 4]; area += p[0] * a[1] - a[0] * p[1]; sg.push((a[0] - p[0]) * (b[1] - a[1]) - (a[1] - p[1]) * (b[0] - a[0])); });
+  area = Math.abs(area) / 2;
+  const edge = q.filter(p => p[0] < 2 || p[1] < 2 || p[0] > w - 3 || p[1] > h - 3).length;
+  if (area < n * .12 || area > n * .97 || edge > 2 || top.cnt < area * .6 || top.cnt > area * 1.15 || !sg.every(x => x > 0)) return null;
+  return q.map(([x, y]) => [Math.min(W, (x + .5) / k), Math.min(H, (y + .5) / k)]);
+}
+// The photo with four corners that can be dragged
+function camCrop(c) {
+  const W = c.width, H = c.height, m = .04, found = findPaper(c, W, H);
+  CAM.src = c; CAM.q = found || [[W * m, H * m], [W * (1 - m), H * m], [W * (1 - m), H * (1 - m)], [W * m, H * (1 - m)]];
+  const o = camScreen(`<div class="camV crop"><div class="camI" style="aspect-ratio:${W}/${H}"><svg viewBox="0 0 ${W} ${H}"><polygon/></svg>${[0, 1, 2, 3].map(i => `<i data-i="${i}"></i>`).join('')}</div></div>
+    <div class="camT">${found ? t('camCheck') : t('camDrag')}</div>
+    <div class="camB"><button class="cb" onclick="camOpen()">↺</button><button class="btn green" onclick="camDone()">✓ ${t('camUse')}</button><button class="cb" onclick="closeModal()">✕</button></div>`);
+  const box = o.querySelector('.camI'), room = o.querySelector('.camV'); box.prepend(c); c.className = 'camC';
+  const fit = () => { const k = Math.min((room.clientWidth - 32) / W, (room.clientHeight - 32) / H); box.style.width = W * k + 'px'; };
+  const draw = () => { o.querySelector('polygon').setAttribute('points', CAM.q.map(p => p.join()).join(' ')); box.querySelectorAll('i').forEach((e, i) => { e.style.left = CAM.q[i][0] / W * 100 + '%'; e.style.top = CAM.q[i][1] / H * 100 + '%'; }); };
+  fit(); draw();
+  box.querySelectorAll('i').forEach(e => {
+    e.onpointerdown = ev => { e.setPointerCapture(ev.pointerId); e.dataset.on = 1; ev.preventDefault(); };
+    e.onpointerup = e.onpointercancel = () => { delete e.dataset.on; };
+    e.onpointermove = ev => { if (!e.dataset.on) return; const b = box.getBoundingClientRect(); CAM.q[+e.dataset.i] = [Math.max(0, Math.min(W, (ev.clientX - b.left) / b.width * W)), Math.max(0, Math.min(H, (ev.clientY - b.top) / b.height * H))]; draw(); };
+  });
+}
+function camDone() {
+  const b = document.querySelector('.cam .btn'); if (b) { b.disabled = true; b.textContent = '⏳'; }
+  setTimeout(() => {
+    try { const c = scanPaper(CAM.src, CAM.q); CAM.src = null; scanRun({ scan: c.toDataURL('image/jpeg', .88).split(',')[1] }); }
+    catch (e) { console.error(e); closeModal(); toast('⚠ ' + t('scanNoImage')); }
+  }, 30);
+}
+function scanPaper(src, q) {
+  const L = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  let w = Math.max(L(q[0], q[1]), L(q[3], q[2])), h = Math.max(L(q[0], q[3]), L(q[1], q[2])); const k = Math.min(1.5, 1800 / Math.max(w, h));
+  w = Math.max(20, Math.round(w * k)); h = Math.max(20, Math.round(h * k));
+  // homography from the straight page to the photo
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q, dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3, det = dx1 * dy2 - dx2 * dy1;
+  const g = (sx * dy2 - dx2 * sy) / det, hh = (dx1 * sy - sx * dy1) / det, a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3;
+  const W = src.width, H = src.height, S = src.getContext('2d').getImageData(0, 0, W, H).data, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const cx = c.getContext('2d'), out = cx.createImageData(w, h), O = out.data;
+  for (let y = 0, o = 0; y < h; y++) for (let x = 0; x < w; x++, o += 4) {
+    const u = (x + .5) / w, v = (y + .5) / h, z = g * u + hh * v + 1;
+    const X = Math.max(0, Math.min(W - 1.001, (a * u + b * v + x0) / z - .5)), Y = Math.max(0, Math.min(H - 1.001, (d * u + e * v + y0) / z - .5)), xi = X | 0, yi = Y | 0, fx = X - xi, fy = Y - yi, p = (yi * W + xi) * 4, r = p + W * 4;
+    for (let j = 0; j < 3; j++) O[o + j] = (S[p + j] * (1 - fx) + S[p + 4 + j] * fx) * (1 - fy) + (S[r + j] * (1 - fx) + S[r + 4 + j] * fx) * fy;
+    O[o + 3] = 255;
+  }
+  // light of the paper per block (80% brightest), smoothed: dividing by it removes shadows and makes the paper white
+  const B = 32, bw = Math.ceil(w / B), bh = Math.ceil(h / B); let bg = [0, 1, 2].map(() => new Float32Array(bw * bh));
+  for (let by = 0; by < bh; by++) for (let bx = 0; bx < bw; bx++) for (let j = 0; j < 3; j++) {
+    const A = []; for (let y = by * B; y < Math.min(h, by * B + B); y += 3) for (let x = bx * B; x < Math.min(w, bx * B + B); x += 3) A.push(O[(y * w + x) * 4 + j]);
+    A.sort((m, n) => m - n); bg[j][by * bw + bx] = A[Math.floor(A.length * .8)] || 1;
+  }
+  bg = bg.map(P => { const Q = new Float32Array(P.length); for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) { let m = 0; const A = []; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const X = x + j, Y = y + i; if (X >= 0 && Y >= 0 && X < bw && Y < bh) A.push(P[Y * bw + X]); } A.sort((p, q) => p - q); m = A[Math.floor(A.length * .6)]; Q[y * bw + x] = Math.max(30, m); } return Q; });
+  for (let y = 0, o = 0; y < h; y++) {
+    const fy = Math.max(0, Math.min(bh - 1.001, y / B - .5)), y0 = Math.max(0, fy | 0), y1 = Math.min(bh - 1, y0 + 1), ty = fy - y0;
+    for (let x = 0; x < w; x++, o += 4) {
+      const fx = Math.max(0, Math.min(bw - 1.001, x / B - .5)), x0 = Math.max(0, fx | 0), x1 = Math.min(bw - 1, x0 + 1), tx = fx - x0;
+      for (let j = 0; j < 3; j++) {
+        const P = bg[j], l = (P[y0 * bw + x0] * (1 - tx) + P[y0 * bw + x1] * tx) * (1 - ty) + (P[y1 * bw + x0] * (1 - tx) + P[y1 * bw + x1] * tx) * ty;
+        O[o + j] = ((O[o + j] / l - .28) / .62) * 255;   // clamped by the array: light grey becomes white, ink darker
+      }
+    }
+  }
+  cx.putImageData(out, 0, 0); return c;
+}
 async function scanRun(file) {
-  openModal(mHead('📷 ' + t('scanBill')) + `<div class="preview" id="scanSt">⏳ ${t('scanReading')}</div>`);
+  openModal(mHead('📷 ' + t('scanBill')) + `${file.scan ? `<img class="scanned" src="data:image/jpeg;base64,${file.scan}" alt="">` : ''}<div class="preview" id="scanSt">⏳ ${t('scanReading')}</div>`);
   let b64;
   const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
   if (isPdf && file.size > 15e6) { $('#scanSt').innerHTML = '⚠ ' + t('pdfTooBig'); return; }
-  try { b64 = isPdf ? await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(file); }) : await shrinkImage(file); }
+  try { b64 = file.scan ? file.scan : isPdf ? await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(file); }) : await shrinkImage(file); }
   catch (e) { $('#scanSt').innerHTML = '⚠ ' + t('scanNoImage'); return; }
   let lastErr = null, data = null;
   // Google's AI is sometimes overloaded: then try the next model, and after a short wait all of them once more.

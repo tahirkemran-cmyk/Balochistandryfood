@@ -49,6 +49,29 @@ label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
 .fold>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}
 .fold>summary::-webkit-details-marker{display:none}
 .fold>summary::after{content:'▾';color:var(--muted)}.fold[open]>summary::after{content:'▴'}.fold[open]>summary{margin-bottom:6px}
+.hper{display:flex;gap:2px;background:#e3eedc;border-radius:12px;padding:3px;margin-bottom:12px}
+.hper button{flex:1 1 auto;border:0;background:none;padding:9px 4px;border-radius:9px;font:inherit;font-size:13.5px;color:var(--brown);white-space:nowrap}
+.hper button.on{background:var(--brown);color:#fff;font-weight:600}
+.hero{background:var(--brown);color:#fff;border-radius:16px;padding:18px 16px;margin-bottom:10px}
+.hero small{display:block;font-size:14px;opacity:.85}.hero strong{display:block;font-size:36px;line-height:1.25;font-weight:700;letter-spacing:-.5px}
+[dir=rtl] .hero strong{text-align:right}
+.hd{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:20px;font-size:13px;background:rgba(255,255,255,.14)}.hd.up b{color:var(--yellow)}.hd.dn b{color:#ffc9c2}
+.hx{padding:14px}.hx h2{margin:0 0 8px;font-size:16px}.hx p{margin:6px 0 8px;font-size:14.5px}
+.hh{display:flex;justify-content:space-between;align-items:baseline}
+.hl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;font-size:15.5px}.hl b{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}.hl small{color:var(--muted);font-size:12.5px}
+.hl.sum{border-top:1px solid var(--line);font-weight:700}.hl.sum b{font-weight:700}
+.hsep{border-top:1px solid var(--line);margin:6px 0}
+.hbar{height:10px;border-radius:5px;background:#e8eee2;overflow:hidden}.hbar i{display:block;height:100%;background:var(--green);border-radius:0 5px 5px 0}.hbar.thin{height:6px}[dir=rtl] .hbar i{border-radius:5px 0 0 5px}
+.htop{padding-bottom:8px}.htop .hl{padding:5px 0 4px}
+.hmix{display:flex;gap:2px;height:16px;border-radius:5px;overflow:hidden;margin-bottom:6px}.hmix i{min-width:3px}
+.hdot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:8px}
+.hsel{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;color:var(--muted);margin-bottom:8px}.hsel b{font-size:19px;color:#1f2a1a}
+.hch{display:flex;height:150px;align-items:stretch}
+.hch button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0 1px;font:inherit;cursor:pointer}
+.hch span{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line)}
+.hch i{display:block;width:100%;max-width:24px;background:#8db99d;border-radius:4px 4px 0 0}.hch .on i{background:var(--green)}
+.hch small{height:20px;line-height:20px;font-size:11.5px;color:var(--muted);white-space:nowrap}.hch .on small{color:var(--brown);font-weight:700}
+.hf>summary{font-size:16px}.hf .ft{flex:1}.hf>summary b{font-weight:600}
 .btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
 .row{display:flex;gap:8px;align-items:center}
 .row>*{flex:1}
@@ -338,7 +361,7 @@ const T = {
     zeroIfNothing: '0 if nothing paid', tooLittle: 'Too little received, missing', restToKhata: 'Put the rest on the khata', toKhata: 'On khata', fillPaid: 'Fill in how much the customer paid now (0 if nothing)', allPaidCash: 'Everything is paid — choose Cash or Digital',
     stockCount: 'Count stock', countInfo: 'Count what is really on the shelf and type it in (kg or pieces). Leave empty what you did not count. You can stop and continue later — what you typed is kept on this phone. Nothing changes until you save.', inApp: 'In app', countCheck: 'Check & save', counted: 'counted', countValue: 'Difference in value (purchase price)', countSave: 'Set stock to these numbers', countClear: 'Clear counts', back: 'Back',
     suppliers: 'Suppliers', weOwe: 'We still owe suppliers', weOweThem: 'We still owe', addSupplier: '+ Add supplier', newSupplier: 'New supplier', payToSup: 'Paid to supplier', supBill: 'Bill (on credit)', cashFromDrawer: 'Cash from drawer', paidSuppliers: 'Cash paid to suppliers', scanToSupKhata: 'Add to supplier khata', scanStillOpen: 'Still to pay after this', scanned: 'scanned bill', paidAtPurchase: 'paid at purchase',
-    scanBill: 'Scan purchase bill', billByHand: 'Type it by hand', mergedTitle: 'Double products merged', mergedInfo: 'The stock of both was added up. Was the same stock entered twice? Then correct it with Settings > Count stock.', dblTitle: 'Correct double stock', dblInfo: 'These products had stock under both names, and that was added up. Tap the right amount. Sales since then are still counted.', dblNow: 'Now', dblOnce: 'once', dblSum: 'both together', dblChoose: 'Choose the right amount for every product.', manage: 'Manage', setup: 'Setup', mergeUnit: 'One is sold per kg and the other per piece. Make that the same first.', categories: 'Categories', newCategory: 'New category', editCategory: 'Change category', color: 'Colour', categoryExists: 'This category already exists.', deleteCategoryAsk: 'Delete category "{c}"? {n} products move to "{o}".', deleteBill: 'Delete whole bill', deleteBillAsk: 'Delete this whole bill? This cannot be undone. It is taken off the stock again:', billDeleted: 'Bill deleted', savedBills: 'Change / delete a saved bill', savedBillsInfo: 'Tap a bill to change or delete it. Stock and supplier khata are corrected automatically.', editBill: 'Change bill', editBillInfo: 'Change what is wrong and save. Untick a line to remove it from the bill and the stock.', saveChanges: 'Save changes', billDate: 'Date of the bill', billDateInfo: 'The purchase is counted on this day.', billDateRead: 'Read from the bill. Please check it.', billDateNone: 'No clear date found on the bill. Choose the right day.', billDateWrong: 'This date is not possible (in the future or too old).', newProduct: 'New product', newProductInfo: 'Stock and purchase price come from this bill when you save it.', scanBusyWait: 'Google is very busy. Trying again…', scanBusy: 'Google is too busy right now. Try again in a few minutes, or type the bill by hand.', scanCheckKey: 'Google could not verify the app (App Check). Try again in a minute.', uploadBill: 'Upload bill (photo / PDF)', pdfTooBig: 'This PDF is too big (max 15 MB).', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
+    scanBill: 'Scan purchase bill', billByHand: 'Type it by hand', mergedTitle: 'Double products merged', mergedInfo: 'The stock of both was added up. Was the same stock entered twice? Then correct it with Settings > Count stock.', dblTitle: 'Correct double stock', dblInfo: 'These products had stock under both names, and that was added up. Tap the right amount. Sales since then are still counted.', dblNow: 'Now', dblOnce: 'once', dblSum: 'both together', dblChoose: 'Choose the right amount for every product.', costGoods: 'What the goods cost', perHour: 'per hour', perDaily: 'per day', perMonthly: 'per month', best: 'best', more: 'Show more', less: 'Show less', howPaid: 'How customers paid', cashInInfo: '(cash − expenses)', targetMore: 'Still to sell to reach the target: about', targetDone: 'Target reached', vs_today: 'vs yesterday at this time', vs_yesterday: 'vs the day before', vs_days7: 'vs the 7 days before', vs_month: 'vs last month up to this day', vs_custom: 'vs the period before', manage: 'Manage', setup: 'Setup', mergeUnit: 'One is sold per kg and the other per piece. Make that the same first.', categories: 'Categories', newCategory: 'New category', editCategory: 'Change category', color: 'Colour', categoryExists: 'This category already exists.', deleteCategoryAsk: 'Delete category "{c}"? {n} products move to "{o}".', deleteBill: 'Delete whole bill', deleteBillAsk: 'Delete this whole bill? This cannot be undone. It is taken off the stock again:', billDeleted: 'Bill deleted', savedBills: 'Change / delete a saved bill', savedBillsInfo: 'Tap a bill to change or delete it. Stock and supplier khata are corrected automatically.', editBill: 'Change bill', editBillInfo: 'Change what is wrong and save. Untick a line to remove it from the bill and the stock.', saveChanges: 'Save changes', billDate: 'Date of the bill', billDateInfo: 'The purchase is counted on this day.', billDateRead: 'Read from the bill. Please check it.', billDateNone: 'No clear date found on the bill. Choose the right day.', billDateWrong: 'This date is not possible (in the future or too old).', newProduct: 'New product', newProductInfo: 'Stock and purchase price come from this bill when you save it.', scanBusyWait: 'Google is very busy. Trying again…', scanBusy: 'Google is too busy right now. Try again in a few minutes, or type the bill by hand.', scanCheckKey: 'Google could not verify the app (App Check). Try again in a minute.', uploadBill: 'Upload bill (photo / PDF)', pdfTooBig: 'This PDF is too big (max 15 MB).', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
     onPage: 'Products on the order page', notOnPage: 'Not shown (no price, or "show online" switched off)',
     orders: 'Orders', newOrder: 'New order', newShort: 'New', cancelled: 'Cancelled', pickup: 'Pickup', delivery: 'Delivery', makeBill: 'Make bill', noOrders: 'No online orders yet. Share your order link with customers.', ordersNeedCloud: 'Online orders work when this phone is logged in to Online sync (Settings).', orderLinkInfo: 'Customers order with this link (put it in your WhatsApp Business profile, status and welcome message). Orders arrive here and in your WhatsApp.', shareLink: 'Share link', copied: 'Link copied', orderLink: 'Order link', qrInfo: 'Print this and put it on the counter or on the bags.', onlineOrders: 'Online order page', open: 'Open', onlineOpen: 'Online ordering is open', oosOnline: 'Show "out of stock" for products with stock 0', showOnline: 'Show on the online order page', photo: 'Photo (order page)', takePhoto: 'Take photo', choosePhoto: 'Choose file', removePhoto: 'Remove photo', photoSaved: 'Photo saved', photoOnline: 'Photos need Online sync (Settings).', photoBad: 'Could not read this picture', orderMissing: 'These products are no longer in the shop and were left out', replaceBill: 'The current bill will be replaced by this order. Continue?',
     printLogo: 'Print logo on the receipt (turn off if the printer prints strange marks)',
@@ -407,7 +430,7 @@ const T = {
     zeroIfNothing: 'کچھ نہیں دیا تو 0', tooLittle: 'کم ملے، باقی', restToKhata: 'باقی کھاتے میں ڈالیں', toKhata: 'کھاتے میں', fillPaid: 'لکھیں گاہک نے ابھی کتنے دیے (کچھ نہیں تو 0)', allPaidCash: 'پوری رقم ادا ہے — نقد یا ڈیجیٹل چنیں',
     stockCount: 'مال کی گنتی', countInfo: 'شیلف پر اصل مال گنیں اور لکھیں (کلو یا عدد)۔ جو نہیں گنا وہ خالی چھوڑیں۔ بیچ میں رک کر بعد میں جاری رکھ سکتے ہیں۔ محفوظ کرنے تک کچھ نہیں بدلے گا۔', inApp: 'ایپ میں', countCheck: 'چیک کر کے محفوظ کریں', counted: 'گنے گئے', countValue: 'مالیت میں فرق (خرید قیمت)', countSave: 'مال یہ گنتی کر دیں', countClear: 'گنتی صاف کریں', back: 'واپس',
     suppliers: 'سپلائرز', weOwe: 'سپلائرز کو کل دینا ہے', weOweThem: 'ہمیں دینا ہے', addSupplier: '+ نیا سپلائر', newSupplier: 'نیا سپلائر', payToSup: 'سپلائر کو ادا کیا', supBill: 'بل (ادھار)', cashFromDrawer: 'دراز سے نقد', paidSuppliers: 'سپلائرز کو نقد دیا', scanToSupKhata: 'سپلائر کھاتے میں ڈالیں', scanStillOpen: 'اس کے بعد باقی', scanned: 'اسکین شدہ بل', paidAtPurchase: 'خریداری پر ادا',
-    scanBill: 'خریداری کی رسید اسکین کریں', billByHand: 'ہاتھ سے لکھیں', mergedTitle: 'ڈبل چیزیں ملا دی گئیں', mergedInfo: 'دونوں کا اسٹاک جمع کر دیا گیا۔ اگر ایک ہی مال دو بار لکھا گیا تھا تو مال کی گنتی سے درست کریں۔', dblTitle: 'ڈبل اسٹاک درست کریں', dblInfo: 'ان چیزوں کا اسٹاک دونوں ناموں پر لکھا تھا اور جمع ہو گیا۔ درست مقدار پر ٹیپ کریں۔ اس کے بعد کی فروخت شمار رہے گی۔', dblNow: 'ابھی', dblOnce: 'ایک بار', dblSum: 'دونوں جمع', dblChoose: 'ہر چیز کی درست مقدار چنیں۔', manage: 'انتظام', setup: 'سیٹنگز', mergeUnit: 'ایک کلو میں اور دوسری عدد میں بکتی ہے۔ پہلے دونوں ایک جیسی کریں۔', categories: 'اقسام', newCategory: 'نئی قسم', editCategory: 'قسم تبدیل کریں', color: 'رنگ', categoryExists: 'یہ قسم پہلے سے موجود ہے۔', deleteCategoryAsk: 'قسم "{c}" حذف کریں؟ {n} چیزیں "{o}" میں چلی جائیں گی۔', deleteBill: 'پورا بل حذف کریں', deleteBillAsk: 'یہ پورا بل حذف کریں؟ یہ واپس نہیں ہو سکتا۔ اسٹاک سے یہ واپس نکلے گا:', billDeleted: 'بل حذف ہو گیا', savedBills: 'محفوظ بل تبدیل / حذف کریں', savedBillsInfo: 'تبدیل یا حذف کرنے کے لیے بل پر ٹیپ کریں۔ اسٹاک اور سپلائر کھاتہ خود درست ہو جائے گا۔', editBill: 'بل تبدیل کریں', editBillInfo: 'جو غلط ہے درست کر کے محفوظ کریں۔ کسی چیز کو بل اور اسٹاک سے ہٹانے کے لیے ٹک ہٹا دیں۔', saveChanges: 'تبدیلی محفوظ کریں', billDate: 'بل کی تاریخ', billDateInfo: 'خریداری اسی دن میں شمار ہو گی۔', billDateRead: 'بل سے پڑھی گئی۔ براہ کرم چیک کریں۔', billDateNone: 'بل پر واضح تاریخ نہیں ملی۔ درست دن چنیں۔', billDateWrong: 'یہ تاریخ ممکن نہیں (آگے کی یا بہت پرانی)۔', newProduct: 'نئی چیز', newProductInfo: 'بل محفوظ کرنے پر اسٹاک اور خرید قیمت خود آ جائے گی۔', scanBusyWait: 'گوگل بہت مصروف ہے۔ دوبارہ کوشش ہو رہی ہے…', scanBusy: 'گوگل ابھی بہت مصروف ہے۔ چند منٹ بعد دوبارہ کوشش کریں، یا بل ہاتھ سے لکھیں۔', scanCheckKey: 'گوگل ایپ کی تصدیق نہیں کر سکا (App Check)۔ ایک منٹ بعد دوبارہ کوشش کریں۔', uploadBill: 'رسید اپ لوڈ کریں (تصویر / PDF)', pdfTooBig: 'یہ PDF بہت بڑی ہے (زیادہ سے زیادہ 15 MB)۔', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
+    scanBill: 'خریداری کی رسید اسکین کریں', billByHand: 'ہاتھ سے لکھیں', mergedTitle: 'ڈبل چیزیں ملا دی گئیں', mergedInfo: 'دونوں کا اسٹاک جمع کر دیا گیا۔ اگر ایک ہی مال دو بار لکھا گیا تھا تو مال کی گنتی سے درست کریں۔', dblTitle: 'ڈبل اسٹاک درست کریں', dblInfo: 'ان چیزوں کا اسٹاک دونوں ناموں پر لکھا تھا اور جمع ہو گیا۔ درست مقدار پر ٹیپ کریں۔ اس کے بعد کی فروخت شمار رہے گی۔', dblNow: 'ابھی', dblOnce: 'ایک بار', dblSum: 'دونوں جمع', dblChoose: 'ہر چیز کی درست مقدار چنیں۔', costGoods: 'مال کی لاگت', perHour: 'فی گھنٹہ', perDaily: 'فی دن', perMonthly: 'فی مہینہ', best: 'سب سے زیادہ', more: 'مزید دکھائیں', less: 'کم دکھائیں', howPaid: 'ادائیگی کیسے ہوئی', cashInInfo: '(نقد − اخراجات)', targetMore: 'ہدف کے لیے ابھی تقریباً اتنی فروخت باقی:', targetDone: 'ہدف پورا ہو گیا', vs_today: 'کل اسی وقت کے مقابلے میں', vs_yesterday: 'اس سے پچھلے دن کے مقابلے میں', vs_days7: 'پچھلے 7 دن کے مقابلے میں', vs_month: 'پچھلے مہینے اسی دن تک کے مقابلے میں', vs_custom: 'پچھلی مدت کے مقابلے میں', manage: 'انتظام', setup: 'سیٹنگز', mergeUnit: 'ایک کلو میں اور دوسری عدد میں بکتی ہے۔ پہلے دونوں ایک جیسی کریں۔', categories: 'اقسام', newCategory: 'نئی قسم', editCategory: 'قسم تبدیل کریں', color: 'رنگ', categoryExists: 'یہ قسم پہلے سے موجود ہے۔', deleteCategoryAsk: 'قسم "{c}" حذف کریں؟ {n} چیزیں "{o}" میں چلی جائیں گی۔', deleteBill: 'پورا بل حذف کریں', deleteBillAsk: 'یہ پورا بل حذف کریں؟ یہ واپس نہیں ہو سکتا۔ اسٹاک سے یہ واپس نکلے گا:', billDeleted: 'بل حذف ہو گیا', savedBills: 'محفوظ بل تبدیل / حذف کریں', savedBillsInfo: 'تبدیل یا حذف کرنے کے لیے بل پر ٹیپ کریں۔ اسٹاک اور سپلائر کھاتہ خود درست ہو جائے گا۔', editBill: 'بل تبدیل کریں', editBillInfo: 'جو غلط ہے درست کر کے محفوظ کریں۔ کسی چیز کو بل اور اسٹاک سے ہٹانے کے لیے ٹک ہٹا دیں۔', saveChanges: 'تبدیلی محفوظ کریں', billDate: 'بل کی تاریخ', billDateInfo: 'خریداری اسی دن میں شمار ہو گی۔', billDateRead: 'بل سے پڑھی گئی۔ براہ کرم چیک کریں۔', billDateNone: 'بل پر واضح تاریخ نہیں ملی۔ درست دن چنیں۔', billDateWrong: 'یہ تاریخ ممکن نہیں (آگے کی یا بہت پرانی)۔', newProduct: 'نئی چیز', newProductInfo: 'بل محفوظ کرنے پر اسٹاک اور خرید قیمت خود آ جائے گی۔', scanBusyWait: 'گوگل بہت مصروف ہے۔ دوبارہ کوشش ہو رہی ہے…', scanBusy: 'گوگل ابھی بہت مصروف ہے۔ چند منٹ بعد دوبارہ کوشش کریں، یا بل ہاتھ سے لکھیں۔', scanCheckKey: 'گوگل ایپ کی تصدیق نہیں کر سکا (App Check)۔ ایک منٹ بعد دوبارہ کوشش کریں۔', uploadBill: 'رسید اپ لوڈ کریں (تصویر / PDF)', pdfTooBig: 'یہ PDF بہت بڑی ہے (زیادہ سے زیادہ 15 MB)۔', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
     onPage: 'آرڈر صفحے پر چیزیں', notOnPage: 'نہیں دکھائی جا رہیں (قیمت نہیں، یا آن لائن دکھانا بند)',
     orders: 'آرڈرز', newOrder: 'نیا آرڈر', newShort: 'نیا', cancelled: 'منسوخ', pickup: 'دکان سے', delivery: 'ڈیلیوری', makeBill: 'بل بنائیں', noOrders: 'ابھی کوئی آن لائن آرڈر نہیں۔ اپنا آرڈر لنک گاہکوں کو بھیجیں۔', ordersNeedCloud: 'آن لائن آرڈر تب چلتے ہیں جب یہ فون آن لائن سنک میں لاگ ان ہو (ترتیبات)۔', orderLinkInfo: 'گاہک اس لنک سے آرڈر کرتے ہیں (واٹس ایپ بزنس پروفائل، اسٹیٹس اور خوش آمدید پیغام میں لگائیں)۔ آرڈر یہاں اور آپ کے واٹس ایپ پر آتے ہیں۔', shareLink: 'لنک بھیجیں', copied: 'لنک کاپی ہو گیا', orderLink: 'آرڈر لنک', qrInfo: 'اسے پرنٹ کر کے کاؤنٹر یا تھیلوں پر لگائیں۔', onlineOrders: 'آن لائن آرڈر صفحہ', open: 'کھولیں', onlineOpen: 'آن لائن آرڈر کھلے ہیں', oosOnline: 'جن چیزوں کا اسٹاک 0 ہے انہیں "ختم" دکھائیں', showOnline: 'آن لائن آرڈر صفحے پر دکھائیں', photo: 'تصویر (آرڈر صفحہ)', takePhoto: 'تصویر کھینچیں', choosePhoto: 'فائل چنیں', removePhoto: 'تصویر ہٹائیں', photoSaved: 'تصویر محفوظ ہو گئی', photoOnline: 'تصویر کے لیے آن لائن سنک ضروری ہے (ترتیبات)۔', photoBad: 'یہ تصویر نہیں کھل سکی', orderMissing: 'یہ چیزیں اب دکان میں نہیں، چھوڑ دی گئیں', replaceBill: 'موجودہ بل اس آرڈر سے بدل جائے گا۔ جاری رکھیں؟',
     printLogo: 'رسید پر لوگو پرنٹ کریں (اگر پرنٹر عجیب نشان چھاپے تو بند کریں)',
@@ -435,7 +458,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.9.13';
+const VERSION = '3.10.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -2189,15 +2212,13 @@ function dailyTarget() {
 }
 function targetCard(prof, exp, tot, days) {
   if (!(fixedMonth() > 0)) return `<div class="banner" onclick="fixedForm()">🎯 ${t('noFixed')}</div>`;
-  const d = dailyTarget();
-  const needGP = d.gp * days, needRev = d.revenue * days, got = prof - exp;
-  const bar = (v, max) => { const pc = max > 0 ? Math.max(0, Math.min(100, v / max * 100)) : 0; return `<div style="height:10px;background:#e3eedc;border-radius:6px;overflow:hidden;margin:4px 0 8px"><div style="height:100%;width:${pc}%;background:${pc >= 100 ? 'var(--green)' : 'var(--amber)'}"></div></div>`; };
-  const net = prof - exp - d.fixedDay * days;
-  return `<div class="card"><h2 style="margin-top:0">🎯 ${days > 1 ? t('targetPeriod') + ' (' + days + ' ' + t('days') + ')' : t('target')}</h2>
-    <div class="row" style="justify-content:space-between"><span>${t('grossProfit')}</span><b class="ltr">${money(got)} / ${money(needGP)}</b></div>${bar(got, needGP)}
-    <div class="row" style="justify-content:space-between"><span>${t('sales')}</span><b class="ltr">${money(tot)} / ${money(needRev)}</b></div>${bar(tot, needRev)}
-    <div class="row" style="justify-content:space-between"><span>${t('afterFixed')}</span><b class="ltr ${net >= 0 ? 'pos' : 'neg'}">${money(net)}</b></div>
-    <small class="muted" style="display:block;margin-top:6px">${t('fixedPerDay')}: <span class="ltr">${money(d.fixedDay)}</span>${d.netDay ? ' · ' + t('targetNet') + ': <span class="ltr">' + money(d.netDay) + '</span>/' + t('day') : ''} · ${t('avgMargin')}: <span class="ltr">${Math.round(d.margin * 100)}%</span></small></div>`;
+  const d = dailyTarget(), need = d.gp * days, got = prof - exp, pc = need > 0 ? Math.max(0, Math.min(100, got / need * 100)) : 0;
+  const net = got - d.fixedDay * days, more = d.margin > 0 ? Math.max(0, (need - got) / d.margin) : 0;
+  return `<div class="card hx"><div class="hh"><h2>🎯 ${t('target')}${days > 1 ? ` · ${days} ${t('days')}` : ''}</h2><b class="ltr">${Math.round(pc)}%</b></div>
+    <div class="hbar"><i style="width:${pc}%"></i></div>
+    <p>${more > 0 ? `${t('targetMore')} <b class="ltr">${money(more)}</b>` : `✓ ${t('targetDone')}`}</p>
+    <div class="hl"><span>${t('grossProfit')}</span><b class="ltr">${money(got)} / ${money(need)}</b></div>
+    <div class="hl"><span>${t('afterFixed')}</span><b class="ltr ${net >= 0 ? 'pos' : 'neg'}">${money(net)}</b></div></div>`;
 }
 function fixedForm(list) {
   if (list) settings.fixedCosts = list;
@@ -2225,12 +2246,55 @@ function fxSave() {
 }
 
 // Hisaab: what is still open with suppliers (always the current total, not per period)
-function supOpenCard() {
+function supOpenFold() {
   const open = suppliers.map(s => ({ s, bal: supBalance(s.id) })).filter(x => Math.abs(x.bal) >= 1).sort((a, b) => b.bal - a.bal);
   const tot = open.reduce((a, x) => a + x.bal, 0);
-  return `<div class="card"><h2 style="margin-top:0">🚚 ${t('weOwe')}</h2>
-    <div class="it" style="display:flex;justify-content:space-between;align-items:center"><span class="muted">${t('total')}</span><b class="ltr ${tot > 0 ? 'neg' : ''}" style="font-size:22px">${money(tot)}</b></div>
-    ${open.length ? `<div class="list">${open.map(x => `<div class="it" onclick="khataMode='sup';go('khata');supplierView('${x.s.id}')"><div class="grow">${esc(x.s.name)}</div><b class="ltr ${x.bal > 0 ? 'neg' : 'pos'}">${money(x.bal)}</b></div>`).join('')}</div>` : `<p class="muted">✓ ${t('allPaid')}</p>`}</div>`;
+  return hFold('sup', '🚚 ' + t('weOwe'), `<span class="${tot > 0 ? 'neg' : ''}">${money(tot)}</span>`,
+    open.length ? `<div class="list">${open.map(x => `<div class="it" onclick="khataMode='sup';go('khata');supplierView('${x.s.id}')"><div class="grow">${esc(x.s.name)}</div><b class="ltr ${x.bal > 0 ? 'neg' : 'pos'}">${money(x.bal)}</b></div>`).join('')}</div>` : `<p class="muted">✓ ${t('allPaid')}</p>`);
+}
+// Folded list in Hisaab: the total is always visible, the lines after a tap
+function hFold(k, title, val, body) {
+  return `<details class="card fold hf" ${setOpen['h_' + k] ? 'open' : ''} ontoggle="setOpen['h_${k}']=this.open"><summary><span class="ft">${title}</span><b class="ltr">${val}</b></summary>${body}</details>`;
+}
+// The period before, equally long and up to the same moment, for a fair comparison
+function prevRange(a, b) {
+  const now = new Date(), end = Math.min(+b, +now), DAY = 864e5;
+  if (rp.period === 'all') return null;
+  if (rp.period === 'month') {
+    const f = new Date(now.getFullYear(), now.getMonth() - 1, 1), last = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    const e = new Date(now.getFullYear(), now.getMonth() - 1, Math.min(now.getDate(), last), now.getHours(), now.getMinutes());
+    return [f, e];
+  }
+  const n = Math.round((+b - +a) / DAY) || 1, f = new Date(a); f.setDate(f.getDate() - n);
+  return [f, new Date(+f + (end - +a))];
+}
+// Bars of the chart: per hour, day or month, whatever fits the period
+function hBuckets(S, a, b) {
+  const loc = settings.lang === 'ur' ? 'ur-PK-u-nu-latn' : 'en-GB', out = [], now = new Date();
+  const start = rp.period === 'all' ? dayStart(S.length ? Math.min(...S.map(x => +new Date(x.date))) : now) : new Date(a), end = new Date(Math.min(+b, +dayStart(now) + 864e5));
+  const days = Math.round((+end - +dayStart(start)) / 864e5);
+  if (days <= 1) {
+    const hs = S.map(x => new Date(x.date).getHours()), lo = Math.min(9, ...hs), hi = Math.max(20, ...hs);
+    for (let h = lo; h <= hi; h++) out.push({ k: h, l: String(h), f: `${h}:00 – ${h + 1}:00`, v: 0, p: 0 });
+    S.forEach(x => { const o = out[new Date(x.date).getHours() - lo]; o.v += x.total; o.p += x.profit; });
+  } else if (days <= 62) {
+    const m = {};
+    for (let i = 0; i < days; i++) { const d = new Date(start); d.setDate(d.getDate() + i); const o = { l: days <= 7 ? d.toLocaleDateString(loc, { weekday: 'short' }) : String(d.getDate()), f: d.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' }), v: 0, p: 0 }; m[ymd(d)] = o; out.push(o); }
+    S.forEach(x => { const o = m[ymd(x.date)]; if (o) { o.v += x.total; o.p += x.profit; } });
+  } else {
+    const m = {}, key = d => d.getFullYear() * 12 + d.getMonth(), k1 = key(new Date(+end - 1)), k0 = Math.max(key(start), k1 - 23);
+    for (let k = k0; k <= k1; k++) { const d = new Date(Math.floor(k / 12), k % 12, 1); m[k] = { l: d.toLocaleDateString(loc, { month: 'short' }), f: d.toLocaleDateString(loc, { month: 'long', year: 'numeric' }), v: 0, p: 0 }; out.push(m[k]); }
+    S.forEach(x => { const o = m[key(new Date(x.date))]; if (o) { o.v += x.total; o.p += x.profit; } });
+  }
+  return out;
+}
+let hB = [];
+function hChart() {
+  const g = rp.metric === 'p' ? 'p' : 'v', max = Math.max(...hB.map(o => o[g]), 0), n = hB.length;
+  if (!(max > 0)) return `<div class="empty">${t('nothing')}</div>`;
+  const best = hB.findIndex(o => o[g] === max), sel = hB[rp.sel] ? rp.sel : best, step = Math.ceil(n / 8);
+  return `<div class="hsel"><span>${esc(hB[sel].f)}${sel === best ? ` · ${t('best')}` : ''}</span><b class="ltr">${money(hB[sel][g])}</b></div>
+    <div class="hch" dir="ltr">${hB.map((o, i) => `<button class="${i === sel ? 'on' : ''}" aria-label="${esc(o.f)}: ${money(o[g])}" title="${esc(o.f)}: ${money(o[g])}" onclick="rp.sel=${i};$('#hCh').innerHTML=hChart()"><span><i style="height:${Math.max(o[g] > 0 ? 2 : 0, Math.max(0, o[g]) / max * 100)}%"></i></span><small>${i % step === 0 || n <= 8 ? esc(o.l) : ''}</small></button>`).join('')}</div>`;
 }
 function viewReports() {
   const [a, b] = periodRange();
@@ -2252,7 +2316,7 @@ function viewReports() {
     const k = i.pid; agg[k] = agg[k] || { name: settings.lang === 'ur' && i.nameUr ? i.nameUr : i.name, unit: i.unit, qty: 0, rev: 0, prof: 0 };
     agg[k].qty += i.qty; agg[k].rev += i.total; agg[k].prof += i.total - i.qty * (i.buy || 0);
   }));
-  const top = Object.values(agg).sort((x, y) => y.rev - x.rev).slice(0, 10);
+  const mk = rp.metric === 'p' ? 'prof' : 'rev', all = Object.values(agg).sort((x, y) => y[mk] - x[mk]), top = all.slice(0, rp.more ? 25 : 5), topMax = Math.max(...top.map(x => x[mk]), 1);
   let banner = '';
   if (!settings.lastBackup) banner = `<div class="banner" onclick="go('settings')">💾 ${t('neverBackup')}</div>`;
   else if (Date.now() - new Date(settings.lastBackup) > 7 * 864e5) banner = `<div class="banner" onclick="go('settings')">💾 ${t('backupOld')}</div>`;
@@ -2262,37 +2326,51 @@ function viewReports() {
   const pStart = rp.period === 'all' ? dayStart(firstDate) : a;
   const pDays = Math.max(1, Math.ceil((Math.min(+b, +dayStart(new Date()) + 864e5) - +pStart) / 864e5));
   const tgtCard = targetCard(prof, exp, tot, pDays);
+  const net = prof - exp, pr = prevRange(a, b);
+  let delta = '';
+  if (pr) {
+    const inP = x => { const d = new Date(x.date); return d >= pr[0] && d < pr[1]; }, before = sales.filter(inP).reduce((q, x) => q + x.total, 0), pc = before > 0 ? Math.round((tot - before) / before * 100) : null;
+    if (pc !== null && Math.abs(pc) < 1000) delta = `<span class="hd ${pc >= 0 ? 'up' : 'dn'}">${t('sales')} <b class="ltr">${pc > 0 ? '▲ +' : pc < 0 ? '▼ ' : ''}${pc}%</b> ${t('vs_' + rp.period)}</span>`;
+  }
+  hB = hBuckets(S, a, b);
+  const sDig = S.reduce((q, x) => q + saleDigital(x), 0), sUdh = Math.max(0, tot - cashSales - sDig);
+  const mix = [['cash', '#00652D', cashSales], ['digital', '#2f7fb5', sDig], ['udhaar', '#d07a2d', sUdh]], cl = closings.filter(inR);
+  const line = (l, v, c) => `<div class="hl ${c || ''}"><span>${l}</span><b class="ltr">${v}</b></div>`;
   $('#view').innerHTML = banner + `
-    <div class="row" style="margin-bottom:8px"><button class="btn green" onclick="closingForm()">🔒 ${t('closeDay')}</button><button class="btn sec" style="flex:0 0 auto" onclick="lockOwner()">🔐 ${t('lock')}</button></div>
-    <div class="chips">${per.map(k => `<button class="chip ${rp.period === k ? 'on' : ''}" onclick="rp.period='${k}';viewReports()">${t(k)}</button>`).join('')}<button class="chip ${rp.period === 'custom' ? 'on' : ''}" onclick="rp.period='custom';viewReports()">📅</button></div>
-    ${rp.period === 'custom' ? `<div class="row"><div><label>${t('from')}</label><input type="date" value="${rp.from}" onchange="rp.from=this.value;viewReports()"></div><div><label>${t('to')}</label><input type="date" value="${rp.to}" onchange="rp.to=this.value;viewReports()"></div></div>` : ''}
-    ${tgtCard}
-    <div class="stats">
-      <div class="stat big"><small>${t('sales')} · ${S.length} ${t('nSales')}</small><b class="ltr">${money(tot)}</b></div>
-      <div class="stat"><small>${t('profit')}</small><b class="ltr ${prof >= 0 ? 'pos' : 'neg'}">${money(prof)}</b></div>
-      <div class="stat"><small>${t('expenses')}</small><b class="ltr">${money(exp)}</b></div>
-      <div class="stat"><small>${t('net')}</small><b class="ltr ${prof - exp >= 0 ? 'pos' : 'neg'}">${money(prof - exp)}</b></div>
-      <div class="stat"><small>${t('cashIn')}</small><b class="ltr">${money(cashSales + colCash - exp)}</b></div>
-      <div class="stat"><small>📱 ${t('digitalAll')}</small><b class="ltr">${money(digi)}</b></div>
-      <div class="stat"><small>${t('udhaarGiven')}</small><b class="ltr neg">${money(udh)}</b></div>
-      <div class="stat"><small>${t('collected')}</small><b class="ltr pos">${money(col)}</b></div>
-      <div class="stat"><small>${t('purchases')}</small><b class="ltr">${money(pur)}</b></div>
+    <div class="hper">${per.map(k => `<button class="${rp.period === k ? 'on' : ''}" onclick="rp.period='${k}';rp.sel=null;viewReports()">${t(k)}</button>`).join('')}<button class="${rp.period === 'custom' ? 'on' : ''}" aria-label="${t('from')}" onclick="rp.period='custom';rp.sel=null;viewReports()">📅</button></div>
+    ${rp.period === 'custom' ? `<div class="row" style="margin-bottom:10px"><div><label>${t('from')}</label><input type="date" value="${rp.from}" onchange="rp.from=this.value;rp.sel=null;viewReports()"></div><div><label>${t('to')}</label><input type="date" value="${rp.to}" onchange="rp.to=this.value;rp.sel=null;viewReports()"></div></div>` : ''}
+    <div class="hero"><small>${t('net')}</small><strong class="ltr">${money(net)}</strong>${delta}</div>
+    <div class="card hx">
+      ${line(`${t('sales')} <small>${S.length} ${t('nSales')}</small>`, money(tot))}
+      ${line(`− ${t('costGoods')}`, money(tot - prof))}
+      ${line(`= ${t('profit')} <small class="ltr">${tot > 0 ? Math.round(prof / tot * 100) + '%' : ''}</small>`, money(prof), 'sum')}
+      ${line(`− ${t('expenses')}`, money(exp))}
+      ${line(`= ${t('net')}`, `<span class="${net >= 0 ? 'pos' : 'neg'}">${money(net)}</span>`, 'sum')}
+      ${missingCost ? `<p class="warn" style="font-size:14px;margin:8px 0 0">⚠ ${settings.lang === 'ur' ? 'کچھ چیزوں کی خرید قیمت نہیں لکھی، منافع پورا درست نہیں۔' : 'Some products have no purchase price, so profit is not fully correct.'}</p>` : ''}
     </div>
-    ${supOpenCard()}
-    ${missingCost ? `<p class="warn" style="font-size:14px">⚠ ${settings.lang === 'ur' ? 'کچھ چیزوں کی خرید قیمت نہیں لکھی، منافع پورا درست نہیں۔' : 'Some products have no purchase price, so profit is not fully correct.'}</p>` : ''}
-    <h2>${t('topProducts')}</h2>
-    <div class="card list">${top.map(x => `<div class="it"><div class="grow"><b>${esc(x.name)}</b><small><span class="ltr">${x.unit === 'pc' ? (+x.qty.toFixed(2)) + ' pcs' : fmtKg(x.qty)}</span> · ${t('profit')} <span class="ltr">${money(x.prof)}</span></small></div><span class="amt ltr">${money(x.rev)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
-    <div class="row" style="justify-content:space-between"><h2 style="flex:1">${t('expenses')}</h2><button class="btn sm" style="flex:0 0 auto" onclick="expenseForm()">${t('addExpense')}</button></div>
-    <div class="card list">${E.slice().reverse().map(e => `<div class="it"><div class="grow"><b>${esc(e.desc)}</b><small class="ltr">${fmtDate(e.date)}</small></div><span class="amt ltr">${money(e.amount)}</span><button class="btn sec sm" onclick="deleteExpense('${e.id}')">✕</button></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
-    <div class="row" style="justify-content:space-between"><h2 style="flex:1">🏠 ${t('monthlyCosts')}</h2><button class="btn sm" style="flex:0 0 auto" onclick="fixedForm()">${fixedMonth() > 0 ? '✏️ ' + t('edit') : '+ ' + t('addCost')}</button></div>
-    <div class="card list">${fixedList().filter(x => x.name || x.amount).map(x => `<div class="it"><div class="grow"><b>${esc(x.name)}</b></div><span class="amt ltr">${money(x.amount || 0)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}
-      ${fixedMonth() > 0 ? `<div class="it"><div class="grow"><b>${t('total')} / ${t('perMonthShort')}</b><small>${t('fixedPerDay')}: <span class="ltr">${money(fixedMonth() / workDays())}</span></small></div><b class="amt ltr">${money(fixedMonth())}</b></div>` : ''}</div>
-    <h2>📦 ${t('purchases')}</h2>
-    ${purchaseDays(PU)}
-    <h2>🔒 ${t('closings')}</h2>
-    <div class="card list">${closings.filter(inR).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30).map(c => `<div class="it" onclick="showClosing('${c.id}')"><div class="grow"><b>${esc(devLabel(c.device))} · <span class="ltr">${fmtDate(c.date)}</span></b><small>${t('sales')} <span class="ltr">${money(c.sales)}</span> · ${t('counted')} <span class="ltr">${money(c.counted)}</span></small></div><span class="amt ltr ${Math.abs(c.diff) < 1 ? 'pos' : 'neg'}">${c.diff > 0 ? '+' : ''}${money(c.diff)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>
-    <h2>${t('recentSales')}</h2>
-    <div class="card list">${S.slice().reverse().slice(0, 100).map(s => { const c = s.custId ? cust(s.custId) : null; return `<div class="it" onclick="showReceipt('${s.id}')"><div class="grow"><b>#${s.no} ${c ? '· ' + esc(c.name) : ''}</b><small><span class="ltr">${fmtDate(s.date)}</span> · ${s.method === 'khata' ? '📒 ' + t('udhaar') : s.method === 'digital' ? '📱 ' + esc(chLabel(s.channel || '')) : '💵 ' + t('cash')}</small></div><span class="amt ltr">${money(s.total)}</span></div>`; }).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`;
+    <div class="seg"><button class="${mk === 'rev' ? 'on' : ''}" onclick="rp.metric='v';rp.sel=null;viewReports()">${t('sales')}</button><button class="${mk === 'prof' ? 'on' : ''}" onclick="rp.metric='p';rp.sel=null;viewReports()">${t('profit')}</button></div>
+    <div class="card hx"><h2>${mk === 'prof' ? t('profit') : t('sales')} · ${t(hB.length && hB[0].k !== undefined ? 'perHour' : hB.length && /\d{4}/.test(hB[0].f) ? 'perMonthly' : 'perDaily')}</h2><div id="hCh">${hChart()}</div></div>
+    <div class="card hx"><h2>${t('topProducts')}</h2>${top.map((x, i) => `<div class="htop"><div class="hl"><span>${esc(x.name)} <small class="ltr">${x.unit === 'pc' ? (+x.qty.toFixed(2)) + ' pcs' : fmtKg(x.qty)}</small></span><b class="ltr">${money(x[mk])}</b></div><div class="hbar thin"><i style="width:${Math.max(0, x[mk] / topMax * 100)}%"></i></div></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}
+      ${all.length > 5 ? `<button class="btn sec sm block" onclick="rp.more=!rp.more;viewReports()">${rp.more ? t('less') : t('more')}</button>` : ''}</div>
+    <div class="card hx"><h2>${t('howPaid')}</h2>
+      ${tot > 0 ? `<div class="hmix">${mix.filter(m => m[2] > 0).map(m => `<i style="flex:${m[2]};background:${m[1]}"></i>`).join('')}</div>` : ''}
+      ${mix.map(m => line(`<i class="hdot" style="background:${m[1]}"></i>${t(m[0])} <small class="ltr">${tot > 0 ? Math.round(m[2] / tot * 100) + '%' : ''}</small>`, money(m[2]))).join('')}
+      <div class="hsep"></div>
+      ${line(t('collected'), money(col))}
+      ${line('📱 ' + t('digitalAll'), money(digi))}
+      ${line(t('udhaarGiven'), money(udh))}
+      ${line(`${t('cashIn')} <small>${t('cashInInfo')}</small>`, money(cashSales + colCash - exp), 'sum')}
+    </div>
+    ${tgtCard}
+    <button class="btn green block" style="margin-bottom:14px" onclick="closingForm()">🔒 ${t('closeDay')}</button>
+    ${hFold('exp', '💸 ' + t('expenses'), money(exp), `<button class="btn sm block" onclick="expenseForm()">${t('addExpense')}</button><div class="list">${E.slice().reverse().map(e => `<div class="it"><div class="grow"><b>${esc(e.desc)}</b><small class="ltr">${fmtDate(e.date)}</small></div><span class="amt ltr">${money(e.amount)}</span><button class="btn sec sm" onclick="deleteExpense('${e.id}')">✕</button></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`)}
+    ${hFold('fix', '🏠 ' + t('monthlyCosts'), money(fixedMonth()), `<button class="btn sm block" onclick="fixedForm()">${fixedMonth() > 0 ? '✏️ ' + t('edit') : '+ ' + t('addCost')}</button><div class="list">${fixedList().filter(x => x.name || x.amount).map(x => `<div class="it"><div class="grow"><b>${esc(x.name)}</b></div><span class="amt ltr">${money(x.amount || 0)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}
+      ${fixedMonth() > 0 ? `<div class="it"><div class="grow"><b>${t('total')} / ${t('perMonthShort')}</b><small>${t('fixedPerDay')}: <span class="ltr">${money(fixedMonth() / workDays())}</span></small></div><b class="amt ltr">${money(fixedMonth())}</b></div>` : ''}</div>`)}
+    ${hFold('pur', '📦 ' + t('purchases'), money(pur), purchaseDays(PU))}
+    ${supOpenFold()}
+    ${hFold('clo', '🔒 ' + t('closings'), cl.length, `<div class="list">${closings.filter(inR).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30).map(c => `<div class="it" onclick="showClosing('${c.id}')"><div class="grow"><b>${esc(devLabel(c.device))} · <span class="ltr">${fmtDate(c.date)}</span></b><small>${t('sales')} <span class="ltr">${money(c.sales)}</span> · ${t('counted')} <span class="ltr">${money(c.counted)}</span></small></div><span class="amt ltr ${Math.abs(c.diff) < 1 ? 'pos' : 'neg'}">${c.diff > 0 ? '+' : ''}${money(c.diff)}</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`)}
+    ${hFold('rec', '🧾 ' + t('recentSales'), S.length, `<div class="list">${S.slice().reverse().slice(0, 100).map(s => { const c = s.custId ? cust(s.custId) : null; return `<div class="it" onclick="showReceipt('${s.id}')"><div class="grow"><b>#${s.no} ${c ? '· ' + esc(c.name) : ''}</b><small><span class="ltr">${fmtDate(s.date)}</span> · ${s.method === 'khata' ? '📒 ' + t('udhaar') : s.method === 'digital' ? '📱 ' + esc(chLabel(s.channel || '')) : '💵 ' + t('cash')}</small></div><span class="amt ltr">${money(s.total)}</span></div>`; }).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`)}
+    <button class="btn sec block" onclick="lockOwner()">🔐 ${t('lock')}</button>`;
 }
 function expenseForm() {
   openModal(mHead(t('addExpense')) + `

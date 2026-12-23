@@ -2366,11 +2366,11 @@ function viewSettings() {
       <label>${t('language')}</label>
       <div class="seg"><button class="${settings.lang === 'ur' ? 'on' : ''}" onclick="settings.lang='ur';store('settings',settings);render()">اردو</button><button class="${settings.lang === 'en' ? 'on' : ''}" onclick="settings.lang='en';store('settings',settings);render()">English</button></div>
     </div>
+    <div class="row" style="margin-bottom:10px;align-items:stretch"><button class="btn" onclick="countForm()">📋 ${t('stockCount')}</button><button class="btn" onclick="catsView()">🏷 ${t('categories')}</button></div>
     <button class="btn sec block" style="margin-bottom:10px" onclick="lockOwner()">🔐 ${t('lock')}</button>
     ${cloudCard()}
     ${onlineCard()}
     ${printerCard()}
-    <div class="row" style="margin-bottom:10px;align-items:stretch"><button class="btn" onclick="countForm()">📋 ${t('stockCount')}</button><button class="btn" onclick="catsView()">🏷 ${t('categories')}</button></div>
     <div class="card"><h2 style="margin-top:0">${t('shopInfo')}</h2>
       <label>${t('shopName')}</label><input id="sName" value="${esc(settings.shopName)}">
       <label>${t('address')}</label><input id="sAddr" value="${esc(settings.address)}">

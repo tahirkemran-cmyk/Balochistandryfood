@@ -331,7 +331,7 @@ const T = {
     zeroIfNothing: '0 if nothing paid', tooLittle: 'Too little received, missing', restToKhata: 'Put the rest on the khata', toKhata: 'On khata', fillPaid: 'Fill in how much the customer paid now (0 if nothing)', allPaidCash: 'Everything is paid — choose Cash or Digital',
     stockCount: 'Count stock', countInfo: 'Count what is really on the shelf and type it in (kg or pieces). Leave empty what you did not count. You can stop and continue later — what you typed is kept on this phone. Nothing changes until you save.', inApp: 'In app', countCheck: 'Check & save', counted: 'counted', countValue: 'Difference in value (purchase price)', countSave: 'Set stock to these numbers', countClear: 'Clear counts', back: 'Back',
     suppliers: 'Suppliers', weOwe: 'We still owe suppliers', weOweThem: 'We still owe', addSupplier: '+ Add supplier', newSupplier: 'New supplier', payToSup: 'Paid to supplier', supBill: 'Bill (on credit)', cashFromDrawer: 'Cash from drawer', paidSuppliers: 'Cash paid to suppliers', scanToSupKhata: 'Add to supplier khata', scanStillOpen: 'Still to pay after this', scanned: 'scanned bill', paidAtPurchase: 'paid at purchase',
-    scanBill: 'Scan purchase bill', billByHand: 'Type it by hand', merge: 'Merge double product', mergeInfo: 'Is the same product in the list twice? Put them together: the stock is added up and the double one disappears.', mergeOther: 'Which one is the double?', mergeKeep: 'Stays', mergeGone: 'Disappears', mergeResult: 'Stock after merging', mergeSwap: 'Keep the other one', mergeUnit: 'One is sold per kg and the other per piece. Make that the same first.', mergeAsk: '"{o}" disappears and its stock goes to "{p}". This cannot be undone. Continue?', categories: 'Categories', newCategory: 'New category', editCategory: 'Change category', color: 'Colour', categoryExists: 'This category already exists.', deleteCategoryAsk: 'Delete category "{c}"? {n} products move to "{o}".', deleteBill: 'Delete whole bill', deleteBillAsk: 'Delete this whole bill? This cannot be undone. It is taken off the stock again:', billDeleted: 'Bill deleted', savedBills: 'Change / delete a saved bill', savedBillsInfo: 'Tap a bill to change or delete it. Stock and supplier khata are corrected automatically.', editBill: 'Change bill', editBillInfo: 'Change what is wrong and save. Untick a line to remove it from the bill and the stock.', saveChanges: 'Save changes', billDate: 'Date of the bill', billDateInfo: 'The purchase is counted on this day.', billDateRead: 'Read from the bill. Please check it.', billDateNone: 'No clear date found on the bill. Choose the right day.', billDateWrong: 'This date is not possible (in the future or too old).', newProduct: 'New product', newProductInfo: 'Stock and purchase price come from this bill when you save it.', scanBusyWait: 'Google is very busy. Trying again…', scanBusy: 'Google is too busy right now. Try again in a few minutes, or type the bill by hand.', scanCheckKey: 'Google could not verify the app (App Check). Try again in a minute.', uploadBill: 'Upload bill (photo / PDF)', pdfTooBig: 'This PDF is too big (max 15 MB).', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
+    scanBill: 'Scan purchase bill', billByHand: 'Type it by hand', mergedTitle: 'Double products merged', mergedInfo: 'The stock of both was added up. Was the same stock entered twice? Then correct it with Count stock.', merge: 'Merge double product', mergeInfo: 'Is the same product in the list twice? Put them together: the stock is added up and the double one disappears.', mergeOther: 'Which one is the double?', mergeKeep: 'Stays', mergeGone: 'Disappears', mergeResult: 'Stock after merging', mergeSwap: 'Keep the other one', mergeUnit: 'One is sold per kg and the other per piece. Make that the same first.', mergeAsk: '"{o}" disappears and its stock goes to "{p}". This cannot be undone. Continue?', categories: 'Categories', newCategory: 'New category', editCategory: 'Change category', color: 'Colour', categoryExists: 'This category already exists.', deleteCategoryAsk: 'Delete category "{c}"? {n} products move to "{o}".', deleteBill: 'Delete whole bill', deleteBillAsk: 'Delete this whole bill? This cannot be undone. It is taken off the stock again:', billDeleted: 'Bill deleted', savedBills: 'Change / delete a saved bill', savedBillsInfo: 'Tap a bill to change or delete it. Stock and supplier khata are corrected automatically.', editBill: 'Change bill', editBillInfo: 'Change what is wrong and save. Untick a line to remove it from the bill and the stock.', saveChanges: 'Save changes', billDate: 'Date of the bill', billDateInfo: 'The purchase is counted on this day.', billDateRead: 'Read from the bill. Please check it.', billDateNone: 'No clear date found on the bill. Choose the right day.', billDateWrong: 'This date is not possible (in the future or too old).', newProduct: 'New product', newProductInfo: 'Stock and purchase price come from this bill when you save it.', scanBusyWait: 'Google is very busy. Trying again…', scanBusy: 'Google is too busy right now. Try again in a few minutes, or type the bill by hand.', scanCheckKey: 'Google could not verify the app (App Check). Try again in a minute.', uploadBill: 'Upload bill (photo / PDF)', pdfTooBig: 'This PDF is too big (max 15 MB).', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
     onPage: 'Products on the order page', notOnPage: 'Not shown (no price, or "show online" switched off)',
     orders: 'Orders', newOrder: 'New order', newShort: 'New', cancelled: 'Cancelled', pickup: 'Pickup', delivery: 'Delivery', makeBill: 'Make bill', noOrders: 'No online orders yet. Share your order link with customers.', ordersNeedCloud: 'Online orders work when this phone is logged in to Online sync (Settings).', orderLinkInfo: 'Customers order with this link (put it in your WhatsApp Business profile, status and welcome message). Orders arrive here and in your WhatsApp.', shareLink: 'Share link', copied: 'Link copied', orderLink: 'Order link', qrInfo: 'Print this and put it on the counter or on the bags.', onlineOrders: 'Online order page', open: 'Open', onlineOpen: 'Online ordering is open', oosOnline: 'Show "out of stock" for products with stock 0', showOnline: 'Show on the online order page', photo: 'Photo (order page)', takePhoto: 'Take photo', choosePhoto: 'Choose file', removePhoto: 'Remove photo', photoSaved: 'Photo saved', photoOnline: 'Photos need Online sync (Settings).', photoBad: 'Could not read this picture', orderMissing: 'These products are no longer in the shop and were left out', replaceBill: 'The current bill will be replaced by this order. Continue?',
     printLogo: 'Print logo on the receipt (turn off if the printer prints strange marks)',
@@ -400,7 +400,7 @@ const T = {
     zeroIfNothing: 'کچھ نہیں دیا تو 0', tooLittle: 'کم ملے، باقی', restToKhata: 'باقی کھاتے میں ڈالیں', toKhata: 'کھاتے میں', fillPaid: 'لکھیں گاہک نے ابھی کتنے دیے (کچھ نہیں تو 0)', allPaidCash: 'پوری رقم ادا ہے — نقد یا ڈیجیٹل چنیں',
     stockCount: 'مال کی گنتی', countInfo: 'شیلف پر اصل مال گنیں اور لکھیں (کلو یا عدد)۔ جو نہیں گنا وہ خالی چھوڑیں۔ بیچ میں رک کر بعد میں جاری رکھ سکتے ہیں۔ محفوظ کرنے تک کچھ نہیں بدلے گا۔', inApp: 'ایپ میں', countCheck: 'چیک کر کے محفوظ کریں', counted: 'گنے گئے', countValue: 'مالیت میں فرق (خرید قیمت)', countSave: 'مال یہ گنتی کر دیں', countClear: 'گنتی صاف کریں', back: 'واپس',
     suppliers: 'سپلائرز', weOwe: 'سپلائرز کو کل دینا ہے', weOweThem: 'ہمیں دینا ہے', addSupplier: '+ نیا سپلائر', newSupplier: 'نیا سپلائر', payToSup: 'سپلائر کو ادا کیا', supBill: 'بل (ادھار)', cashFromDrawer: 'دراز سے نقد', paidSuppliers: 'سپلائرز کو نقد دیا', scanToSupKhata: 'سپلائر کھاتے میں ڈالیں', scanStillOpen: 'اس کے بعد باقی', scanned: 'اسکین شدہ بل', paidAtPurchase: 'خریداری پر ادا',
-    scanBill: 'خریداری کی رسید اسکین کریں', billByHand: 'ہاتھ سے لکھیں', merge: 'ڈبل چیز ملائیں', mergeInfo: 'کیا ایک ہی چیز فہرست میں دو بار ہے؟ انہیں ملا دیں: اسٹاک جمع ہو جائے گا اور ڈبل چیز ہٹ جائے گی۔', mergeOther: 'ڈبل چیز کون سی ہے؟', mergeKeep: 'رہے گی', mergeGone: 'ہٹ جائے گی', mergeResult: 'ملانے کے بعد اسٹاک', mergeSwap: 'دوسری والی رکھیں', mergeUnit: 'ایک کلو میں اور دوسری عدد میں بکتی ہے۔ پہلے دونوں ایک جیسی کریں۔', mergeAsk: '"{o}" ہٹ جائے گی اور اس کا اسٹاک "{p}" میں چلا جائے گا۔ یہ واپس نہیں ہو سکتا۔ جاری رکھیں؟', categories: 'اقسام', newCategory: 'نئی قسم', editCategory: 'قسم تبدیل کریں', color: 'رنگ', categoryExists: 'یہ قسم پہلے سے موجود ہے۔', deleteCategoryAsk: 'قسم "{c}" حذف کریں؟ {n} چیزیں "{o}" میں چلی جائیں گی۔', deleteBill: 'پورا بل حذف کریں', deleteBillAsk: 'یہ پورا بل حذف کریں؟ یہ واپس نہیں ہو سکتا۔ اسٹاک سے یہ واپس نکلے گا:', billDeleted: 'بل حذف ہو گیا', savedBills: 'محفوظ بل تبدیل / حذف کریں', savedBillsInfo: 'تبدیل یا حذف کرنے کے لیے بل پر ٹیپ کریں۔ اسٹاک اور سپلائر کھاتہ خود درست ہو جائے گا۔', editBill: 'بل تبدیل کریں', editBillInfo: 'جو غلط ہے درست کر کے محفوظ کریں۔ کسی چیز کو بل اور اسٹاک سے ہٹانے کے لیے ٹک ہٹا دیں۔', saveChanges: 'تبدیلی محفوظ کریں', billDate: 'بل کی تاریخ', billDateInfo: 'خریداری اسی دن میں شمار ہو گی۔', billDateRead: 'بل سے پڑھی گئی۔ براہ کرم چیک کریں۔', billDateNone: 'بل پر واضح تاریخ نہیں ملی۔ درست دن چنیں۔', billDateWrong: 'یہ تاریخ ممکن نہیں (آگے کی یا بہت پرانی)۔', newProduct: 'نئی چیز', newProductInfo: 'بل محفوظ کرنے پر اسٹاک اور خرید قیمت خود آ جائے گی۔', scanBusyWait: 'گوگل بہت مصروف ہے۔ دوبارہ کوشش ہو رہی ہے…', scanBusy: 'گوگل ابھی بہت مصروف ہے۔ چند منٹ بعد دوبارہ کوشش کریں، یا بل ہاتھ سے لکھیں۔', scanCheckKey: 'گوگل ایپ کی تصدیق نہیں کر سکا (App Check)۔ ایک منٹ بعد دوبارہ کوشش کریں۔', uploadBill: 'رسید اپ لوڈ کریں (تصویر / PDF)', pdfTooBig: 'یہ PDF بہت بڑی ہے (زیادہ سے زیادہ 15 MB)۔', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
+    scanBill: 'خریداری کی رسید اسکین کریں', billByHand: 'ہاتھ سے لکھیں', mergedTitle: 'ڈبل چیزیں ملا دی گئیں', mergedInfo: 'دونوں کا اسٹاک جمع کر دیا گیا۔ اگر ایک ہی مال دو بار لکھا گیا تھا تو مال کی گنتی سے درست کریں۔', merge: 'ڈبل چیز ملائیں', mergeInfo: 'کیا ایک ہی چیز فہرست میں دو بار ہے؟ انہیں ملا دیں: اسٹاک جمع ہو جائے گا اور ڈبل چیز ہٹ جائے گی۔', mergeOther: 'ڈبل چیز کون سی ہے؟', mergeKeep: 'رہے گی', mergeGone: 'ہٹ جائے گی', mergeResult: 'ملانے کے بعد اسٹاک', mergeSwap: 'دوسری والی رکھیں', mergeUnit: 'ایک کلو میں اور دوسری عدد میں بکتی ہے۔ پہلے دونوں ایک جیسی کریں۔', mergeAsk: '"{o}" ہٹ جائے گی اور اس کا اسٹاک "{p}" میں چلا جائے گا۔ یہ واپس نہیں ہو سکتا۔ جاری رکھیں؟', categories: 'اقسام', newCategory: 'نئی قسم', editCategory: 'قسم تبدیل کریں', color: 'رنگ', categoryExists: 'یہ قسم پہلے سے موجود ہے۔', deleteCategoryAsk: 'قسم "{c}" حذف کریں؟ {n} چیزیں "{o}" میں چلی جائیں گی۔', deleteBill: 'پورا بل حذف کریں', deleteBillAsk: 'یہ پورا بل حذف کریں؟ یہ واپس نہیں ہو سکتا۔ اسٹاک سے یہ واپس نکلے گا:', billDeleted: 'بل حذف ہو گیا', savedBills: 'محفوظ بل تبدیل / حذف کریں', savedBillsInfo: 'تبدیل یا حذف کرنے کے لیے بل پر ٹیپ کریں۔ اسٹاک اور سپلائر کھاتہ خود درست ہو جائے گا۔', editBill: 'بل تبدیل کریں', editBillInfo: 'جو غلط ہے درست کر کے محفوظ کریں۔ کسی چیز کو بل اور اسٹاک سے ہٹانے کے لیے ٹک ہٹا دیں۔', saveChanges: 'تبدیلی محفوظ کریں', billDate: 'بل کی تاریخ', billDateInfo: 'خریداری اسی دن میں شمار ہو گی۔', billDateRead: 'بل سے پڑھی گئی۔ براہ کرم چیک کریں۔', billDateNone: 'بل پر واضح تاریخ نہیں ملی۔ درست دن چنیں۔', billDateWrong: 'یہ تاریخ ممکن نہیں (آگے کی یا بہت پرانی)۔', newProduct: 'نئی چیز', newProductInfo: 'بل محفوظ کرنے پر اسٹاک اور خرید قیمت خود آ جائے گی۔', scanBusyWait: 'گوگل بہت مصروف ہے۔ دوبارہ کوشش ہو رہی ہے…', scanBusy: 'گوگل ابھی بہت مصروف ہے۔ چند منٹ بعد دوبارہ کوشش کریں، یا بل ہاتھ سے لکھیں۔', scanCheckKey: 'گوگل ایپ کی تصدیق نہیں کر سکا (App Check)۔ ایک منٹ بعد دوبارہ کوشش کریں۔', uploadBill: 'رسید اپ لوڈ کریں (تصویر / PDF)', pdfTooBig: 'یہ PDF بہت بڑی ہے (زیادہ سے زیادہ 15 MB)۔', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
     onPage: 'آرڈر صفحے پر چیزیں', notOnPage: 'نہیں دکھائی جا رہیں (قیمت نہیں، یا آن لائن دکھانا بند)',
     orders: 'آرڈرز', newOrder: 'نیا آرڈر', newShort: 'نیا', cancelled: 'منسوخ', pickup: 'دکان سے', delivery: 'ڈیلیوری', makeBill: 'بل بنائیں', noOrders: 'ابھی کوئی آن لائن آرڈر نہیں۔ اپنا آرڈر لنک گاہکوں کو بھیجیں۔', ordersNeedCloud: 'آن لائن آرڈر تب چلتے ہیں جب یہ فون آن لائن سنک میں لاگ ان ہو (ترتیبات)۔', orderLinkInfo: 'گاہک اس لنک سے آرڈر کرتے ہیں (واٹس ایپ بزنس پروفائل، اسٹیٹس اور خوش آمدید پیغام میں لگائیں)۔ آرڈر یہاں اور آپ کے واٹس ایپ پر آتے ہیں۔', shareLink: 'لنک بھیجیں', copied: 'لنک کاپی ہو گیا', orderLink: 'آرڈر لنک', qrInfo: 'اسے پرنٹ کر کے کاؤنٹر یا تھیلوں پر لگائیں۔', onlineOrders: 'آن لائن آرڈر صفحہ', open: 'کھولیں', onlineOpen: 'آن لائن آرڈر کھلے ہیں', oosOnline: 'جن چیزوں کا اسٹاک 0 ہے انہیں "ختم" دکھائیں', showOnline: 'آن لائن آرڈر صفحے پر دکھائیں', photo: 'تصویر (آرڈر صفحہ)', takePhoto: 'تصویر کھینچیں', choosePhoto: 'فائل چنیں', removePhoto: 'تصویر ہٹائیں', photoSaved: 'تصویر محفوظ ہو گئی', photoOnline: 'تصویر کے لیے آن لائن سنک ضروری ہے (ترتیبات)۔', photoBad: 'یہ تصویر نہیں کھل سکی', orderMissing: 'یہ چیزیں اب دکان میں نہیں، چھوڑ دی گئیں', replaceBill: 'موجودہ بل اس آرڈر سے بدل جائے گا۔ جاری رکھیں؟',
     printLogo: 'رسید پر لوگو پرنٹ کریں (اگر پرنٹر عجیب نشان چھاپے تو بند کریں)',
@@ -428,7 +428,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.9.8';
+const VERSION = '3.9.9';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1561,8 +1561,13 @@ function mergeForm(id, other) {
 async function mergeDo(id, oid) {
   const p = prod(id), o = prod(oid); if (!p || !o || (p.unit === 'pc') !== (o.unit === 'pc')) return;
   if (!confirm(t('mergeAsk').replace('{o}', pname(o)).replace('{p}', pname(p)))) return;
+  if (await mergeApply(id, oid)) { closeModal(); render(); toast('✓ ' + pname(prod(id))); }
+}
+async function mergeApply(id, oid) {
+  let p = prod(id), o = prod(oid); if (!p || !o) return false;
   if (!p.ph && o.ph && CLOUD.on) {   // keep the photo of the double one if this one has none
     try { const d = photoCache[oid] || ((await CLOUD.m.getDoc(phRef(oid))).data() || {}).d; if (d) savePhoto(id, d); } catch (e) { console.warn(e); }
+    p = prod(id); o = prod(oid); if (!p || !o) return false;   // the lists can be renewed while waiting
   }
   const a = Math.max(p.stock, 0), b = Math.max(o.stock, 0), f = {};
   if (o.buy > 0) f.buy = p.buy > 0 ? (a + b > 0 ? +((a * p.buy + b * o.buy) / (a + b)).toFixed(2) : p.buy) : o.buy;
@@ -1577,7 +1582,7 @@ async function mergeDo(id, oid) {
   cart = items(cart); store('cart', cart);
   if (o.ph) savePhoto(oid, null);
   products = products.filter(x => x.id !== oid); dbDel('products', oid);
-  closeModal(); render(); toast('✓ ' + pname(p));
+  return true;
 }
 function deleteProduct(id) {
   if (!confirm(t('sure'))) return;
@@ -2577,6 +2582,7 @@ async function cloudStart(u) {
       setArr(col, snap.docs.map(d => col === 'products' ? Object.assign({ unit: 'kg', sell: 0, buy: 0, stock: 0, min: 0 }, d.data(), { id: d.id }) : Object.assign({}, d.data(), { id: d.id })));
       store(col, arrOf(col));
       if (col === 'products' && !snap.metadata.fromCache) { CLOUD.pLoaded = true; maybeCatalog(); dataFix(); publishCatalog(); }
+      if (!snap.metadata.fromCache) { (CLOUD.loaded = CLOUD.loaded || {})[col] = true; mergeFix(); }
       CLOUD.pendingMap[col] = snap.metadata.hasPendingWrites;
       CLOUD.pending = Object.values(CLOUD.pendingMap).some(Boolean);
       scheduleRender();
@@ -2588,7 +2594,7 @@ async function cloudStart(u) {
     const v = d.data(); SHARED_KEYS.forEach(k => { if (v[k] !== undefined) settings[k] = v[k]; });
     if (!d.metadata.fromCache && brandFix()) dbSettings();
     store('settings', settings); scheduleRender();
-    if (!d.metadata.fromCache) { CLOUD.fixV = v.fixV || 0; dataFix(); }
+    if (!d.metadata.fromCache) { CLOUD.fixV = Math.max(v.fixV || 0, CLOUD.fixV || 0); dataFix(); mergeFix(); }
     if (!d.metadata.fromCache && !CLOUD.pushedMissing) {
       CLOUD.pushedMissing = true;
       const miss = {}; SHARED_KEYS.forEach(k => { if (v[k] === undefined && settings[k] !== undefined && settings[k] !== null) miss[k] = settings[k]; });
@@ -2626,6 +2632,50 @@ function dataFix() {
   products.forEach(p => { const n = NEW.find(([, re]) => re.test(p.name)); if (n && catOf(p) !== n[0].use) upd(p, { cat: n[0].use }); });
   CLOUD.m.setDoc(sref(), { fixV: FIX_V }, { merge: true }).catch(cerr);
   scheduleRender();
+}
+// Double products put together at the owner's request (23-12-2026): [stays, double, new values]. Runs once for the whole shop.
+const MERGE_V = 2;
+const MERGES = [
+  ['Anjeer', 'Enjeer'], ['Dangri', 'Dangri'], ['Irani Mewa', 'Irani Mewa', { sell: 1400, paoPrice: 350 }], ['Patasa', 'Pataasa'],
+  ['Khopa Dhula Hua', 'Khopa dhulla'], ['Khopra Slice', 'Khopa slice'], ['Saunf', 'Sonf'], ['Saunf Sweet', 'Metha sonf']
+];
+async function mergeFix() {
+  const ld = CLOUD.loaded || {};
+  if (!CLOUD.on || CLOUD.mergeBusy || CLOUD.fixV === undefined || CLOUD.fixV < FIX_V || CLOUD.fixV >= MERGE_V || !['products', 'purchases', 'sales', 'orders'].every(c => ld[c]) || !navigator.onLine) return;
+  CLOUD.mergeBusy = true;
+  try {
+    const find = ([a, b]) => {
+      const A = products.filter(p => p.name === a), keep = A.find(p => p.id.startsWith('cat-')) || A[0], gone = keep && products.find(p => p.name === b && p.id !== keep.id);
+      return keep && gone ? [keep, gone] : null;
+    };
+    // only one phone may do this: claim it first, together with a copy of everything as it was
+    const mine = await CLOUD.m.runTransaction(CLOUD.fs, async tx => {
+      const d = await tx.get(sref()); if (((d.data() || {}).fixV || 0) >= MERGE_V) return false;
+      tx.set(CLOUD.m.doc(CLOUD.fs, 'shops', CLOUD.user.uid, 'meta', 'mergeBackup'), { date: new Date().toISOString(), pairs: clean(MERGES.map(find).filter(Boolean).map(([keep, gone]) => ({ keep, gone }))) });
+      tx.set(sref(), { fixV: MERGE_V }, { merge: true }); return true;
+    });
+    CLOUD.fixV = MERGE_V;
+    if (!mine) return;
+    const rep = [];
+    for (const m of MERGES) {
+      const f = find(m); if (!f) continue;
+      const [k, g] = f, x = { name: k.name, gone: g.name, a: k.stock, b: g.stock, pc: k.unit === 'pc' };
+      if ((k.unit === 'pc') !== (g.unit === 'pc')) { x.bad = true; rep.push(x); continue; }
+      if (!await mergeApply(k.id, g.id)) continue;
+      const p = prod(k.id);
+      if (m[2]) { Object.assign(p, m[2]); dbUpdate('products', p.id, m[2]); }
+      x.c = p.stock; rep.push(x);
+    }
+    render(); publishCatalog();
+    const show = () => { if ($('#overlay')) { setTimeout(show, 1500); return; } mergeReport(rep); };
+    if (rep.length) show();
+  } catch (e) { console.error('merge', e); } finally { CLOUD.mergeBusy = false; }
+}
+function mergeReport(rep) {
+  const q = (x, n) => `<span class="ltr">${x.pc ? n + ' ' + t('pcs') : fmtKg(n)}</span>`;
+  openModal(mHead('🔗 ' + t('mergedTitle')) + `<p class="muted" style="font-size:14px">${t('mergedInfo')}</p>
+    <div class="card list">${rep.map(x => `<div class="it"><div class="grow"><b>${esc(x.name)}</b><small>+ ${esc(x.gone)}</small></div><div style="text-align:end">${x.bad ? '⚠ ' + t('mergeUnit') : `<small>${q(x, x.a)} + ${q(x, x.b)} =</small><br><b>${q(x, x.c)}</b>`}</div></div>`).join('')}</div>
+    <button class="btn block" onclick="closeModal()">${t('close')}</button>`);
 }
 function maybeCatalog() {
   if (!CLOUD.on || !CLOUD.sLoaded || !CLOUD.pLoaded || CLOUD.catV >= CATALOG_V || CLOUD.catBusy) return;

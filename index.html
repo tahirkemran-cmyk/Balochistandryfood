@@ -469,7 +469,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.12.0';
+const VERSION = '3.12.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -2198,6 +2198,7 @@ function supplierView(id) {
     <div class="actions"><button class="btn green" onclick="supEntryForm('${id}','payment')">💵 ${t('payToSup')}</button><button class="btn red" onclick="billStart('${id}')">🧾 ${t('newPurchase')}</button></div>
     <button class="btn sec sm block" style="margin-top:6px" onclick="supEntryForm('${id}','bill')">${t('amountOnly')}</button>
     <div class="actions">${s.phone ? `<button class="btn wa" onclick="openWA('${esc(s.phone)}','')">${t('whatsapp')}</button>` : ''}<button class="btn sec" onclick="supplierForm('${id}')">${t('edit')}</button></div>
+    ${E.length ? `<button class="btn sec block" style="margin-top:10px" onclick="khataPrintView('${id}')">🖨 ${t('khataPrint')}</button>` : ''}
     <h2>${t('history')}</h2>
     <div class="card list">${E.map(l => `<div class="it"><div class="grow"><b>${l.type === 'bill' ? '🧾 ' + t('supBill') : '💵 ' + t('payToSup') + (l.method === 'digital' ? ' · 📱' : l.method === 'other' ? ' · 👛' : ' · 💵')}${l.billNo ? ' #' + esc(l.billNo) : ''}</b><small><span class="ltr">${fmtDate(l.date)}</span> ${esc(l.note || '')}</small></div><span class="amt ltr ${l.type === 'bill' ? 'neg' : 'pos'}">${l.type === 'bill' ? '+' : '−'} ${money(l.amount)}</span>${l.type === 'bill' && l.billId && purchases.some(x => x.billId === l.billId) ? `<button class="btn sec sm" onclick="billEdit('${l.billId}')">✏️</button>` : ''}<button class="btn sec sm" onclick="event.stopPropagation();deleteSupEntry('${l.id}','${id}')">✕</button></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`);
 }
@@ -2261,35 +2262,47 @@ function deleteCustomer(id) {
 }
 /* ---- one customer's khata on paper or WhatsApp ---- */
 let kp = { per: 'open', items: false };
+// Customers and suppliers have the same khata, only the words and the lines of a bill differ
+function khataRows(id) {
+  if (!sup(id)) return ledger.filter(l => l.custId === id).map(l => {
+    const sale = l.saleId ? sales.find(x => x.id === l.saleId) : null, up = l.type === 'udhaar', no = sale ? sale.no : l.saleId ? (/#(\S+)/.exec(l.note || '') || [])[1] : '';
+    const items = sale ? sale.items.map(i => [i.name + ' ' + (i.labelEn || i.label), i.total]) : [];
+    if (sale && sale.paid > 0) items.push(['Paid at once', -sale.paid]);
+    return { date: l.date, up, amount: l.amount, label: up ? (no ? 'Bill #' + no : 'Udhaar') : 'Paid', note: l.saleId ? '' : l.note, items };
+  });
+  return supLedger.filter(l => l.supId === id).map(l => {
+    const up = l.type === 'bill', PU = l.billId && up ? purchases.filter(x => x.billId === l.billId) : [], own = l.stock || l.billId;   // own = the note was written by the app itself
+    const items = PU.map(x => { const p = prod(x.pid); return [x.name + ' ' + (p && p.unit === 'pc' ? x.qty + ' pcs' : fmtKg(x.qty)), x.total]; });
+    if (PU.length) expenses.filter(e => e.billId === l.billId).forEach(e => items.push([e.desc.replace(/^[^:]*: /, ''), e.amount]));
+    if (up && l.stock && !items.length && l.note) l.note.replace(/^[^:,]*: /, '').split(', ').forEach(x => items.push([x, null]));
+    return { date: l.date, up, amount: l.amount, label: up ? (l.billNo ? 'Bill #' + l.billNo : 'Bill') : 'Paid', note: own ? '' : l.note, items };
+  });
+}
 function khataText(id, noHeader) {
-  const W = settings.cols || 32, line = '-'.repeat(W), c = cust(id), n0 = x => rnd(x).toLocaleString('en-PK');
+  const W = settings.cols || 32, line = '-'.repeat(W), S = sup(id), c = S || cust(id), n0 = x => rnd(x).toLocaleString('en-PK');
   const lr = (a, b) => { a = String(a); b = String(b); const sp = W - a.length - b.length; return sp > 0 ? a + ' '.repeat(sp) + b : a + '\n' + ' '.repeat(Math.max(W - b.length, 0)) + b; };
   const center = x => ' '.repeat(Math.max(Math.floor((W - String(x).length) / 2), 0)) + x;
-  const L = ledger.filter(l => l.custId === id).sort((a, b) => a.date.localeCompare(b.date)), run = [];
-  L.reduce((b, l) => { const v = b + (l.type === 'udhaar' ? l.amount : -l.amount); run.push(v); return v; }, 0);
+  const L = khataRows(id).sort((a, b) => a.date.localeCompare(b.date)), run = [];
+  L.reduce((b, l) => { const v = b + (l.up ? l.amount : -l.amount); run.push(v); return v; }, 0);
   let from = 0;
   if (kp.per === 'open') { for (let i = L.length - 2; i >= 0; i--) if (run[i] < 1) { from = i + 1; break; } }   // everything since the khata was last fully paid
   else if (kp.per === 'month') { const m = ymd(new Date()).slice(0, 7), i = L.findIndex(l => ymd(l.date).slice(0, 7) >= m); from = i < 0 ? L.length : i; }
   const E = L.slice(from), before = from ? run[from - 1] : 0, bal = L.length ? run[L.length - 1] : 0, out = [];
   if (!noHeader) { out.push(center(settings.shopName)); if (settings.address) out.push(center(settings.address)); if (settings.phone) out.push(center('Tel: ' + settings.phone)); }
-  out.push(line, center('KHATA'), c.name);
+  out.push(line, center(S ? 'SUPPLIER KHATA' : 'KHATA'), c.name);
   if (c.phone) out.push('Tel: ' + c.phone);
   out.push(lr('Date', fmtDate(new Date().toISOString(), false)), line);
   if (Math.abs(before) >= 1) out.push(lr('Previous balance', n0(before)));
   E.forEach(l => {
-    const d = fmtDate(l.date, false), day = d.slice(0, 6) + d.slice(8), sale = l.saleId ? sales.find(x => x.id === l.saleId) : null, up = l.type === 'udhaar';
-    const no = sale ? sale.no : l.saleId ? (/#(\S+)/.exec(l.note || '') || [])[1] : '';
-    out.push(lr(day + ' ' + (up ? (no ? 'Bill #' + no : 'Udhaar') : 'Paid'), (up ? '+' : '-') + n0(l.amount)));
-    if (!l.saleId && (l.note || '').trim()) out.push('  ' + l.note.trim());
-    if (kp.items && sale) {
-      sale.items.forEach(i => out.push(lr('  ' + i.name + ' ' + (i.labelEn || i.label), n0(i.total))));
-      if (sale.paid > 0) out.push(lr('  Paid at once', '-' + n0(sale.paid)));
-    }
+    const d = fmtDate(l.date, false), day = d.slice(0, 6) + d.slice(8);
+    out.push(lr(day + ' ' + l.label, (l.up ? '+' : '-') + n0(l.amount)));
+    if ((l.note || '').trim()) out.push('  ' + l.note.trim());
+    if (kp.items) l.items.forEach(([n, a]) => out.push(a === null ? '  ' + n : lr('  ' + n, (a < 0 ? '-' : '') + n0(Math.abs(a)))));
   });
   if (!E.length) out.push(center('-'));
-  const up = E.filter(l => l.type === 'udhaar').reduce((a, l) => a + l.amount, 0), dn = E.filter(l => l.type !== 'udhaar').reduce((a, l) => a + l.amount, 0);
-  out.push(line, lr('Total udhaar', money(up)), lr('Total paid', money(dn)), line, lr(bal < -.5 ? 'ADVANCE' : 'BALANCE DUE', money(Math.abs(bal))), line);
-  if (settings.footer) out.push(center(settings.footer));
+  const up = E.filter(l => l.up).reduce((a, l) => a + l.amount, 0), dn = E.filter(l => !l.up).reduce((a, l) => a + l.amount, 0);
+  out.push(line, lr(S ? 'Total bills' : 'Total udhaar', money(up)), lr('Total paid', money(dn)), line, lr(bal < -.5 ? 'ADVANCE' : S ? 'WE OWE' : 'BALANCE DUE', money(Math.abs(bal))), line);
+  if (settings.footer && !S) out.push(center(settings.footer));
   // nothing wider than the paper: long lines are broken between words
   return out.join('\n').split('\n').flatMap(l => {
     if (l.length <= W) return [l];
@@ -2300,12 +2313,13 @@ function khataText(id, noHeader) {
 }
 function khataPrintView(id) {
   const seg = (k, l) => `<button class="${kp.per === k ? 'on' : ''}" onclick="kp.per='${k}';khataPrintView('${id}')">${l}</button>`;
-  openModal(mHead('🖨 ' + cust(id).name) + `
+  const S = sup(id), c = S || cust(id);
+  openModal(mHead('🖨 ' + c.name) + `
     <div class="seg">${seg('open', t('kpOpen'))}${seg('month', t('month'))}${seg('all', t('all'))}</div>
     <label style="display:flex;gap:10px;align-items:center;color:inherit;font-size:16px;margin:4px 0 10px"><input type="checkbox" style="width:22px;height:22px" ${kp.items ? 'checked' : ''} onchange="kp.items=this.checked;khataPrintView('${id}')"> ${t('kpItems')}</label>
     <div class="receipt">${settings.printLogo !== false ? `<div class="rlogo">${logoSvg('#000')}</div>` : ''}${esc(khataText(id))}</div>
-    <div class="actions"><button class="btn green" onclick="khataPrint('${id}')">🖨 ${t('print')}</button><button class="btn wa" onclick="openWA('${esc(cust(id).phone || '')}', khataText('${id}'))">${t('whatsapp')}</button></div>
-    <div class="actions"><button class="btn sec" onclick="customerView('${id}')">← ${t('back')}</button></div>`);
+    <div class="actions"><button class="btn green" onclick="khataPrint('${id}')">🖨 ${t('print')}</button><button class="btn wa" onclick="openWA('${esc(c.phone || '')}', khataText('${id}'))">${t('whatsapp')}</button></div>
+    <div class="actions"><button class="btn sec" onclick="${S ? 'supplierView' : 'customerView'}('${id}')">← ${t('back')}</button></div>`);
 }
 async function khataPrint(id) {
   const mode = settings.printMode || 'system';
@@ -2334,7 +2348,7 @@ function escposKhata(id) {
   if (settings.address) any(settings.address);
   if (settings.phone) txt('Tel: ' + settings.phone + '\n');
   b.push(0x1B, 0x61, 0x00);
-  khataText(id, true).split('\n').forEach(l => { const big = /^(BALANCE DUE|ADVANCE) /.test(l); if (big) b.push(0x1B, 0x21, 0x18); any(l); if (big) b.push(0x1B, 0x21, 0x00); });
+  khataText(id, true).split('\n').forEach(l => { const big = /^(BALANCE DUE|WE OWE|ADVANCE) /.test(l); if (big) b.push(0x1B, 0x21, 0x18); any(l); if (big) b.push(0x1B, 0x21, 0x00); });
   b.push(0x0A, 0x0A, 0x0A, 0x0A, 0x1D, 0x56, 0x42, 0x00);
   return new Uint8Array(b);
 }

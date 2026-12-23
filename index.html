@@ -329,7 +329,7 @@ const T = {
     zeroIfNothing: '0 if nothing paid', tooLittle: 'Too little received, missing', restToKhata: 'Put the rest on the khata', toKhata: 'On khata', fillPaid: 'Fill in how much the customer paid now (0 if nothing)', allPaidCash: 'Everything is paid — choose Cash or Digital',
     stockCount: 'Count stock', countInfo: 'Count what is really on the shelf and type it in (kg or pieces). Leave empty what you did not count. You can stop and continue later — what you typed is kept on this phone. Nothing changes until you save.', inApp: 'In app', countCheck: 'Check & save', counted: 'counted', countValue: 'Difference in value (purchase price)', countSave: 'Set stock to these numbers', countClear: 'Clear counts', back: 'Back',
     suppliers: 'Suppliers', weOwe: 'We still owe suppliers', weOweThem: 'We still owe', addSupplier: '+ Add supplier', newSupplier: 'New supplier', payToSup: 'Paid to supplier', supBill: 'Bill (on credit)', cashFromDrawer: 'Cash from drawer', paidSuppliers: 'Cash paid to suppliers', scanToSupKhata: 'Add to supplier khata', scanStillOpen: 'Still to pay after this', scanned: 'scanned bill', paidAtPurchase: 'paid at purchase',
-    scanBill: 'Scan purchase bill', billByHand: 'Type it by hand', newProduct: 'New product', newProductInfo: 'Stock and purchase price come from this bill when you save it.', scanBusyWait: 'Google is very busy. Trying again…', scanBusy: 'Google is too busy right now. Try again in a few minutes, or type the bill by hand.', scanCheckKey: 'Google could not verify the app (App Check). Try again in a minute.', uploadBill: 'Upload bill (photo / PDF)', pdfTooBig: 'This PDF is too big (max 15 MB).', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
+    scanBill: 'Scan purchase bill', billByHand: 'Type it by hand', savedBills: 'Change a saved bill', savedBillsInfo: 'Tap a bill to change it. Stock and supplier khata are corrected automatically.', editBill: 'Change bill', editBillInfo: 'Change what is wrong and save. Untick a line to remove it from the bill and the stock.', saveChanges: 'Save changes', newProduct: 'New product', newProductInfo: 'Stock and purchase price come from this bill when you save it.', scanBusyWait: 'Google is very busy. Trying again…', scanBusy: 'Google is too busy right now. Try again in a few minutes, or type the bill by hand.', scanCheckKey: 'Google could not verify the app (App Check). Try again in a minute.', uploadBill: 'Upload bill (photo / PDF)', pdfTooBig: 'This PDF is too big (max 15 MB).', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
     onPage: 'Products on the order page', notOnPage: 'Not shown (no price, or "show online" switched off)',
     orders: 'Orders', newOrder: 'New order', newShort: 'New', cancelled: 'Cancelled', pickup: 'Pickup', delivery: 'Delivery', makeBill: 'Make bill', noOrders: 'No online orders yet. Share your order link with customers.', ordersNeedCloud: 'Online orders work when this phone is logged in to Online sync (Settings).', orderLinkInfo: 'Customers order with this link (put it in your WhatsApp Business profile, status and welcome message). Orders arrive here and in your WhatsApp.', shareLink: 'Share link', copied: 'Link copied', orderLink: 'Order link', qrInfo: 'Print this and put it on the counter or on the bags.', onlineOrders: 'Online order page', open: 'Open', onlineOpen: 'Online ordering is open', oosOnline: 'Show "out of stock" for products with stock 0', showOnline: 'Show on the online order page', photo: 'Photo (order page)', takePhoto: 'Take photo', choosePhoto: 'Choose file', removePhoto: 'Remove photo', photoSaved: 'Photo saved', photoOnline: 'Photos need Online sync (Settings).', photoBad: 'Could not read this picture', orderMissing: 'These products are no longer in the shop and were left out', replaceBill: 'The current bill will be replaced by this order. Continue?',
     printLogo: 'Print logo on the receipt (turn off if the printer prints strange marks)',
@@ -398,7 +398,7 @@ const T = {
     zeroIfNothing: 'کچھ نہیں دیا تو 0', tooLittle: 'کم ملے، باقی', restToKhata: 'باقی کھاتے میں ڈالیں', toKhata: 'کھاتے میں', fillPaid: 'لکھیں گاہک نے ابھی کتنے دیے (کچھ نہیں تو 0)', allPaidCash: 'پوری رقم ادا ہے — نقد یا ڈیجیٹل چنیں',
     stockCount: 'مال کی گنتی', countInfo: 'شیلف پر اصل مال گنیں اور لکھیں (کلو یا عدد)۔ جو نہیں گنا وہ خالی چھوڑیں۔ بیچ میں رک کر بعد میں جاری رکھ سکتے ہیں۔ محفوظ کرنے تک کچھ نہیں بدلے گا۔', inApp: 'ایپ میں', countCheck: 'چیک کر کے محفوظ کریں', counted: 'گنے گئے', countValue: 'مالیت میں فرق (خرید قیمت)', countSave: 'مال یہ گنتی کر دیں', countClear: 'گنتی صاف کریں', back: 'واپس',
     suppliers: 'سپلائرز', weOwe: 'سپلائرز کو کل دینا ہے', weOweThem: 'ہمیں دینا ہے', addSupplier: '+ نیا سپلائر', newSupplier: 'نیا سپلائر', payToSup: 'سپلائر کو ادا کیا', supBill: 'بل (ادھار)', cashFromDrawer: 'دراز سے نقد', paidSuppliers: 'سپلائرز کو نقد دیا', scanToSupKhata: 'سپلائر کھاتے میں ڈالیں', scanStillOpen: 'اس کے بعد باقی', scanned: 'اسکین شدہ بل', paidAtPurchase: 'خریداری پر ادا',
-    scanBill: 'خریداری کی رسید اسکین کریں', billByHand: 'ہاتھ سے لکھیں', newProduct: 'نئی چیز', newProductInfo: 'بل محفوظ کرنے پر اسٹاک اور خرید قیمت خود آ جائے گی۔', scanBusyWait: 'گوگل بہت مصروف ہے۔ دوبارہ کوشش ہو رہی ہے…', scanBusy: 'گوگل ابھی بہت مصروف ہے۔ چند منٹ بعد دوبارہ کوشش کریں، یا بل ہاتھ سے لکھیں۔', scanCheckKey: 'گوگل ایپ کی تصدیق نہیں کر سکا (App Check)۔ ایک منٹ بعد دوبارہ کوشش کریں۔', uploadBill: 'رسید اپ لوڈ کریں (تصویر / PDF)', pdfTooBig: 'یہ PDF بہت بڑی ہے (زیادہ سے زیادہ 15 MB)۔', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
+    scanBill: 'خریداری کی رسید اسکین کریں', billByHand: 'ہاتھ سے لکھیں', savedBills: 'محفوظ بل تبدیل کریں', savedBillsInfo: 'تبدیل کرنے کے لیے بل پر ٹیپ کریں۔ اسٹاک اور سپلائر کھاتہ خود درست ہو جائے گا۔', editBill: 'بل تبدیل کریں', editBillInfo: 'جو غلط ہے درست کر کے محفوظ کریں۔ کسی چیز کو بل اور اسٹاک سے ہٹانے کے لیے ٹک ہٹا دیں۔', saveChanges: 'تبدیلی محفوظ کریں', newProduct: 'نئی چیز', newProductInfo: 'بل محفوظ کرنے پر اسٹاک اور خرید قیمت خود آ جائے گی۔', scanBusyWait: 'گوگل بہت مصروف ہے۔ دوبارہ کوشش ہو رہی ہے…', scanBusy: 'گوگل ابھی بہت مصروف ہے۔ چند منٹ بعد دوبارہ کوشش کریں، یا بل ہاتھ سے لکھیں۔', scanCheckKey: 'گوگل ایپ کی تصدیق نہیں کر سکا (App Check)۔ ایک منٹ بعد دوبارہ کوشش کریں۔', uploadBill: 'رسید اپ لوڈ کریں (تصویر / PDF)', pdfTooBig: 'یہ PDF بہت بڑی ہے (زیادہ سے زیادہ 15 MB)۔', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
     onPage: 'آرڈر صفحے پر چیزیں', notOnPage: 'نہیں دکھائی جا رہیں (قیمت نہیں، یا آن لائن دکھانا بند)',
     orders: 'آرڈرز', newOrder: 'نیا آرڈر', newShort: 'نیا', cancelled: 'منسوخ', pickup: 'دکان سے', delivery: 'ڈیلیوری', makeBill: 'بل بنائیں', noOrders: 'ابھی کوئی آن لائن آرڈر نہیں۔ اپنا آرڈر لنک گاہکوں کو بھیجیں۔', ordersNeedCloud: 'آن لائن آرڈر تب چلتے ہیں جب یہ فون آن لائن سنک میں لاگ ان ہو (ترتیبات)۔', orderLinkInfo: 'گاہک اس لنک سے آرڈر کرتے ہیں (واٹس ایپ بزنس پروفائل، اسٹیٹس اور خوش آمدید پیغام میں لگائیں)۔ آرڈر یہاں اور آپ کے واٹس ایپ پر آتے ہیں۔', shareLink: 'لنک بھیجیں', copied: 'لنک کاپی ہو گیا', orderLink: 'آرڈر لنک', qrInfo: 'اسے پرنٹ کر کے کاؤنٹر یا تھیلوں پر لگائیں۔', onlineOrders: 'آن لائن آرڈر صفحہ', open: 'کھولیں', onlineOpen: 'آن لائن آرڈر کھلے ہیں', oosOnline: 'جن چیزوں کا اسٹاک 0 ہے انہیں "ختم" دکھائیں', showOnline: 'آن لائن آرڈر صفحے پر دکھائیں', photo: 'تصویر (آرڈر صفحہ)', takePhoto: 'تصویر کھینچیں', choosePhoto: 'فائل چنیں', removePhoto: 'تصویر ہٹائیں', photoSaved: 'تصویر محفوظ ہو گئی', photoOnline: 'تصویر کے لیے آن لائن سنک ضروری ہے (ترتیبات)۔', photoBad: 'یہ تصویر نہیں کھل سکی', orderMissing: 'یہ چیزیں اب دکان میں نہیں، چھوڑ دی گئیں', replaceBill: 'موجودہ بل اس آرڈر سے بدل جائے گا۔ جاری رکھیں؟',
     printLogo: 'رسید پر لوگو پرنٹ کریں (اگر پرنٹر عجیب نشان چھاپے تو بند کریں)',
@@ -1624,7 +1624,8 @@ function billChoose() {
   openModal(mHead('🧾 ' + t('enterBill')) + `
     <button class="btn green block" style="margin-bottom:10px" onclick="scanStart()">📷 ${t('scanBill')}</button>
     <button class="btn green block" style="margin-bottom:10px" onclick="scanStart(true)">📁 ${t('uploadBill')}</button>
-    <button class="btn block" onclick="billStart()">✍️ ${t('billByHand')}</button>`);
+    <button class="btn block" onclick="billStart()">✍️ ${t('billByHand')}</button>
+    ${billList().length ? `<button class="btn sec block" style="margin-top:10px" onclick="billsView()">✏️ ${t('savedBills')}</button>` : ''}`);
 }
 function scanStart(fromFile) {
   // The input must stay in the page: iPhone forgets a loose one while the camera / gallery is open, and then nothing happens.
@@ -1700,9 +1701,9 @@ function scanReview() {
   const allSum = scan.rows.reduce((a, r) => a + r.amount, 0);
   if (scan.manual && !scan.kBillSet) scan.kBill = sum;
   const old = $('#overlay .modal'), top = old && old.querySelector('#billLines') ? old.scrollTop : 0;
-  openModal(mHead(scan.manual ? '🧾 ' + t('enterBill') : '📷 ' + t('scanCheck')) + `
+  openModal(mHead(scan.edit ? '✏️ ' + t('editBill') : scan.manual ? '🧾 ' + t('enterBill') : '📷 ' + t('scanCheck')) + `
     <div id="billLines"></div><div class="row"><div><label>${t('supplier')}</label><input value="${esc(scan.supplier)}" oninput="scan.supplier=this.value"></div><div style="flex:0 0 34%"><label>${t('billNo')}</label><input dir="ltr" value="${esc(scan.billNo)}" oninput="scan.billNo=this.value"></div></div>
-    <p class="muted" style="font-size:13px">${scan.manual ? t('billInfo') : t('scanCheckInfo')}</p>
+    <p class="muted" style="font-size:13px">${scan.edit ? t('editBillInfo') : scan.manual ? t('billInfo') : t('scanCheckInfo')}</p>
     ${scan.rows.map((r, i) => {
       const p = prod(r.pid), rate = r.qty > 0 ? r.amount / r.qty : 0;
       return `<div class="card" style="padding:9px;margin-bottom:8px;${r.on || !r.pid ? '' : 'opacity:.55'}">
@@ -1729,7 +1730,7 @@ function scanReview() {
       <div class="row"><div><label>${t('supBill')} (Rs)</label><input type="number" inputmode="decimal" value="${scan.kBill}" onchange="scan.kBill=num(this.value);scan.kBillSet=true;scanReview()"></div><div><label>${t('paidNow')} (Rs)</label><input type="number" inputmode="decimal" value="${scan.kPaid}" onchange="scan.kPaid=num(this.value);scanReview()"></div></div>
       <label>${t('paidHow')}</label><div class="seg"><button class="${scan.kVia === 'cash' ? 'on' : ''}" onclick="scan.kVia='cash';scanReview()">💵 ${t('cashFromDrawer')}</button><button class="${scan.kVia === 'digital' ? 'on' : ''}" onclick="scan.kVia='digital';scanReview()">📱 ${t('digital')}</button><button class="${scan.kVia === 'other' ? 'on' : ''}" onclick="scan.kVia='other';scanReview()">👛 ${t('otherMoney')}</button></div>
       <small class="muted">${t('scanStillOpen')}: <b class="ltr neg">${money(Math.max(scan.kBill - scan.kPaid, 0))}</b></small>` : ''}</div>
-    <button class="btn green block" onclick="scanSave()">✓ ${t('scanSave')} (${scan.rows.filter(r => r.on && r.pid).length})</button>`);
+    <button class="btn green block" onclick="scanSave()">✓ ${scan.edit ? t('saveChanges') : t('scanSave')} (${scan.rows.filter(r => r.on && r.pid).length})</button>`);
   $('#overlay .modal').scrollTop = top;   // stay at the same line after every change
 }
 // A line with a product the shop does not have yet: add it right here, without leaving the bill
@@ -1772,28 +1773,108 @@ function scanSave() {
   if (rows.some(r => r.pid !== '__exp' && !(r.qty > 0))) { toast(t('invalid')); return; }
   if (!rows.length && !(scan.toKhata && scan.kBill > 0)) { toast(t('chooseProduct')); return; }
   if (scan.toKhata && scan.supId === '__new' && !(scan.supplier || '').trim()) { toast(t('supplier') + '?'); return; }
-  const now = new Date().toISOString(), supName = (scan.supplier || '').trim(), bill = (scan.billNo || '').trim();
+  const ed = scan.edit, key = ed ? ed.key : uid(), when = ed ? ed.date : new Date().toISOString();
+  const supName = (scan.supplier || '').trim(), bill = (scan.billNo || '').trim(), supTxt = supName + (bill ? ' #' + bill : '');
+  if (ed) billRemoveLines(ed, rows);
   rows.forEach(r => {
     if (r.pid === '__exp') {
-      const ex = { id: uid(), date: now, desc: (supName ? supName + ': ' : '') + r.text, amount: r.amount, device: settings.device || '' };
-      expenses.push(ex); dbPut('expenses', ex); return;
+      const was = r.exId && expenses.find(e => e.id === r.exId);
+      const ex = Object.assign(was || { id: uid(), date: when, device: settings.device || '' }, { desc: (supName ? supName + ': ' : '') + r.text, amount: r.amount, billId: key });
+      if (!was) expenses.push(ex);
+      dbPut('expenses', ex); return;
     }
     const p = prod(r.pid); if (!p) return;
-    const pr = r.qty > 0 ? +(r.amount / r.qty).toFixed(2) : 0, old = Math.max(p.stock, 0);
-    if (pr > 0) p.buy = old > 0 && p.buy > 0 ? +((old * p.buy + r.qty * pr) / (old + r.qty)).toFixed(2) : pr;
-    p.stock = +(p.stock + r.qty).toFixed(4);
-    dbUpdate('products', p.id, { buy: p.buy || 0 }); dbStock(p.id, r.qty);
-    const pu = { id: uid(), date: now, pid: p.id, name: p.name, qty: r.qty, price: pr, total: r.amount, supplier: supName + (bill ? ' #' + bill : ''), device: settings.device || '', scanned: true };
-    purchases.push(pu); dbPut('purchases', pu);
+    const was = r.puId && purchases.find(x => x.id === r.puId);
+    const pr = r.qty > 0 ? +(r.amount / r.qty).toFixed(2) : 0;
+    const pu = was || { id: uid(), date: when, device: settings.device || '', scanned: true };
+    if (!was || was.qty !== r.qty || Math.abs(was.total - r.amount) > .005) {
+      const dq = +(r.qty - (was ? was.qty : 0)).toFixed(4);
+      Object.assign(pu, buyAfter(p, was, r.qty, pr));
+      p.stock = +(p.stock + dq).toFixed(4);
+      dbUpdate('products', p.id, { buy: p.buy || 0 }); if (dq) dbStock(p.id, dq);
+    }
+    Object.assign(pu, { pid: p.id, name: p.name, qty: r.qty, price: pr, total: r.amount, supplier: supTxt, billId: key });
+    if (!was) purchases.push(pu);
+    dbPut('purchases', pu);
   });
+  const led = ed ? billLedger(ed) : {};
+  const put = (was, supId, type, amount, extra) => {
+    if (!was) return addSupEntry(supId, type, amount, { ...(ed ? { date: when } : {}), ...extra, billId: key });
+    Object.assign(was, { supId, amount, billId: key }, extra); dbPut('supLedger', was);
+  };
+  const drop = l => { if (l) { supLedger = supLedger.filter(x => x.id !== l.id); dbDel('supLedger', l.id); } };
   if (scan.toKhata && scan.kBill > 0) {
     let sid = scan.supId;
     if (sid === '__new' || !sup(sid)) { const s = { id: uid(), name: supName || t('supplier'), phone: '' }; suppliers.push(s); dbPut('suppliers', s); sid = s.id; }
     const lines = rows.filter(r => r.pid !== '__exp').map(r => { const p = prod(r.pid); return p ? p.name + ' ' + (+r.qty.toFixed(3)) + (p.unit === 'pc' ? ' pcs' : ' kg') : ''; }).filter(Boolean).join(', ');
-    addSupEntry(sid, 'bill', scan.kBill, { billNo: bill, note: (scan.manual ? '' : t('scanned') + ': ') + lines, stock: true });
-    if (scan.kPaid > 0) addSupEntry(sid, 'payment', scan.kPaid, { method: scan.kVia || 'other', note: (bill ? '#' + bill + ' ' : '') + t('paidAtPurchase') });
-  }
+    put(led.bill, sid, 'bill', scan.kBill, { billNo: bill, note: (scan.manual ? '' : t('scanned') + ': ') + lines, stock: true });
+    if (scan.kPaid > 0) put(led.pay, sid, 'payment', scan.kPaid, { method: scan.kVia || 'other', note: (bill ? '#' + bill + ' ' : '') + t('paidAtPurchase') });
+    else drop(led.pay);
+  } else { drop(led.bill); drop(led.pay); }
   scan = null; closeModal(); render(); toast('✓ ' + rows.length + ' ' + t('items'));
+}
+/* ---- change a saved purchase bill ---- */
+// All lines of one bill share billId. Bills saved before 3.9.4 have no billId, but their lines share the exact same moment.
+const billKey = x => x.billId || (x.scanned ? '@' + x.date : '');
+const inBill = (x, ed) => x.billId ? x.billId === ed.key : ed.key === '@' + x.date;
+function billLedger(ed) {
+  const f = type => supLedger.find(l => l.type === type && l.billId === ed.key) ||
+    (ed.key[0] === '@' ? supLedger.find(l => l.type === type && !l.billId && (type === 'payment' || l.stock) && Math.abs(new Date(l.date) - new Date(ed.date)) < 3000) : null);
+  const bill = f('bill');
+  return { bill, pay: bill ? f('payment') : null };
+}
+function billList() {
+  const m = {};
+  purchases.forEach(x => { const k = billKey(x); if (!k) return; const b = m[k] = m[k] || { key: k, date: x.date, supplier: x.supplier || '', n: 0, total: 0 }; b.n++; b.total += x.total; });
+  return Object.values(m).sort((a, b) => b.date.localeCompare(a.date));
+}
+function billsView() {
+  openModal(mHead('✏️ ' + t('savedBills')) + `<p class="muted" style="font-size:13px">${t('savedBillsInfo')}</p>
+    <div class="card list">${billList().slice(0, 60).map(b => `<div class="it" style="cursor:pointer" onclick="billEdit('${b.key}')"><div class="grow"><b>🧾 ${esc(b.supplier || t('supplier') + ' ?')}</b><small><span class="ltr">${fmtDate(b.date)}</span> · ${b.n} ${t('items')}</small></div><span class="amt ltr">${money(b.total)}</span><span>✏️</span></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`);
+}
+function billEdit(key) {
+  const PU = purchases.filter(x => billKey(x) === key); if (!PU.length) return;
+  const ed = { key, date: PU[0].date }, led = billLedger(ed), s = led.bill && sup(led.bill.supId);
+  const m = /^(.*?)(?: ?#([^#]*))?$/.exec(PU[0].supplier || ''), name = (m && m[1] || '').trim() || (s ? s.name : ''), no = m && m[2] || (led.bill && led.bill.billNo) || '';
+  const rows = PU.map(x => ({ text: prod(x.pid) ? '' : x.name, pid: prod(x.pid) ? x.pid : '', qty: x.qty, amount: x.total, on: !!prod(x.pid), puId: x.id }));
+  expenses.filter(e => inBill(e, ed)).forEach(e => rows.push({ text: name && e.desc.startsWith(name + ': ') ? e.desc.slice(name.length + 2) : e.desc, pid: '__exp', qty: 0, amount: e.amount, on: true, exId: e.id }));
+  const sum = rows.filter(r => r.on).reduce((a, r) => a + r.amount, 0), known = findSupplier(name);
+  scan = { manual: true, edit: ed, supplier: name, billNo: no, billTotal: 0, paid: 0, balance: 0, rows, toKhata: !!led.bill, supId: s ? s.id : known ? known.id : '__new',
+    kBill: led.bill ? led.bill.amount : sum, kBillSet: !!led.bill && Math.abs(led.bill.amount - sum) > .5, kPaid: led.pay ? led.pay.amount : 0, kVia: led.pay && led.pay.method || 'other' };
+  scanReview();
+}
+// Lines that were unticked, or that got another product: take their quantity off the stock again
+function billRemoveLines(ed, rows) {
+  purchases.filter(x => inBill(x, ed)).forEach(x => {
+    const r = rows.find(q => q.puId === x.id);
+    if (r && r.pid === x.pid) return;
+    if (r) r.puId = null;
+    else if (!prod(x.pid)) return;   // product no longer exists: keep the old line
+    const p = prod(x.pid);
+    if (p) { buyAfter(p, x, 0, 0); p.stock = +(p.stock - x.qty).toFixed(4); dbUpdate('products', p.id, { buy: p.buy || 0 }); dbStock(p.id, -x.qty); }
+    purchases = purchases.filter(q => q.id !== x.id); dbDel('purchases', x.id);
+  });
+  expenses.filter(e => inBill(e, ed)).forEach(e => {
+    if (rows.some(q => q.exId === e.id && q.pid === '__exp')) return;
+    rows.forEach(q => { if (q.exId === e.id) q.exId = null; });
+    expenses = expenses.filter(q => q.id !== e.id); dbDel('expenses', e.id);
+  });
+}
+// New average purchase price when line 'was' (or nothing) becomes qty x price. Call before the stock is changed.
+// Returns what the line must remember (stock and price before it), so a later correction is exact.
+function buyAfter(p, was, qty, price) {
+  let s0 = Math.max(p.stock, 0), b0 = p.buy || 0;
+  if (was) {
+    const last = was.b1 !== undefined && Math.abs(was.b1 - b0) < .011 && !purchases.some(x => x.pid === p.id && x.id !== was.id && x.date > was.date);
+    if (last) { s0 = was.s0; b0 = was.b0; }
+    else {
+      const rest = Math.max(p.stock - was.qty, 0), v = p.stock * b0 - was.qty * was.price;
+      b0 = rest > 0 && v > 0 ? v / rest : b0; s0 = rest;
+    }
+  }
+  if (qty > 0 && price > 0) p.buy = s0 > 0 && b0 > 0 ? +((s0 * b0 + qty * price) / (s0 + qty)).toFixed(2) : price;
+  else if (was && b0 > 0 && s0 > 0) p.buy = +b0.toFixed(2);
+  return { s0, b0: +b0.toFixed(4), b1: p.buy || 0 };
 }
 /* ---- Stock count: count everything on the shelf once, the app sets the stock ---- */
 let countDraft = load('countDraft', {}), countQ = '';
@@ -1910,7 +1991,7 @@ function supplierView(id) {
     <button class="btn sec sm block" style="margin-top:6px" onclick="supEntryForm('${id}','bill')">${t('amountOnly')}</button>
     <div class="actions">${s.phone ? `<button class="btn wa" onclick="openWA('${esc(s.phone)}','')">${t('whatsapp')}</button>` : ''}<button class="btn sec" onclick="supplierForm('${id}')">${t('edit')}</button></div>
     <h2>${t('history')}</h2>
-    <div class="card list">${E.map(l => `<div class="it"><div class="grow"><b>${l.type === 'bill' ? '🧾 ' + t('supBill') : '💵 ' + t('payToSup') + (l.method === 'digital' ? ' · 📱' : l.method === 'other' ? ' · 👛' : ' · 💵')}${l.billNo ? ' #' + esc(l.billNo) : ''}</b><small><span class="ltr">${fmtDate(l.date)}</span> ${esc(l.note || '')}</small></div><span class="amt ltr ${l.type === 'bill' ? 'neg' : 'pos'}">${l.type === 'bill' ? '+' : '−'} ${money(l.amount)}</span><button class="btn sec sm" onclick="event.stopPropagation();deleteSupEntry('${l.id}','${id}')">✕</button></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`);
+    <div class="card list">${E.map(l => `<div class="it"><div class="grow"><b>${l.type === 'bill' ? '🧾 ' + t('supBill') : '💵 ' + t('payToSup') + (l.method === 'digital' ? ' · 📱' : l.method === 'other' ? ' · 👛' : ' · 💵')}${l.billNo ? ' #' + esc(l.billNo) : ''}</b><small><span class="ltr">${fmtDate(l.date)}</span> ${esc(l.note || '')}</small></div><span class="amt ltr ${l.type === 'bill' ? 'neg' : 'pos'}">${l.type === 'bill' ? '+' : '−'} ${money(l.amount)}</span>${l.type === 'bill' && l.billId && purchases.some(x => x.billId === l.billId) ? `<button class="btn sec sm" onclick="billEdit('${l.billId}')">✏️</button>` : ''}<button class="btn sec sm" onclick="event.stopPropagation();deleteSupEntry('${l.id}','${id}')">✕</button></div>`).join('') || `<div class="empty">${t('nothing')}</div>`}</div>`);
 }
 function supEntryForm(id, type) {
   openModal(mHead((type === 'payment' ? t('payToSup') : t('supBill')) + ' — ' + sup(id).name) + `
@@ -2162,7 +2243,7 @@ function saveExpense() {
 }
 function purchaseLine(x) {
   const pp = prod(x.pid);
-  return `<div class="it"><div class="grow"><b>${esc(pp ? pname(pp) : x.name)}</b><small><span class="ltr">${fmtDate(x.date).slice(11)}</span> · <span class="ltr">${pp && pp.unit === 'pc' ? x.qty + ' pcs' : fmtKg(x.qty)} × ${money(x.price)}</span>${x.supplier ? ' · ' + esc(x.supplier) : ''}${x.device ? ' · ' + t('phoneCode') + ' ' + esc(x.device) : ''}</small></div><span class="amt ltr">${money(x.total)}</span><button class="btn sec sm" onclick="event.stopPropagation();deletePurchase('${x.id}')">✕</button></div>`;
+  return `<div class="it"><div class="grow"><b>${esc(pp ? pname(pp) : x.name)}</b><small><span class="ltr">${fmtDate(x.date).slice(11)}</span> · <span class="ltr">${pp && pp.unit === 'pc' ? x.qty + ' pcs' : fmtKg(x.qty)} × ${money(x.price)}</span>${x.supplier ? ' · ' + esc(x.supplier) : ''}${x.device ? ' · ' + t('phoneCode') + ' ' + esc(x.device) : ''}</small></div><span class="amt ltr">${money(x.total)}</span>${billKey(x) ? `<button class="btn sec sm" onclick="event.stopPropagation();billEdit('${billKey(x)}')">✏️</button>` : ''}<button class="btn sec sm" onclick="event.stopPropagation();deletePurchase('${x.id}')">✕</button></div>`;
 }
 function purchaseDays(list) {
   if (!list.length) return `<div class="card"><div class="empty">${t('nothing')}</div></div>`;

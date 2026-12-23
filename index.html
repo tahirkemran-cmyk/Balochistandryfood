@@ -218,7 +218,7 @@ const CATALOG = [
   { id: 'cat-ajwa-khajoor', name: 'Ajwa Khajoor', nameUr: 'عجوہ کھجور', sell: 3200, buy: 2400, stock: 5 }
 ];
 // Categories for the sell screen
-const CATS = [
+const BASE_CATS = [
   { k: 'badam', en: 'Badam', ur: 'بادام', c: '#b5793a' },
   { k: 'kaju', en: 'Kaju & Pista', ur: 'کاجو پستہ', c: '#7f9a3a' },
   { k: 'akhrot', en: 'Akhrot', ur: 'اخروٹ', c: '#7b5034' },
@@ -239,8 +239,10 @@ const CAT_OF = {};
  ['masala', 'kali-mirch haldi-powder mirch-powder dhania-powder bari-mirch sabz-qahwa'],
  ['snacks', 'amlok-kala machli-papar seepi-papar spring-papar kaingri bareek-sewiyan karela-fry pipe-papar patasa muronda dangri popcorn gur-mix-dry-fruit gur-peanut']
 ].forEach(([k, ids]) => ids.split(' ').forEach(id => { CAT_OF['cat-' + id] = k; }));
-const catOf = p => p.cat || CAT_OF[p.id] || 'other';
-const catInfo = k => CATS.find(c => c.k === k) || CATS[CATS.length - 1];
+const catOf = p => { const k = p.cat || CAT_OF[p.id] || 'other'; return cats().some(c => c.k === k) ? k : 'other'; };
+// The shop can change the list (Settings > Categories); 'other' always stays, as the last one.
+const cats = () => Array.isArray(settings.cats) && settings.cats.some(c => c.k === 'other') ? settings.cats : BASE_CATS;
+const catInfo = k => cats().find(c => c.k === k) || cats().find(c => c.k === 'other');
 const catName = k => { const c = catInfo(k); return settings.lang === 'ur' ? c.ur : c.en; };
 
 // Old starter items (removed from the shop by catalog version 2)
@@ -329,7 +331,7 @@ const T = {
     zeroIfNothing: '0 if nothing paid', tooLittle: 'Too little received, missing', restToKhata: 'Put the rest on the khata', toKhata: 'On khata', fillPaid: 'Fill in how much the customer paid now (0 if nothing)', allPaidCash: 'Everything is paid — choose Cash or Digital',
     stockCount: 'Count stock', countInfo: 'Count what is really on the shelf and type it in (kg or pieces). Leave empty what you did not count. You can stop and continue later — what you typed is kept on this phone. Nothing changes until you save.', inApp: 'In app', countCheck: 'Check & save', counted: 'counted', countValue: 'Difference in value (purchase price)', countSave: 'Set stock to these numbers', countClear: 'Clear counts', back: 'Back',
     suppliers: 'Suppliers', weOwe: 'We still owe suppliers', weOweThem: 'We still owe', addSupplier: '+ Add supplier', newSupplier: 'New supplier', payToSup: 'Paid to supplier', supBill: 'Bill (on credit)', cashFromDrawer: 'Cash from drawer', paidSuppliers: 'Cash paid to suppliers', scanToSupKhata: 'Add to supplier khata', scanStillOpen: 'Still to pay after this', scanned: 'scanned bill', paidAtPurchase: 'paid at purchase',
-    scanBill: 'Scan purchase bill', billByHand: 'Type it by hand', deleteBill: 'Delete whole bill', deleteBillAsk: 'Delete this whole bill? This cannot be undone. It is taken off the stock again:', billDeleted: 'Bill deleted', savedBills: 'Change / delete a saved bill', savedBillsInfo: 'Tap a bill to change or delete it. Stock and supplier khata are corrected automatically.', editBill: 'Change bill', editBillInfo: 'Change what is wrong and save. Untick a line to remove it from the bill and the stock.', saveChanges: 'Save changes', billDate: 'Date of the bill', billDateInfo: 'The purchase is counted on this day.', billDateRead: 'Read from the bill. Please check it.', billDateNone: 'No clear date found on the bill. Choose the right day.', billDateWrong: 'This date is not possible (in the future or too old).', newProduct: 'New product', newProductInfo: 'Stock and purchase price come from this bill when you save it.', scanBusyWait: 'Google is very busy. Trying again…', scanBusy: 'Google is too busy right now. Try again in a few minutes, or type the bill by hand.', scanCheckKey: 'Google could not verify the app (App Check). Try again in a minute.', uploadBill: 'Upload bill (photo / PDF)', pdfTooBig: 'This PDF is too big (max 15 MB).', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
+    scanBill: 'Scan purchase bill', billByHand: 'Type it by hand', categories: 'Categories', newCategory: 'New category', editCategory: 'Change category', color: 'Colour', categoryExists: 'This category already exists.', deleteCategoryAsk: 'Delete category "{c}"? {n} products move to "{o}".', deleteBill: 'Delete whole bill', deleteBillAsk: 'Delete this whole bill? This cannot be undone. It is taken off the stock again:', billDeleted: 'Bill deleted', savedBills: 'Change / delete a saved bill', savedBillsInfo: 'Tap a bill to change or delete it. Stock and supplier khata are corrected automatically.', editBill: 'Change bill', editBillInfo: 'Change what is wrong and save. Untick a line to remove it from the bill and the stock.', saveChanges: 'Save changes', billDate: 'Date of the bill', billDateInfo: 'The purchase is counted on this day.', billDateRead: 'Read from the bill. Please check it.', billDateNone: 'No clear date found on the bill. Choose the right day.', billDateWrong: 'This date is not possible (in the future or too old).', newProduct: 'New product', newProductInfo: 'Stock and purchase price come from this bill when you save it.', scanBusyWait: 'Google is very busy. Trying again…', scanBusy: 'Google is too busy right now. Try again in a few minutes, or type the bill by hand.', scanCheckKey: 'Google could not verify the app (App Check). Try again in a minute.', uploadBill: 'Upload bill (photo / PDF)', pdfTooBig: 'This PDF is too big (max 15 MB).', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
     onPage: 'Products on the order page', notOnPage: 'Not shown (no price, or "show online" switched off)',
     orders: 'Orders', newOrder: 'New order', newShort: 'New', cancelled: 'Cancelled', pickup: 'Pickup', delivery: 'Delivery', makeBill: 'Make bill', noOrders: 'No online orders yet. Share your order link with customers.', ordersNeedCloud: 'Online orders work when this phone is logged in to Online sync (Settings).', orderLinkInfo: 'Customers order with this link (put it in your WhatsApp Business profile, status and welcome message). Orders arrive here and in your WhatsApp.', shareLink: 'Share link', copied: 'Link copied', orderLink: 'Order link', qrInfo: 'Print this and put it on the counter or on the bags.', onlineOrders: 'Online order page', open: 'Open', onlineOpen: 'Online ordering is open', oosOnline: 'Show "out of stock" for products with stock 0', showOnline: 'Show on the online order page', photo: 'Photo (order page)', takePhoto: 'Take photo', choosePhoto: 'Choose file', removePhoto: 'Remove photo', photoSaved: 'Photo saved', photoOnline: 'Photos need Online sync (Settings).', photoBad: 'Could not read this picture', orderMissing: 'These products are no longer in the shop and were left out', replaceBill: 'The current bill will be replaced by this order. Continue?',
     printLogo: 'Print logo on the receipt (turn off if the printer prints strange marks)',
@@ -398,7 +400,7 @@ const T = {
     zeroIfNothing: 'کچھ نہیں دیا تو 0', tooLittle: 'کم ملے، باقی', restToKhata: 'باقی کھاتے میں ڈالیں', toKhata: 'کھاتے میں', fillPaid: 'لکھیں گاہک نے ابھی کتنے دیے (کچھ نہیں تو 0)', allPaidCash: 'پوری رقم ادا ہے — نقد یا ڈیجیٹل چنیں',
     stockCount: 'مال کی گنتی', countInfo: 'شیلف پر اصل مال گنیں اور لکھیں (کلو یا عدد)۔ جو نہیں گنا وہ خالی چھوڑیں۔ بیچ میں رک کر بعد میں جاری رکھ سکتے ہیں۔ محفوظ کرنے تک کچھ نہیں بدلے گا۔', inApp: 'ایپ میں', countCheck: 'چیک کر کے محفوظ کریں', counted: 'گنے گئے', countValue: 'مالیت میں فرق (خرید قیمت)', countSave: 'مال یہ گنتی کر دیں', countClear: 'گنتی صاف کریں', back: 'واپس',
     suppliers: 'سپلائرز', weOwe: 'سپلائرز کو کل دینا ہے', weOweThem: 'ہمیں دینا ہے', addSupplier: '+ نیا سپلائر', newSupplier: 'نیا سپلائر', payToSup: 'سپلائر کو ادا کیا', supBill: 'بل (ادھار)', cashFromDrawer: 'دراز سے نقد', paidSuppliers: 'سپلائرز کو نقد دیا', scanToSupKhata: 'سپلائر کھاتے میں ڈالیں', scanStillOpen: 'اس کے بعد باقی', scanned: 'اسکین شدہ بل', paidAtPurchase: 'خریداری پر ادا',
-    scanBill: 'خریداری کی رسید اسکین کریں', billByHand: 'ہاتھ سے لکھیں', deleteBill: 'پورا بل حذف کریں', deleteBillAsk: 'یہ پورا بل حذف کریں؟ یہ واپس نہیں ہو سکتا۔ اسٹاک سے یہ واپس نکلے گا:', billDeleted: 'بل حذف ہو گیا', savedBills: 'محفوظ بل تبدیل / حذف کریں', savedBillsInfo: 'تبدیل یا حذف کرنے کے لیے بل پر ٹیپ کریں۔ اسٹاک اور سپلائر کھاتہ خود درست ہو جائے گا۔', editBill: 'بل تبدیل کریں', editBillInfo: 'جو غلط ہے درست کر کے محفوظ کریں۔ کسی چیز کو بل اور اسٹاک سے ہٹانے کے لیے ٹک ہٹا دیں۔', saveChanges: 'تبدیلی محفوظ کریں', billDate: 'بل کی تاریخ', billDateInfo: 'خریداری اسی دن میں شمار ہو گی۔', billDateRead: 'بل سے پڑھی گئی۔ براہ کرم چیک کریں۔', billDateNone: 'بل پر واضح تاریخ نہیں ملی۔ درست دن چنیں۔', billDateWrong: 'یہ تاریخ ممکن نہیں (آگے کی یا بہت پرانی)۔', newProduct: 'نئی چیز', newProductInfo: 'بل محفوظ کرنے پر اسٹاک اور خرید قیمت خود آ جائے گی۔', scanBusyWait: 'گوگل بہت مصروف ہے۔ دوبارہ کوشش ہو رہی ہے…', scanBusy: 'گوگل ابھی بہت مصروف ہے۔ چند منٹ بعد دوبارہ کوشش کریں، یا بل ہاتھ سے لکھیں۔', scanCheckKey: 'گوگل ایپ کی تصدیق نہیں کر سکا (App Check)۔ ایک منٹ بعد دوبارہ کوشش کریں۔', uploadBill: 'رسید اپ لوڈ کریں (تصویر / PDF)', pdfTooBig: 'یہ PDF بہت بڑی ہے (زیادہ سے زیادہ 15 MB)۔', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
+    scanBill: 'خریداری کی رسید اسکین کریں', billByHand: 'ہاتھ سے لکھیں', categories: 'اقسام', newCategory: 'نئی قسم', editCategory: 'قسم تبدیل کریں', color: 'رنگ', categoryExists: 'یہ قسم پہلے سے موجود ہے۔', deleteCategoryAsk: 'قسم "{c}" حذف کریں؟ {n} چیزیں "{o}" میں چلی جائیں گی۔', deleteBill: 'پورا بل حذف کریں', deleteBillAsk: 'یہ پورا بل حذف کریں؟ یہ واپس نہیں ہو سکتا۔ اسٹاک سے یہ واپس نکلے گا:', billDeleted: 'بل حذف ہو گیا', savedBills: 'محفوظ بل تبدیل / حذف کریں', savedBillsInfo: 'تبدیل یا حذف کرنے کے لیے بل پر ٹیپ کریں۔ اسٹاک اور سپلائر کھاتہ خود درست ہو جائے گا۔', editBill: 'بل تبدیل کریں', editBillInfo: 'جو غلط ہے درست کر کے محفوظ کریں۔ کسی چیز کو بل اور اسٹاک سے ہٹانے کے لیے ٹک ہٹا دیں۔', saveChanges: 'تبدیلی محفوظ کریں', billDate: 'بل کی تاریخ', billDateInfo: 'خریداری اسی دن میں شمار ہو گی۔', billDateRead: 'بل سے پڑھی گئی۔ براہ کرم چیک کریں۔', billDateNone: 'بل پر واضح تاریخ نہیں ملی۔ درست دن چنیں۔', billDateWrong: 'یہ تاریخ ممکن نہیں (آگے کی یا بہت پرانی)۔', newProduct: 'نئی چیز', newProductInfo: 'بل محفوظ کرنے پر اسٹاک اور خرید قیمت خود آ جائے گی۔', scanBusyWait: 'گوگل بہت مصروف ہے۔ دوبارہ کوشش ہو رہی ہے…', scanBusy: 'گوگل ابھی بہت مصروف ہے۔ چند منٹ بعد دوبارہ کوشش کریں، یا بل ہاتھ سے لکھیں۔', scanCheckKey: 'گوگل ایپ کی تصدیق نہیں کر سکا (App Check)۔ ایک منٹ بعد دوبارہ کوشش کریں۔', uploadBill: 'رسید اپ لوڈ کریں (تصویر / PDF)', pdfTooBig: 'یہ PDF بہت بڑی ہے (زیادہ سے زیادہ 15 MB)۔', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
     onPage: 'آرڈر صفحے پر چیزیں', notOnPage: 'نہیں دکھائی جا رہیں (قیمت نہیں، یا آن لائن دکھانا بند)',
     orders: 'آرڈرز', newOrder: 'نیا آرڈر', newShort: 'نیا', cancelled: 'منسوخ', pickup: 'دکان سے', delivery: 'ڈیلیوری', makeBill: 'بل بنائیں', noOrders: 'ابھی کوئی آن لائن آرڈر نہیں۔ اپنا آرڈر لنک گاہکوں کو بھیجیں۔', ordersNeedCloud: 'آن لائن آرڈر تب چلتے ہیں جب یہ فون آن لائن سنک میں لاگ ان ہو (ترتیبات)۔', orderLinkInfo: 'گاہک اس لنک سے آرڈر کرتے ہیں (واٹس ایپ بزنس پروفائل، اسٹیٹس اور خوش آمدید پیغام میں لگائیں)۔ آرڈر یہاں اور آپ کے واٹس ایپ پر آتے ہیں۔', shareLink: 'لنک بھیجیں', copied: 'لنک کاپی ہو گیا', orderLink: 'آرڈر لنک', qrInfo: 'اسے پرنٹ کر کے کاؤنٹر یا تھیلوں پر لگائیں۔', onlineOrders: 'آن لائن آرڈر صفحہ', open: 'کھولیں', onlineOpen: 'آن لائن آرڈر کھلے ہیں', oosOnline: 'جن چیزوں کا اسٹاک 0 ہے انہیں "ختم" دکھائیں', showOnline: 'آن لائن آرڈر صفحے پر دکھائیں', photo: 'تصویر (آرڈر صفحہ)', takePhoto: 'تصویر کھینچیں', choosePhoto: 'فائل چنیں', removePhoto: 'تصویر ہٹائیں', photoSaved: 'تصویر محفوظ ہو گئی', photoOnline: 'تصویر کے لیے آن لائن سنک ضروری ہے (ترتیبات)۔', photoBad: 'یہ تصویر نہیں کھل سکی', orderMissing: 'یہ چیزیں اب دکان میں نہیں، چھوڑ دی گئیں', replaceBill: 'موجودہ بل اس آرڈر سے بدل جائے گا۔ جاری رکھیں؟',
     printLogo: 'رسید پر لوگو پرنٹ کریں (اگر پرنٹر عجیب نشان چھاپے تو بند کریں)',
@@ -426,7 +428,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.9.6';
+const VERSION = '3.9.7';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -560,9 +562,10 @@ function viewSell() {
 }
 function renderCats() {
   const counts = {}; products.forEach(p => { const k = catOf(p); counts[k] = (counts[k] || 0) + 1; });
+  if (sellCat !== 'all' && !counts[sellCat]) sellCat = 'all';
   const el = $('#cats'); if (!el) return;
   el.innerHTML = `<button class="cat ${sellCat === 'all' ? 'on' : ''}" onclick="sellCat='all';renderGrid()">⭐ ${t('all')} <small>${products.length}</small></button>` +
-    CATS.filter(c => counts[c.k]).map(c => `<button class="cat ${sellCat === c.k ? 'on' : ''}" style="--cc:${c.c}" onclick="sellCat='${c.k}';renderGrid()"><i></i>${settings.lang === 'ur' ? c.ur : c.en} <small>${counts[c.k]}</small></button>`).join('');
+    cats().filter(c => counts[c.k]).map(c => `<button class="cat ${sellCat === c.k ? 'on' : ''}" style="--cc:${c.c}" onclick="sellCat='${c.k}';renderGrid()"><i></i>${esc(catName(c.k))} <small>${counts[c.k]}</small></button>`).join('');
   const on = el.querySelector('.cat.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 function renderGrid() {
@@ -1308,6 +1311,7 @@ function publishCatalog() {
     const data = {
       name: settings.shopName || 'Balochistan Dry Fruit', phone: settings.phone || '', waPhone: settings.phone || '', address: settings.address || '',
       open: settings.onlineOpen !== false,
+      ...(settings.cats ? { cats: cats().map(c => ({ k: c.k, en: c.en, ur: c.ur, c: c.c })) } : {}),
       items: settings.onlineOpen === false ? [] : products.filter(p => p.online !== false && p.sell > 0).map(p => {
         const o = { id: p.id, name: p.name, nameUr: p.nameUr || '', unit: p.unit === 'pc' ? 'pc' : 'kg', sell: p.sell, paoPrice: p.paoPrice || 0, cat: catOf(p) };
         if (settings.oosOnline) o.inStock = p.stock > 0;
@@ -1511,7 +1515,7 @@ function productForm(id) {
   openModal(mHead(id ? t('editProduct') : t('addProduct')) + `
     <label>${t('nameEn')}</label><input id="pfName" value="${esc(p.name)}" ${id ? '' : 'autofocus'}>
     <label>${t('nameUr')}</label><input id="pfUr" dir="rtl" value="${esc(p.nameUr)}">
-    <label>${t('category')}</label><select id="pfCat">${CATS.map(c => `<option value="${c.k}" ${catOf(p) === c.k ? 'selected' : ''}>${settings.lang === 'ur' ? c.ur : c.en}</option>`).join('')}</select>
+    <label>${t('category')}</label><select id="pfCat">${cats().map(c => `<option value="${c.k}" ${catOf(p) === c.k ? 'selected' : ''}>${esc(catName(c.k))}</option>`).join('')}</select>
     <label>${t('unit')}</label><select id="pfUnit"><option value="kg" ${p.unit === 'kg' ? 'selected' : ''}>${t('perKgUnit')}</option><option value="pc" ${p.unit === 'pc' ? 'selected' : ''}>${t('perPcUnit')}</option></select>
     <div class="row"><div><label>${t('salePrice')} (Rs)</label><input id="pfSell" type="number" inputmode="decimal" value="${esc(p.sell || '')}" ${id ? 'autofocus' : ''}></div>
     <div><label>${t('buyPrice')} (Rs)</label><input id="pfBuy" type="number" inputmode="decimal" value="${esc(p.buy || '')}"></div></div>
@@ -1752,7 +1756,7 @@ function billNewForm(n, i) {
   return `<div style="border:2px solid #00652D;border-radius:12px;padding:10px;margin-top:8px"><b>➕ ${t('newProduct')}</b>
     <label>${t('nameEn')}</label><input value="${esc(n.name)}" ${set('name')}>
     <label>${t('nameUr')}</label><input dir="rtl" value="${esc(n.nameUr)}" ${set('nameUr')}>
-    <label>${t('category')}</label><select onchange="scan.rows[${i}].nw.cat=this.value">${CATS.map(c => `<option value="${c.k}" ${n.cat === c.k ? 'selected' : ''}>${settings.lang === 'ur' ? c.ur : c.en}</option>`).join('')}</select>
+    <label>${t('category')}</label><select onchange="scan.rows[${i}].nw.cat=this.value">${cats().map(c => `<option value="${c.k}" ${n.cat === c.k ? 'selected' : ''}>${esc(catName(c.k))}</option>`).join('')}</select>
     <div class="row"><div><label>${t('unit')}</label><select onchange="scan.rows[${i}].nw.unit=this.value"><option value="kg" ${n.unit === 'kg' ? 'selected' : ''}>${t('perKgUnit')}</option><option value="pc" ${n.unit === 'pc' ? 'selected' : ''}>${t('perPcUnit')}</option></select></div>
     <div><label>${t('salePrice')} (Rs)</label><input type="number" inputmode="decimal" value="${n.sell || ''}" ${set('sell')}></div></div>
     <small class="muted">${t('newProductInfo')}</small>
@@ -1919,7 +1923,7 @@ function countForm() {
 }
 function renderCountList() {
   const L = products.filter(p => matchQ(p, countQ.trim()));
-  const byCat = CATS.map(c => ({ c, ps: L.filter(p => catOf(p) === c.k).sort((a, b) => pname(a).localeCompare(pname(b))) })).filter(x => x.ps.length);
+  const byCat = cats().map(c => ({ c, ps: L.filter(p => catOf(p) === c.k).sort((a, b) => pname(a).localeCompare(pname(b))) })).filter(x => x.ps.length);
   $('#countList').innerHTML = byCat.map(({ c, ps }) => `<h2 style="margin:14px 0 6px;color:${c.c}">${esc(catName(c.k))}</h2><div class="card list">` + ps.map(p => {
     const v = countDraft[p.id];
     return `<div class="it"><div class="grow"><b>${esc(pname(p))}</b><small>${t('inApp')}: <span class="ltr">${fmtQty(p, p.stock)}</span></small></div>
@@ -2323,6 +2327,7 @@ function viewSettings() {
     ${cloudCard()}
     ${onlineCard()}
     ${printerCard()}
+    <button class="btn block" style="margin-bottom:10px" onclick="catsView()">🏷 ${t('categories')}</button>
     <div class="card"><h2 style="margin-top:0">${t('shopInfo')}</h2>
       <label>${t('shopName')}</label><input id="sName" value="${esc(settings.shopName)}">
       <label>${t('address')}</label><input id="sAddr" value="${esc(settings.address)}">
@@ -2390,6 +2395,41 @@ const LOCK_MS = 15 * 60000;
 let ownerUntil = 0;
 const ownerOpen = () => Date.now() < ownerUntil;
 function viewReportsLocked() { if (ownerOpen()) viewReports(); else lockScreen('reports'); }
+/* ---- categories ---- */
+const CAT_COLORS = ['#b5793a', '#7f9a3a', '#7b5034', '#a23b3b', '#c9a227', '#d07a2d', '#4f7a5a', '#8a5aa6', '#2f7fb5', '#c2457a', '#2a9d8f', '#8c7b6b'];
+function catsView() {
+  const n = {}; products.forEach(p => { const k = catOf(p); n[k] = (n[k] || 0) + 1; });
+  openModal(mHead('🏷 ' + t('categories')) + `
+    <div class="card list">${cats().map(c => `<div class="it" style="cursor:pointer" onclick="catForm('${c.k}')"><span style="flex:0 0 18px;height:18px;border-radius:50%;background:${c.c}"></span><div class="grow"><b>${esc(catName(c.k))}</b><small>${n[c.k] || 0} ${t('items')}</small></div><span>✏️</span></div>`).join('')}</div>
+    <button class="btn green block" onclick="catForm('')">➕ ${t('newCategory')}</button>`);
+}
+function catForm(k) {
+  const used = cats().map(c => c.c), c = k ? catInfo(k) : { en: '', ur: '', c: CAT_COLORS.find(x => !used.includes(x)) || CAT_COLORS[0] };
+  const cols = CAT_COLORS.includes(c.c) ? CAT_COLORS : [c.c, ...CAT_COLORS];
+  openModal(mHead('🏷 ' + (k ? t('editCategory') : t('newCategory'))) + `
+    <label>${t('nameEn')}</label><input id="ctEn" maxlength="30" value="${esc(c.en)}">
+    <label>${t('nameUr')}</label><input id="ctUr" dir="rtl" maxlength="30" value="${esc(c.ur)}">
+    <label>${t('color')}</label><div id="ctCol" data-v="${c.c}" style="display:flex;flex-wrap:wrap;gap:10px">${cols.map(x => `<button aria-label="${x}" data-c="${x}" onclick="catColor(this)" style="width:42px;height:42px;border-radius:50%;background:${x};border:4px solid ${x === c.c ? '#1c1c1c' : 'transparent'};cursor:pointer"></button>`).join('')}</div>
+    <div class="actions" style="margin-top:14px"><button class="btn sec" onclick="catsView()">${t('cancel')}</button><button class="btn green" onclick="catSave('${k}')">${t('save')}</button></div>
+    ${k && k !== 'other' ? `<button class="btn red block" style="margin-top:12px" onclick="catDelete('${k}')">🗑 ${t('delete')}</button>` : ''}`);
+}
+function catColor(b) { const w = $('#ctCol'); w.dataset.v = b.dataset.c; w.querySelectorAll('button').forEach(x => x.style.borderColor = x === b ? '#1c1c1c' : 'transparent'); }
+function catSave(k) {
+  const en = $('#ctEn').value.trim(), ur = $('#ctUr').value.trim(), c = $('#ctCol').dataset.v, low = x => x.toLowerCase();
+  if (!en && !ur) { toast(t('name') + '?'); return; }
+  if (cats().some(x => x.k !== k && ((en && low(x.en) === low(en)) || (ur && x.ur === ur)))) { toast('⚠ ' + t('categoryExists')); return; }
+  const v = { k: k || 'c' + uid(), en: en || ur, ur: ur || en, c };
+  const L = cats().map(x => x.k === k ? v : { ...x });
+  if (!k) L.splice(L.findIndex(x => x.k === 'other'), 0, v);
+  settings.cats = L; dbSettings(); render(); catsView(); toast('✓ ' + t('saved'));
+}
+function catDelete(k) {
+  const P = products.filter(p => catOf(p) === k);
+  if (!confirm(t('deleteCategoryAsk').replace('{c}', catName(k)).replace('{n}', P.length).replace('{o}', catName('other')))) return;
+  P.forEach(p => { p.cat = 'other'; dbUpdate('products', p.id, { cat: 'other' }); });
+  settings.cats = cats().filter(c => c.k !== k).map(x => ({ ...x }));
+  dbSettings(); render(); catsView(); toast('✓');
+}
 function viewSettingsLocked() { if (ownerOpen()) viewSettings(); else lockScreen('settings'); }
 function lockScreen(k) {
   $('#view').innerHTML = `<div class="card" style="text-align:center;margin-top:30px;padding:24px">
@@ -2438,7 +2478,7 @@ const FB_VER = '10.14.1';
 const COLS = ['products', 'customers', 'ledger', 'sales', 'purchases', 'expenses', 'closings', 'orders', 'suppliers', 'supLedger'];
 const HIST_COLS = ['sales', 'purchases', 'expenses', 'closings', 'orders'];
 const HISTORY_DAYS = 400;
-const SHARED_KEYS = ['shopName', 'address', 'phone', 'footer', 'paoG', 'seerG', 'ownerPhone', 'coverDays', 'warnDays', 'ownerHash', 'fixedCosts', 'workDays', 'targetNet', 'oosOnline', 'onlineOpen'];
+const SHARED_KEYS = ['shopName', 'address', 'phone', 'footer', 'paoG', 'seerG', 'ownerPhone', 'coverDays', 'warnDays', 'ownerHash', 'fixedCosts', 'workDays', 'targetNet', 'oosOnline', 'onlineOpen', 'cats'];
 const CLOUD = { ready: false, on: false, user: null, auth: null, fs: null, m: null, unsubs: [], pendingMap: {}, pending: false, error: null };
 
 function arrOf(col) { return { products, customers, ledger, sales, purchases, expenses, closings, orders, suppliers, supLedger }[col]; }

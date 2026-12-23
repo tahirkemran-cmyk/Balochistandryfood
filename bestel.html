@@ -84,7 +84,7 @@ const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
 // The one shop this page belongs to (fixed, so nobody can swap in another shop)
 const SHOP_ID = 'IniPHoTqVxNVlK7ViYVWmUw53Pk1';
 let SHOP = SHOP_ID;
-const CATS = [['all', 'All', 'سب'], ['badam', 'Badam', 'بادام'], ['kaju', 'Kaju & Pista', 'کاجو پستہ'], ['akhrot', 'Akhrot', 'اخروٹ'], ['mewa', 'Khajoor & Kishmish', 'کھجور کشمش'], ['chana', 'Chana & Beej', 'چنا بیج'], ['mithai', 'Mithai & Nimko', 'مٹھائی نمکو'], ['masala', 'Masala & Qahwa', 'مصالحہ قہوہ'], ['snacks', 'Papar & Snacks', 'پاپڑ اسنیکس'], ['other', 'Other', 'دیگر']];
+let CATS = [['all', 'All', 'سب'], ['badam', 'Badam', 'بادام'], ['kaju', 'Kaju & Pista', 'کاجو پستہ'], ['akhrot', 'Akhrot', 'اخروٹ'], ['mewa', 'Khajoor & Kishmish', 'کھجور کشمش'], ['chana', 'Chana & Beej', 'چنا بیج'], ['mithai', 'Mithai & Nimko', 'مٹھائی نمکو'], ['masala', 'Masala & Qahwa', 'مصالحہ قہوہ'], ['snacks', 'Papar & Snacks', 'پاپڑ اسنیکس'], ['other', 'Other', 'دیگر']];
 const TX = {
   en: { hero: 'Order online', search: '🔍 Search: badam, kaju, khajoor…', add: '+ Add', oos: 'Out of stock', perKg: '/kg', perPao: '/pao', perPc: '/packet', item: 'item', items: 'items', order: 'Order ›',
     your: 'Your order', total: 'Total', name: 'Your name *', phone: 'Phone / WhatsApp *', pickup: '🏪 Pickup', delivery: '🛵 Delivery', addr: 'Delivery address *', note: 'Note (optional)', noteEx: 'e.g. pickup at 6 pm',
@@ -153,6 +153,13 @@ async function start() {
 }
 function applyShop(s) {
   shop = s; items = (s.items || []).filter(p => p.sell > 0);
+  if (Array.isArray(s.cats) && s.cats.length) {   // the shop's own categories
+    const L = s.cats.filter(c => c && /^[\w-]+$/.test(c.k));
+    CATS = [['all', 'All', 'سب'], ...L.map(c => [c.k, c.en, c.ur])];
+    L.forEach(c => { if (/^#[0-9a-f]{6}$/i.test(c.c)) COLORS[c.k] = c.c; });
+    items.forEach(p => { if (!L.some(c => c.k === p.cat)) p.cat = 'other'; });
+    if (!CATS.some(c => c[0] === cat)) cat = 'all';
+  }
   const nm = (s.name || 'Balochistan Dry Fruit').trim(), sp = nm.indexOf(' ');
   $('#n1').textContent = (sp > 0 ? nm.slice(0, sp) : '').toUpperCase(); $('#n2').textContent = (sp > 0 ? nm.slice(sp + 1) : nm).toUpperCase();
   document.title = 'Order online · ' + nm;
@@ -163,7 +170,7 @@ function applyShop(s) {
 }
 function renderCats() {
   const have = new Set(items.map(p => p.cat || 'other'));
-  $('#cats').innerHTML = CATS.filter(([k]) => k === 'all' || have.has(k)).map(([k, en, ur]) => `<button class="cat ${cat === k ? 'on' : ''}" onclick="cat='${k}';renderCats();renderList()">${lang === 'ur' ? ur : en}</button>`).join('');
+  $('#cats').innerHTML = CATS.filter(([k]) => k === 'all' || have.has(k)).map(([k, en, ur]) => `<button class="cat ${cat === k ? 'on' : ''}" onclick="cat='${k}';renderCats();renderList()">${esc(lang === 'ur' ? ur : en)}</button>`).join('');
 }
 function renderList() {
   const q = $('#q').value.trim().toLowerCase();

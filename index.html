@@ -2391,7 +2391,7 @@ function viewSettings() {
       ${tile('🏷', t('categories'), '', 'catsView()')}
       ${tile('✏️', t('savedBills'), '', 'billsView()')}
       ${tile('🔗', t('merge'), '', 'mergePick()')}
-      ${tile('💾', t('makeBackup'), settings.lastBackup ? `<span class="ltr">${fmtDate(settings.lastBackup)}</span>` : t('neverBackup'), 'makeBackup()')}
+      ${tile('💾', t('makeBackup'), settings.lastBackup ? `<span class="ltr">${fmtDate(settings.lastBackup)}</span>` : t('neverBackup').split(/[—۔]/)[0].trim(), 'makeBackup()')}
       ${tile('🔐', t('lock'), '', 'lockOwner()')}
     </div>
     <h2>⚙️ ${t('setup')}</h2>

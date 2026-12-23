@@ -469,7 +469,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.12.1';
+const VERSION = '3.13.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -895,14 +895,12 @@ function renderBill() {
   openModal(mHead(t('bill')) + `
     <div class="card list">${cart.map(i => `<div class="it"><div class="grow"><b>${esc(settings.lang === 'ur' && i.nameUr ? i.nameUr : i.name)}</b><small class="ltr">${esc(i.label)} × ${i.rate ? 'Rs ' + esc(i.rate) : money(i.price)}</small></div><span class="amt ltr">${money(i.total)}</span><button class="btn sec sm" onclick="removeItem('${i.id}')">✕</button></div>`).join('')}</div>
     <div class="row"><div><label>${t('discount')} (Rs)</label><input id="coDisc" type="number" inputmode="decimal" value="${esc(co.discount)}" oninput="co.discount=this.value;coUpdate()"></div></div>
-    <div class="seg"><button class="${co.method === 'cash' ? 'on' : ''}" onclick="co.method='cash';renderBill()">💵 ${t('cash')}</button><button class="${co.method === 'digital' ? 'on' : ''}" onclick="co.method='digital';renderBill()">📱 ${t('digital')}</button><button class="${co.method === 'khata' ? 'on' : ''}" onclick="co.method='khata';renderBill()">📒 ${t('udhaar')}</button></div>
-    ${co.method === 'digital' || (co.method === 'khata' && co.payVia === 'digital') ? `<div class="chips">${CHANNELS.map(c => `<button class="chip ${co.channel === c ? 'on' : ''}" onclick="co.channel='${c}';renderBill()">${chLabel(c)}</button>`).join('')}</div>` : ''}
+    <div class="seg"><button class="${co.method === 'cash' ? 'on' : ''}" onclick="co.method='cash';renderBill()">💵 ${t('cash')}</button><button class="${co.method === 'khata' ? 'on' : ''}" onclick="co.method='khata';renderBill()">📒 ${t('udhaar')}</button></div>
     <label>${t('customer')}${co.method !== 'khata' ? ' (' + (settings.lang === 'ur' ? 'اختیاری' : 'optional') + ')' : ''}</label>
     <select id="coCust" onchange="co.custId=this.value;renderBill()"><option value="">${t('chooseCustomer')}</option>${custOpts}<option value="__new" ${co.custId === '__new' ? 'selected' : ''}>${t('newCustomer')}</option></select>
     ${co.custId === '__new' ? `<div class="row"><div><label>${t('name')}</label><input value="${esc(co.newName)}" oninput="co.newName=this.value"></div><div><label>${t('phone')}</label><input type="tel" value="${esc(co.newPhone)}" oninput="co.newPhone=this.value"></div></div>` : ''}
     ${co.method === 'digital' ? '' : `<label>${co.method === 'cash' ? t('received') : t('paidNow')} (Rs) <b style="color:var(--red)">*</b></label>
     <input id="coRec" type="number" inputmode="decimal" value="${esc(co.received)}" placeholder="${co.method === 'khata' ? t('zeroIfNothing') : ''}" oninput="co.received=this.value;coUpdate()">`}
-    ${co.method === 'khata' ? `<div class="seg"><button class="${co.payVia !== 'digital' ? 'on' : ''}" onclick="co.payVia='cash';renderBill()">💵 ${t('cash')}</button><button class="${co.payVia === 'digital' ? 'on' : ''}" onclick="co.payVia='digital';renderBill()">📱 ${t('digital')}</button></div>` : ''}
     <div class="preview" id="coSum"></div>
     <div class="actions"><button class="btn sec" onclick="if(confirm(t('sure'))){cart=[];store('cart',cart);closeModal();renderBillbar()}">${t('clear')}</button><button class="btn green" onclick="completeSale()">✓ ${t('confirmSale')}</button></div>`);
   coUpdate();
@@ -932,6 +930,7 @@ function nextBillNo() {
     .reduce((m, x) => Math.max(m, parseInt(String(x.no || '').replace(/^\D+/, '')) || 0), 0) + 1;
 }
 function completeSale() {
+  if (co.method === 'digital') co.method = 'cash'; co.payVia = 'cash';
   if (closingDue()) { closeModal(); go('sell'); toast(t('closeFirst')); return; }
   const { sub, disc, total, rec } = coTotals();
   let custId = co.custId;
@@ -1233,7 +1232,7 @@ function closingForm(sinceISO) {
     <div class="card list">
       <div class="it"><div class="grow">${t('sales')} (${cl.bills} ${t('nSales')})</div><b class="ltr">${money(cl.sales)}</b></div>
       <div class="it"><div class="grow">💵 ${t('cash')}</div><b class="ltr">${money(cl.cashSales)}</b></div>
-      <div class="it"><div class="grow">📱 ${t('digitalAll')}<small>${t('notInDrawer')}</small></div><b class="ltr">${money(cl.digital)}</b></div>
+      ${cl.digital ? `<div class="it"><div class="grow">📱 ${t('digitalAll')}<small>${t('notInDrawer')}</small></div><b class="ltr">${money(cl.digital)}</b></div>` : ''}
       <div class="it"><div class="grow">📒 ${t('udhaarGiven')}${cl.udhaarKhata ? `<small>${t('viaBills')} <span class="ltr">${money(cl.udhaarBills)}</span> · ${t('viaKhata')} <span class="ltr">${money(cl.udhaarKhata)}</span></small>` : ''}</div><b class="ltr neg">${money(cl.udhaar)}</b></div>
       <div class="it"><div class="grow">${t('collected')} (${t('cash')})</div><b class="ltr pos">+ ${money(cl.collected)}</b></div>
       <div class="it"><div class="grow">${t('expenses')}</div><b class="ltr neg">− ${money(cl.expenses)}</b></div>
@@ -1919,7 +1918,7 @@ function scanReview() {
     <div class="card"><label style="display:flex;gap:10px;align-items:center;color:inherit;font-size:16px;margin:0"><input type="checkbox" style="width:22px;height:22px" ${scan.toKhata ? 'checked' : ''} onchange="scan.toKhata=this.checked;scanReview()"> 🚚 ${t('scanToSupKhata')}</label>
       ${scan.toKhata ? `<label>${t('supplier')}</label><select onchange="scan.supId=this.value;scanReview()"><option value="__new" ${scan.supId === '__new' ? 'selected' : ''}>➕ ${t('newSupplier')}: ${esc(scan.supplier || '?')}</option>${suppliers.map(x => `<option value="${x.id}" ${scan.supId === x.id ? 'selected' : ''}>${esc(x.name)} (${money(supBalance(x.id))})</option>`).join('')}</select>
       <div class="row"><div><label>${t('supBill')} (Rs)</label><input type="number" inputmode="decimal" value="${scan.kBill}" onchange="scan.kBill=num(this.value);scan.kBillSet=true;scanReview()"></div><div><label>${t('paidNow')} (Rs)</label><input type="number" inputmode="decimal" value="${scan.kPaid}" onchange="scan.kPaid=num(this.value);scanReview()"></div></div>
-      <label>${t('paidHow')}</label><div class="seg"><button class="${scan.kVia === 'cash' ? 'on' : ''}" onclick="scan.kVia='cash';scanReview()">💵 ${t('cashFromDrawer')}</button><button class="${scan.kVia === 'digital' ? 'on' : ''}" onclick="scan.kVia='digital';scanReview()">📱 ${t('digital')}</button><button class="${scan.kVia === 'other' ? 'on' : ''}" onclick="scan.kVia='other';scanReview()">👛 ${t('otherMoney')}</button></div>
+      <label>${t('paidHow')}</label><div class="seg"><button class="${scan.kVia === 'cash' ? 'on' : ''}" onclick="scan.kVia='cash';scanReview()">💵 ${t('cashFromDrawer')}</button><button class="${scan.kVia === 'other' ? 'on' : ''}" onclick="scan.kVia='other';scanReview()">👛 ${t('otherMoney')}</button></div>
       <small class="muted">${t('scanStillOpen')}: <b class="ltr neg">${money(Math.max(scan.kBill - scan.kPaid, 0))}</b></small>` : ''}</div>
     <button class="btn green block" onclick="scanSave()">✓ ${scan.edit ? t('saveChanges') : t('scanSave')} (${scan.rows.filter(r => r.on && r.pid).length})</button>
     ${scan.edit ? `<button class="btn red block" style="margin-top:12px" onclick="billDelete()">🗑 ${t('deleteBill')}</button>` : ''}`);
@@ -2205,7 +2204,7 @@ function supplierView(id) {
 function supEntryForm(id, type) {
   openModal(mHead((type === 'payment' ? t('payToSup') : t('supBill')) + ' — ' + sup(id).name) + `
     <label>${t('amount')} (Rs)</label><input id="seAmt" type="number" inputmode="decimal" autofocus>
-    ${type === 'payment' ? `<div class="seg" id="seVia"><button class="on" data-v="cash" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">💵 ${t('cashFromDrawer')}</button><button data-v="digital" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">📱 ${t('digital')}</button><button data-v="other" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">👛 ${t('otherMoney')}</button></div>` : `<label>${t('billNo')}</label><input id="seBill" dir="ltr">`}
+    ${type === 'payment' ? `<div class="seg" id="seVia"><button class="on" data-v="cash" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">💵 ${t('cashFromDrawer')}</button><button data-v="other" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">👛 ${t('otherMoney')}</button></div>` : `<label>${t('billNo')}</label><input id="seBill" dir="ltr">`}
     <label>${t('note')}</label><input id="seNote">
     <button class="btn ${type === 'payment' ? 'green' : 'red'} block" style="margin-top:12px" onclick="saveSupEntry('${id}','${type}')">${t('save')}</button>`);
 }
@@ -2370,7 +2369,7 @@ function ledgerForm(custId, type) {
   const c = cust(custId);
   openModal(mHead((type === 'payment' ? t('payment') : t('addUdhaar')) + ' — ' + c.name) + `
     <label>${t('amount')} (Rs)</label><input id="lfAmt" type="number" inputmode="decimal" autofocus>
-    ${type === 'payment' ? `<label>${t('paidHow')}</label>
+    ${type === 'payment' && false ? `<label>${t('paidHow')}</label>
     <div class="chips" id="lfVia">${['cash', ...CHANNELS].map((c, i) => `<button class="chip ${i === 0 ? 'on' : ''}" data-v="${c}" onclick="document.querySelectorAll('#lfVia .chip').forEach(b=>b.classList.toggle('on',b===this))">${c === 'cash' ? '💵 ' + t('cash') : '📱 ' + chLabel(c)}</button>`).join('')}</div>` : ''}
     <label>${t('note')}</label><input id="lfNote">
     <button class="btn ${type === 'payment' ? 'green' : 'red'} block" style="margin-top:12px" onclick="saveLedger('${custId}','${type}')">${t('save')}</button>`);
@@ -2546,7 +2545,7 @@ function viewReports() {
   }
   hB = hBuckets(S, a, b);
   const sDig = S.reduce((q, x) => q + saleDigital(x), 0), sUdh = Math.max(0, tot - cashSales - sDig);
-  const mix = [['cash', '#00652D', cashSales], ['digital', '#2f7fb5', sDig], ['udhaar', '#d07a2d', sUdh]], cl = closings.filter(inR);
+  const mix = [['cash', '#00652D', cashSales], ['digital', '#2f7fb5', sDig], ['udhaar', '#d07a2d', sUdh]].filter(x => x[0] !== 'digital' || x[2]), cl = closings.filter(inR);
   const line = (l, v, c) => `<div class="hl ${c || ''}"><span>${l}</span><b class="ltr">${v}</b></div>`;
   $('#view').innerHTML = banner + `
     <div class="hper">${per.map(k => `<button class="${rp.period === k ? 'on' : ''}" onclick="rp.period='${k}';rp.sel=null;viewReports()">${t(k)}</button>`).join('')}<button class="${rp.period === 'custom' ? 'on' : ''}" aria-label="${t('from')}" onclick="rp.period='custom';rp.sel=null;viewReports()">📅</button></div>
@@ -2569,7 +2568,7 @@ function viewReports() {
       ${mix.map(m => line(`<i class="hdot" style="background:${m[1]}"></i>${t(m[0])} <small class="ltr">${tot > 0 ? Math.round(m[2] / tot * 100) + '%' : ''}</small>`, money(m[2]))).join('')}
       <div class="hsep"></div>
       ${line(t('collected'), money(col))}
-      ${line('📱 ' + t('digitalAll'), money(digi))}
+      ${digi ? line('📱 ' + t('digitalAll'), money(digi)) : ''}
       ${line(t('udhaarGiven'), money(udh))}
       ${line(`${t('cashIn')} <small>${t('cashInInfo')}</small>`, money(cashSales + colCash - exp), 'sum')}
     </div>

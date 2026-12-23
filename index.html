@@ -329,7 +329,7 @@ const T = {
     zeroIfNothing: '0 if nothing paid', tooLittle: 'Too little received, missing', restToKhata: 'Put the rest on the khata', toKhata: 'On khata', fillPaid: 'Fill in how much the customer paid now (0 if nothing)', allPaidCash: 'Everything is paid — choose Cash or Digital',
     stockCount: 'Count stock', countInfo: 'Count what is really on the shelf and type it in (kg or pieces). Leave empty what you did not count. You can stop and continue later — what you typed is kept on this phone. Nothing changes until you save.', inApp: 'In app', countCheck: 'Check & save', counted: 'counted', countValue: 'Difference in value (purchase price)', countSave: 'Set stock to these numbers', countClear: 'Clear counts', back: 'Back',
     suppliers: 'Suppliers', weOwe: 'We still owe suppliers', weOweThem: 'We still owe', addSupplier: '+ Add supplier', newSupplier: 'New supplier', payToSup: 'Paid to supplier', supBill: 'Bill (on credit)', cashFromDrawer: 'Cash from drawer', paidSuppliers: 'Cash paid to suppliers', scanToSupKhata: 'Add to supplier khata', scanStillOpen: 'Still to pay after this', scanned: 'scanned bill', paidAtPurchase: 'paid at purchase',
-    scanBill: 'Scan purchase bill', billByHand: 'Type it by hand', savedBills: 'Change a saved bill', savedBillsInfo: 'Tap a bill to change it. Stock and supplier khata are corrected automatically.', editBill: 'Change bill', editBillInfo: 'Change what is wrong and save. Untick a line to remove it from the bill and the stock.', saveChanges: 'Save changes', newProduct: 'New product', newProductInfo: 'Stock and purchase price come from this bill when you save it.', scanBusyWait: 'Google is very busy. Trying again…', scanBusy: 'Google is too busy right now. Try again in a few minutes, or type the bill by hand.', scanCheckKey: 'Google could not verify the app (App Check). Try again in a minute.', uploadBill: 'Upload bill (photo / PDF)', pdfTooBig: 'This PDF is too big (max 15 MB).', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
+    scanBill: 'Scan purchase bill', billByHand: 'Type it by hand', savedBills: 'Change a saved bill', savedBillsInfo: 'Tap a bill to change it. Stock and supplier khata are corrected automatically.', editBill: 'Change bill', editBillInfo: 'Change what is wrong and save. Untick a line to remove it from the bill and the stock.', saveChanges: 'Save changes', billDate: 'Date of the bill', billDateInfo: 'The purchase is counted on this day.', billDateRead: 'Read from the bill. Please check it.', billDateNone: 'No clear date found on the bill. Choose the right day.', billDateWrong: 'This date is not possible (in the future or too old).', newProduct: 'New product', newProductInfo: 'Stock and purchase price come from this bill when you save it.', scanBusyWait: 'Google is very busy. Trying again…', scanBusy: 'Google is too busy right now. Try again in a few minutes, or type the bill by hand.', scanCheckKey: 'Google could not verify the app (App Check). Try again in a minute.', uploadBill: 'Upload bill (photo / PDF)', pdfTooBig: 'This PDF is too big (max 15 MB).', scanReading: 'Reading the bill… this takes 10–30 seconds', scanNoImage: 'Could not open this photo.', scanNotOn: 'Bill scanning is not switched on yet in Firebase (AI Logic). Ask Claude for the steps.', scanQuota: 'The free daily limit of the AI is used up. Try again tomorrow, or enter the purchase by hand.', scanFail: 'The bill could not be read. Try a sharper photo in good light, flat and complete.', scanCheck: 'Check the bill', scanCheckInfo: 'Check every line: product, quantity and amount. Orange = guessed by the AI. Lines without a tick are not booked.', scanSkip: 'skip', scanEst: 'guessed', scanWas: 'was', scanLinesSum: 'Total of the lines', scanBillTotal: 'Bill total (written)', scanPaid: 'Paid', scanBalance: 'Still to pay supplier', scanToBook: 'To book now', scanSave: 'Book as purchase',
     onPage: 'Products on the order page', notOnPage: 'Not shown (no price, or "show online" switched off)',
     orders: 'Orders', newOrder: 'New order', newShort: 'New', cancelled: 'Cancelled', pickup: 'Pickup', delivery: 'Delivery', makeBill: 'Make bill', noOrders: 'No online orders yet. Share your order link with customers.', ordersNeedCloud: 'Online orders work when this phone is logged in to Online sync (Settings).', orderLinkInfo: 'Customers order with this link (put it in your WhatsApp Business profile, status and welcome message). Orders arrive here and in your WhatsApp.', shareLink: 'Share link', copied: 'Link copied', orderLink: 'Order link', qrInfo: 'Print this and put it on the counter or on the bags.', onlineOrders: 'Online order page', open: 'Open', onlineOpen: 'Online ordering is open', oosOnline: 'Show "out of stock" for products with stock 0', showOnline: 'Show on the online order page', photo: 'Photo (order page)', takePhoto: 'Take photo', choosePhoto: 'Choose file', removePhoto: 'Remove photo', photoSaved: 'Photo saved', photoOnline: 'Photos need Online sync (Settings).', photoBad: 'Could not read this picture', orderMissing: 'These products are no longer in the shop and were left out', replaceBill: 'The current bill will be replaced by this order. Continue?',
     printLogo: 'Print logo on the receipt (turn off if the printer prints strange marks)',
@@ -398,7 +398,7 @@ const T = {
     zeroIfNothing: 'کچھ نہیں دیا تو 0', tooLittle: 'کم ملے، باقی', restToKhata: 'باقی کھاتے میں ڈالیں', toKhata: 'کھاتے میں', fillPaid: 'لکھیں گاہک نے ابھی کتنے دیے (کچھ نہیں تو 0)', allPaidCash: 'پوری رقم ادا ہے — نقد یا ڈیجیٹل چنیں',
     stockCount: 'مال کی گنتی', countInfo: 'شیلف پر اصل مال گنیں اور لکھیں (کلو یا عدد)۔ جو نہیں گنا وہ خالی چھوڑیں۔ بیچ میں رک کر بعد میں جاری رکھ سکتے ہیں۔ محفوظ کرنے تک کچھ نہیں بدلے گا۔', inApp: 'ایپ میں', countCheck: 'چیک کر کے محفوظ کریں', counted: 'گنے گئے', countValue: 'مالیت میں فرق (خرید قیمت)', countSave: 'مال یہ گنتی کر دیں', countClear: 'گنتی صاف کریں', back: 'واپس',
     suppliers: 'سپلائرز', weOwe: 'سپلائرز کو کل دینا ہے', weOweThem: 'ہمیں دینا ہے', addSupplier: '+ نیا سپلائر', newSupplier: 'نیا سپلائر', payToSup: 'سپلائر کو ادا کیا', supBill: 'بل (ادھار)', cashFromDrawer: 'دراز سے نقد', paidSuppliers: 'سپلائرز کو نقد دیا', scanToSupKhata: 'سپلائر کھاتے میں ڈالیں', scanStillOpen: 'اس کے بعد باقی', scanned: 'اسکین شدہ بل', paidAtPurchase: 'خریداری پر ادا',
-    scanBill: 'خریداری کی رسید اسکین کریں', billByHand: 'ہاتھ سے لکھیں', savedBills: 'محفوظ بل تبدیل کریں', savedBillsInfo: 'تبدیل کرنے کے لیے بل پر ٹیپ کریں۔ اسٹاک اور سپلائر کھاتہ خود درست ہو جائے گا۔', editBill: 'بل تبدیل کریں', editBillInfo: 'جو غلط ہے درست کر کے محفوظ کریں۔ کسی چیز کو بل اور اسٹاک سے ہٹانے کے لیے ٹک ہٹا دیں۔', saveChanges: 'تبدیلی محفوظ کریں', newProduct: 'نئی چیز', newProductInfo: 'بل محفوظ کرنے پر اسٹاک اور خرید قیمت خود آ جائے گی۔', scanBusyWait: 'گوگل بہت مصروف ہے۔ دوبارہ کوشش ہو رہی ہے…', scanBusy: 'گوگل ابھی بہت مصروف ہے۔ چند منٹ بعد دوبارہ کوشش کریں، یا بل ہاتھ سے لکھیں۔', scanCheckKey: 'گوگل ایپ کی تصدیق نہیں کر سکا (App Check)۔ ایک منٹ بعد دوبارہ کوشش کریں۔', uploadBill: 'رسید اپ لوڈ کریں (تصویر / PDF)', pdfTooBig: 'یہ PDF بہت بڑی ہے (زیادہ سے زیادہ 15 MB)۔', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
+    scanBill: 'خریداری کی رسید اسکین کریں', billByHand: 'ہاتھ سے لکھیں', savedBills: 'محفوظ بل تبدیل کریں', savedBillsInfo: 'تبدیل کرنے کے لیے بل پر ٹیپ کریں۔ اسٹاک اور سپلائر کھاتہ خود درست ہو جائے گا۔', editBill: 'بل تبدیل کریں', editBillInfo: 'جو غلط ہے درست کر کے محفوظ کریں۔ کسی چیز کو بل اور اسٹاک سے ہٹانے کے لیے ٹک ہٹا دیں۔', saveChanges: 'تبدیلی محفوظ کریں', billDate: 'بل کی تاریخ', billDateInfo: 'خریداری اسی دن میں شمار ہو گی۔', billDateRead: 'بل سے پڑھی گئی۔ براہ کرم چیک کریں۔', billDateNone: 'بل پر واضح تاریخ نہیں ملی۔ درست دن چنیں۔', billDateWrong: 'یہ تاریخ ممکن نہیں (آگے کی یا بہت پرانی)۔', newProduct: 'نئی چیز', newProductInfo: 'بل محفوظ کرنے پر اسٹاک اور خرید قیمت خود آ جائے گی۔', scanBusyWait: 'گوگل بہت مصروف ہے۔ دوبارہ کوشش ہو رہی ہے…', scanBusy: 'گوگل ابھی بہت مصروف ہے۔ چند منٹ بعد دوبارہ کوشش کریں، یا بل ہاتھ سے لکھیں۔', scanCheckKey: 'گوگل ایپ کی تصدیق نہیں کر سکا (App Check)۔ ایک منٹ بعد دوبارہ کوشش کریں۔', uploadBill: 'رسید اپ لوڈ کریں (تصویر / PDF)', pdfTooBig: 'یہ PDF بہت بڑی ہے (زیادہ سے زیادہ 15 MB)۔', scanReading: 'رسید پڑھی جا رہی ہے… 10 سے 30 سیکنڈ', scanNoImage: 'یہ تصویر نہیں کھل سکی۔', scanNotOn: 'Firebase (AI Logic) میں رسید اسکین ابھی آن نہیں۔', scanQuota: 'آج کی مفت حد ختم ہو گئی۔ کل دوبارہ کوشش کریں یا ہاتھ سے لکھیں۔', scanFail: 'رسید پڑھی نہیں جا سکی۔ اچھی روشنی میں سیدھی اور مکمل تصویر لیں۔', scanCheck: 'رسید چیک کریں', scanCheckInfo: 'ہر لائن چیک کریں: چیز، مقدار اور رقم۔ نارنجی = اندازہ۔ بغیر نشان والی لائنیں درج نہیں ہوں گی۔', scanSkip: 'چھوڑیں', scanEst: 'اندازہ', scanWas: 'پہلے', scanLinesSum: 'لائنوں کا جوڑ', scanBillTotal: 'رسید پر کل رقم', scanPaid: 'ادا کیا', scanBalance: 'سپلائر کو باقی', scanToBook: 'ابھی درج ہوگا', scanSave: 'خریداری درج کریں',
     onPage: 'آرڈر صفحے پر چیزیں', notOnPage: 'نہیں دکھائی جا رہیں (قیمت نہیں، یا آن لائن دکھانا بند)',
     orders: 'آرڈرز', newOrder: 'نیا آرڈر', newShort: 'نیا', cancelled: 'منسوخ', pickup: 'دکان سے', delivery: 'ڈیلیوری', makeBill: 'بل بنائیں', noOrders: 'ابھی کوئی آن لائن آرڈر نہیں۔ اپنا آرڈر لنک گاہکوں کو بھیجیں۔', ordersNeedCloud: 'آن لائن آرڈر تب چلتے ہیں جب یہ فون آن لائن سنک میں لاگ ان ہو (ترتیبات)۔', orderLinkInfo: 'گاہک اس لنک سے آرڈر کرتے ہیں (واٹس ایپ بزنس پروفائل، اسٹیٹس اور خوش آمدید پیغام میں لگائیں)۔ آرڈر یہاں اور آپ کے واٹس ایپ پر آتے ہیں۔', shareLink: 'لنک بھیجیں', copied: 'لنک کاپی ہو گیا', orderLink: 'آرڈر لنک', qrInfo: 'اسے پرنٹ کر کے کاؤنٹر یا تھیلوں پر لگائیں۔', onlineOrders: 'آن لائن آرڈر صفحہ', open: 'کھولیں', onlineOpen: 'آن لائن آرڈر کھلے ہیں', oosOnline: 'جن چیزوں کا اسٹاک 0 ہے انہیں "ختم" دکھائیں', showOnline: 'آن لائن آرڈر صفحے پر دکھائیں', photo: 'تصویر (آرڈر صفحہ)', takePhoto: 'تصویر کھینچیں', choosePhoto: 'فائل چنیں', removePhoto: 'تصویر ہٹائیں', photoSaved: 'تصویر محفوظ ہو گئی', photoOnline: 'تصویر کے لیے آن لائن سنک ضروری ہے (ترتیبات)۔', photoBad: 'یہ تصویر نہیں کھل سکی', orderMissing: 'یہ چیزیں اب دکان میں نہیں، چھوڑ دی گئیں', replaceBill: 'موجودہ بل اس آرڈر سے بدل جائے گا۔ جاری رکھیں؟',
     printLogo: 'رسید پر لوگو پرنٹ کریں (اگر پرنٹر عجیب نشان چھاپے تو بند کریں)',
@@ -426,7 +426,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.9.4';
+const VERSION = '3.9.5';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1603,6 +1603,7 @@ function scanPrompt() {
 Typical columns: تعداد (count of bags/cartons/packets), تفصیل (description), ٹوٹل وزن (gross weight), صافی وزن or وزن (net weight), نرخ (rate per kg or per piece), رقم or روپے (amount in rupees).
 Weights are often written as "3-150" meaning 3 kg 150 g = 3.15 kg, "4-500" = 4.5 kg, "5-00" = 5 kg. Use the NET weight when two weights are given. Rate x weight should equal the amount: use that to check your reading.
 Words like کارٹن (carton), بوری (bag), پیکٹ (packet), عدد (pieces) describe the packing, not the product.
+Dates are written day/month/year (22/12/26 = 2026-12-22). Today is ${ymd(new Date())}; a bill is never from the future. If the date is missing or unreadable, return null: never guess it.
 At the bottom there can be the bill total (ٹوٹل / موجودہ بل), the amount paid, a previous balance (سابقہ بقایا) and the remaining balance (ٹوٹل بقایا).
 
 These are the shop's own products (id | English name | Urdu name | unit | last buy price):
@@ -1677,7 +1678,7 @@ async function scanRun(file) {
     return;
   }
   scan = {
-    supplier: data.supplier || '', billNo: data.billNo || '', date: data.date || '', billTotal: num(data.billTotal), paid: num(data.paid), balance: num(data.balance),
+    supplier: data.supplier || '', billNo: data.billNo || '', ...billDateRead(data.date), billTotal: num(data.billTotal), paid: num(data.paid), balance: num(data.balance),
     rows: (Array.isArray(data.items) ? data.items : []).map(i => ({ text: String(i.text || ''), pid: prod(i.productId) ? i.productId : '', qty: num(i.qty), amount: num(i.amount), est: !!i.estimated, on: true }))
   };
   scan.rows.forEach(r => { if (!r.pid) r.on = false; });
@@ -1703,6 +1704,8 @@ function scanReview() {
   const old = $('#overlay .modal'), top = old && old.querySelector('#billLines') ? old.scrollTop : 0;
   openModal(mHead(scan.edit ? '✏️ ' + t('editBill') : scan.manual ? '🧾 ' + t('enterBill') : '📷 ' + t('scanCheck')) + `
     <div id="billLines"></div><div class="row"><div><label>${t('supplier')}</label><input value="${esc(scan.supplier)}" oninput="scan.supplier=this.value"></div><div style="flex:0 0 34%"><label>${t('billNo')}</label><input dir="ltr" value="${esc(scan.billNo)}" oninput="scan.billNo=this.value"></div></div>
+    <label>📅 ${t('billDate')}</label><input type="date" dir="ltr" value="${scan.date || (scan.date = ymd(new Date()))}" min="${billMinDay()}" max="${ymd(new Date())}" onchange="billSetDate(this.value)" ${scan.dateBad ? 'style="border-color:var(--amber);background:#fff8e6"' : ''}>
+    <small class="${scan.dateBad ? 'warn' : 'muted'}">${scan.dateBad ? '⚠ ' + t('billDateNone') : scan.dateRead ? t('billDateRead') : t('billDateInfo')}</small>
     <p class="muted" style="font-size:13px">${scan.edit ? t('editBillInfo') : scan.manual ? t('billInfo') : t('scanCheckInfo')}</p>
     ${scan.rows.map((r, i) => {
       const p = prod(r.pid), rate = r.qty > 0 ? r.amount / r.qty : 0;
@@ -1773,13 +1776,13 @@ function scanSave() {
   if (rows.some(r => r.pid !== '__exp' && !(r.qty > 0))) { toast(t('invalid')); return; }
   if (!rows.length && !(scan.toKhata && scan.kBill > 0)) { toast(t('chooseProduct')); return; }
   if (scan.toKhata && scan.supId === '__new' && !(scan.supplier || '').trim()) { toast(t('supplier') + '?'); return; }
-  const ed = scan.edit, key = ed ? ed.key : uid(), when = ed ? ed.date : new Date().toISOString();
+  const ed = scan.edit, key = ed ? ed.key : uid(), when = billMoment(scan.date || ymd(new Date()), ed && ed.date);
   const supName = (scan.supplier || '').trim(), bill = (scan.billNo || '').trim(), supTxt = supName + (bill ? ' #' + bill : '');
   if (ed) billRemoveLines(ed, rows);
   rows.forEach(r => {
     if (r.pid === '__exp') {
       const was = r.exId && expenses.find(e => e.id === r.exId);
-      const ex = Object.assign(was || { id: uid(), date: when, device: settings.device || '' }, { desc: (supName ? supName + ': ' : '') + r.text, amount: r.amount, billId: key });
+      const ex = Object.assign(was || { id: uid(), date: when, device: settings.device || '' }, { date: when, desc: (supName ? supName + ': ' : '') + r.text, amount: r.amount, billId: key });
       if (!was) expenses.push(ex);
       dbPut('expenses', ex); return;
     }
@@ -1793,13 +1796,13 @@ function scanSave() {
       p.stock = +(p.stock + dq).toFixed(4);
       dbUpdate('products', p.id, { buy: p.buy || 0 }); if (dq) dbStock(p.id, dq);
     }
-    Object.assign(pu, { pid: p.id, name: p.name, qty: r.qty, price: pr, total: r.amount, supplier: supTxt, billId: key });
+    Object.assign(pu, { date: when, pid: p.id, name: p.name, qty: r.qty, price: pr, total: r.amount, supplier: supTxt, billId: key });
     if (!was) purchases.push(pu);
     dbPut('purchases', pu);
   });
   const led = ed ? billLedger(ed) : {};
   const put = (was, supId, type, amount, extra) => {
-    if (!was) return addSupEntry(supId, type, amount, { ...(ed ? { date: when } : {}), ...extra, billId: key });
+    if (!was) return addSupEntry(supId, type, amount, { ...extra, billId: key });
     Object.assign(was, { supId, amount, billId: key }, extra); dbPut('supLedger', was);
   };
   const drop = l => { if (l) { supLedger = supLedger.filter(x => x.id !== l.id); dbDel('supLedger', l.id); } };
@@ -1807,11 +1810,26 @@ function scanSave() {
     let sid = scan.supId;
     if (sid === '__new' || !sup(sid)) { const s = { id: uid(), name: supName || t('supplier'), phone: '' }; suppliers.push(s); dbPut('suppliers', s); sid = s.id; }
     const lines = rows.filter(r => r.pid !== '__exp').map(r => { const p = prod(r.pid); return p ? p.name + ' ' + (+r.qty.toFixed(3)) + (p.unit === 'pc' ? ' pcs' : ' kg') : ''; }).filter(Boolean).join(', ');
-    put(led.bill, sid, 'bill', scan.kBill, { billNo: bill, note: (scan.manual ? '' : t('scanned') + ': ') + lines, stock: true });
+    put(led.bill, sid, 'bill', scan.kBill, { date: when, billNo: bill, note: (scan.manual ? '' : t('scanned') + ': ') + lines, stock: true });
     if (scan.kPaid > 0) put(led.pay, sid, 'payment', scan.kPaid, { method: scan.kVia || 'other', note: (bill ? '#' + bill + ' ' : '') + t('paidAtPurchase') });
     else drop(led.pay);
   } else { drop(led.bill); drop(led.pay); }
   scan = null; closeModal(); render(); toast('✓ ' + rows.length + ' ' + t('items'));
+}
+/* ---- date of the bill: decides on which day the purchase is counted ---- */
+const billMinDay = () => ymd(Date.now() - (HISTORY_DAYS - 5) * 864e5);   // older days are no longer loaded from the cloud
+const billDayOk = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !isNaN(new Date(d + 'T12:00')) && d <= ymd(new Date()) && d >= billMinDay();
+// date read by the AI: only used when it is possible, otherwise today with a warning
+function billDateRead(d) { return billDayOk(d) ? { date: d, dateRead: true } : { date: ymd(new Date()), dateBad: true }; }
+function billSetDate(v) {
+  if (billDayOk(v)) { scan.date = v; scan.dateBad = scan.dateRead = false; } else toast('⚠ ' + t('billDateWrong'));
+  scanReview();
+}
+// Moment that is stored: same day keeps its own time, another day gets the present time of day
+function billMoment(day, was) {
+  if (was && ymd(was) === day) return was;
+  const n = new Date(), p = day.split('-');
+  return new Date(+p[0], p[1] - 1, +p[2], n.getHours(), n.getMinutes(), n.getSeconds(), n.getMilliseconds()).toISOString();
 }
 /* ---- change a saved purchase bill ---- */
 // All lines of one bill share billId. Bills saved before 3.9.4 have no billId, but their lines share the exact same moment.
@@ -1839,7 +1857,7 @@ function billEdit(key) {
   const rows = PU.map(x => ({ text: prod(x.pid) ? '' : x.name, pid: prod(x.pid) ? x.pid : '', qty: x.qty, amount: x.total, on: !!prod(x.pid), puId: x.id }));
   expenses.filter(e => inBill(e, ed)).forEach(e => rows.push({ text: name && e.desc.startsWith(name + ': ') ? e.desc.slice(name.length + 2) : e.desc, pid: '__exp', qty: 0, amount: e.amount, on: true, exId: e.id }));
   const sum = rows.filter(r => r.on).reduce((a, r) => a + r.amount, 0), known = findSupplier(name);
-  scan = { manual: true, edit: ed, supplier: name, billNo: no, billTotal: 0, paid: 0, balance: 0, rows, toKhata: !!led.bill, supId: s ? s.id : known ? known.id : '__new',
+  scan = { manual: true, edit: ed, date: ymd(ed.date), supplier: name, billNo: no, billTotal: 0, paid: 0, balance: 0, rows, toKhata: !!led.bill, supId: s ? s.id : known ? known.id : '__new',
     kBill: led.bill ? led.bill.amount : sum, kBillSet: !!led.bill && Math.abs(led.bill.amount - sum) > .5, kPaid: led.pay ? led.pay.amount : 0, kVia: led.pay && led.pay.method || 'other' };
   scanReview();
 }

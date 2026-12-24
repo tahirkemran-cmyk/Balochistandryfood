@@ -395,6 +395,7 @@ const T = {
     connected: 'Connected', notConnected: 'No printer connected yet', lastPrinter: 'Printer', paper: 'Paper width',
     autoPrint: 'Print automatically after every sale', testPrint: 'Test print',
     btInfo: 'Switch the printer on, then tap "Connect printer" and choose it from the list. Works in Chrome on Android.',
+    useRawbt: 'This printer cannot be connected directly (normal Bluetooth). Print with the free RawBT app from now on?\n\nFirst time: install RawBT from the Play Store, pair the printer in the Android Bluetooth settings (code 0000 or 1234) and choose it in RawBT.',
     rawbtInfo: 'For printers that do not show up with Bluetooth: install the free "RawBT" app from the Play Store, pair the printer in RawBT, then print from here.',
     printFail: 'Printing failed. Is the printer on and close by?', noBtBrowser: 'This browser cannot use Bluetooth (for example on iPhone). Use Chrome on Android, or choose "Phone print".',
     noChar: 'This printer did not accept the connection. Try the RawBT option.'
@@ -465,13 +466,14 @@ const T = {
     connected: 'جڑا ہوا', notConnected: 'ابھی کوئی پرنٹر نہیں جڑا', lastPrinter: 'پرنٹر', paper: 'کاغذ کی چوڑائی',
     autoPrint: 'ہر فروخت کے بعد خود بخود پرنٹ کریں', testPrint: 'ٹیسٹ پرنٹ',
     btInfo: 'پرنٹر آن کریں، پھر "پرنٹر جوڑیں" دبائیں اور فہرست سے منتخب کریں۔ اینڈرائیڈ پر کروم میں چلتا ہے۔',
+    useRawbt: 'یہ پرنٹر سیدھا نہیں جڑتا (عام بلوٹوتھ)۔ آگے سے مفت RawBT ایپ سے پرنٹ کریں؟\n\nپہلی بار: پلے اسٹور سے RawBT انسٹال کریں، اینڈرائیڈ بلوٹوتھ سیٹنگ میں پرنٹر جوڑیں (کوڈ 0000 یا 1234) اور RawBT میں چنیں۔',
     rawbtInfo: 'اگر پرنٹر بلوٹوتھ فہرست میں نظر نہ آئے: پلے اسٹور سے مفت "RawBT" ایپ انسٹال کریں، اس میں پرنٹر جوڑیں، پھر یہاں سے پرنٹ کریں۔',
     printFail: 'پرنٹ نہیں ہوا۔ کیا پرنٹر آن اور قریب ہے؟', noBtBrowser: 'یہ براؤزر بلوٹوتھ استعمال نہیں کر سکتا (مثلاً آئی فون)۔ اینڈرائیڈ پر کروم استعمال کریں یا "فون پرنٹ" منتخب کریں۔',
     noChar: 'اس پرنٹر نے کنکشن قبول نہیں کیا۔ RawBT آزمائیں۔'
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.14.0';
+const VERSION = '3.14.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1018,6 +1020,7 @@ async function printReceipt(id) {
   const s = sales.find(x => x.id === id); if (!s) return;
   const mode = settings.printMode || 'system';
   try {
+    lastPrint = () => escposReceipt(s);
     if (mode === 'bt') { toast('🖨 …'); await btSend(escposReceipt(s)); toast('✓ ' + t('print')); }
     else if (mode === 'rawbt') rawbtSend(escposReceipt(s));
     else { $('#printArea').textContent = receiptText(s); window.print(); }
@@ -1126,8 +1129,12 @@ function printError(e) {
   const m = e && e.message;
   if (m === 'nobt') alert(t('noBtBrowser'));
   else if (m === 'nochar') alert(t('noChar'));
-  else alert(t('printFail') + '\n(' + (m || e) + ')');
+  else if (/android/i.test(navigator.userAgent) && (m === 'nochar' || /connect|gatt|network/i.test(m || ''))) {
+    // classic-Bluetooth printers show up in the list but cannot connect directly: switch to RawBT
+    if (confirm(t('useRawbt'))) { settings.printMode = 'rawbt'; saveAll(); if (lastPrint) rawbtSend(lastPrint()); }
+  } else alert(t('printFail') + '\n(' + (m || e) + ')');
 }
+let lastPrint = null;
 async function printerConnect() {
   try { await btConnect(true); toast('✓ ' + (settings.btName || '')); render(); } catch (e) { printError(e); }
 }

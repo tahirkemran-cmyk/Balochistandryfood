@@ -473,7 +473,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.14.1';
+const VERSION = '3.15.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -739,10 +739,19 @@ function lev(a, b) {
   return prev[b.length];
 }
 const tokSim = (a, b) => { if (a === b) return 1; const m = Math.max(a.length, b.length); return m ? 1 - lev(a, b) / m : 0; };
+// all words that occur in the names of products for sale (the only words the voice bill listens for)
+let vVocab = null, vVocabKey = '';
+function voiceVocab() {
+  const key = products.map(p => p.id + p.name + (p.nameUr || '') + (p.sell > 0)).join('|');
+  if (key !== vVocabKey) { vVocabKey = key; vVocab = [...new Set(products.filter(p => p.sell > 0).flatMap(p => [p.name, p.nameUr].filter(Boolean).flatMap(n => vNorm(n).split(' ').filter(w => w.length > 1))))]; }
+  return vVocab;
+}
+const vKnown = w => VSYN[w] || voiceVocab().some(v => tokSim(w, v) >= 0.7);
 function matchProduct(words) {
+  words = words.filter(vKnown);          // drop every word that is not in a product name
   if (!words.length) return null;
   let best = null;
-  products.forEach(p => {
+  products.filter(p => p.sell > 0).forEach(p => {
     [p.name, p.nameUr].filter(Boolean).forEach(n => {
       const pt = vNorm(n).split(' ').filter(Boolean);
       const bestFor = (x, list) => Math.max(0, ...list.map(y => tokSim(x, y)));
@@ -818,7 +827,8 @@ async function voiceListen() {
   rec.lang = settings.voiceLang || 'ur-PK';
   rec.interimResults = true;
   rec.continuous = false;          // one sentence; stops by itself after a short pause (most reliable on phones)
-  rec.maxAlternatives = 1;
+  rec.maxAlternatives = 5;
+  try { if ('phrases' in rec && window.SpeechRecognitionPhrase) rec.phrases = products.filter(p => p.sell > 0).flatMap(p => [p.name, p.nameUr].filter(Boolean)).slice(0, 200).map(n => new SpeechRecognitionPhrase(n, 5)); } catch (e) { }
   let finalText = '', lastInterim = '', gotAny = false;
   const prevText = (($('#vTxt') || {}).value || '').trim();   // tapping again adds to what was said before
   vRec = rec;
@@ -827,7 +837,7 @@ async function voiceListen() {
   rec.onresult = e => {
     gotAny = true; let interim = '';
     for (let i = e.resultIndex; i < e.results.length; i++) {
-      const tr = e.results[i][0].transcript;
+      const tr = vBestAlt(e.results[i]);
       if (e.results[i].isFinal) finalText += ' ' + tr; else interim += tr;
     }
     lastInterim = interim;
@@ -850,10 +860,23 @@ async function voiceListen() {
   };
   try { rec.start(); } catch (e) { vRec = null; vStatus('⚠ ' + esc(e.message || e)); if (btn) { btn.textContent = '🎤 ' + t('speak'); btn.classList.replace('red', 'green'); } }
 }
+// of the guesses the phone heard, take the one with the most product words
+function vBestAlt(res) {
+  let best = res[0].transcript, bs = -1;
+  for (let k = 0; k < res.length; k++) {
+    const w = vNorm(res[k].transcript).split(' ');
+    const sc = w.filter(x => vKnown(x) || VNUM[x] !== undefined || VFRAC[x] !== undefined || VUNIT[x] || VMUL[x] !== undefined).length / Math.max(w.length, 1);
+    if (sc > bs + 0.001) { bs = sc; best = res[k].transcript; }
+  }
+  return best;
+}
 function voiceParse(text) {
   vText = text || ''; vRes = parseVoice(vText);
   const rows = vRes.map((r, i) => {
-    if (!r.ok) return `<div class="it"><div class="grow"><b class="neg">❓ ${t('notUnderstood')}</b><small>${esc(r.seg)}</small></div></div>`;
+    if (!r.ok) {   // chatter without an amount is simply ignored; only a missed item with an amount is shown
+      const hasAmt = r.seg.split(' ').some(x => /^\d/.test(x) || VNUM[x] !== undefined || VFRAC[x] !== undefined || VUNIT[x] || VMUL[x] !== undefined);
+      return hasAmt ? `<div class="it"><div class="grow"><b class="neg">❓ ${t('notUnderstood')}</b><small>${esc(r.seg)}</small></div></div>` : '';
+    }
     const p = prod(r.pid), c = voiceLine(r);
     if (!c) return `<div class="it"><div class="grow"><b>${esc(pname(p))}</b><small class="warn">${t('noPrice')}</small></div></div>`;
     return `<div class="it"><input type="checkbox" checked data-i="${i}" class="vChk" style="width:22px;height:22px;flex:0 0 auto"><div class="grow"><b>${esc(pname(p))}</b><small class="ltr">${esc(c.label)} · "${esc(r.seg)}"</small></div><b class="amt ltr">${money(c.total)}</b></div>`;

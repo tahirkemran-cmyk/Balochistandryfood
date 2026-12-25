@@ -395,7 +395,7 @@ const T = {
     connected: 'Connected', notConnected: 'No printer connected yet', lastPrinter: 'Printer', paper: 'Paper width',
     autoPrint: 'Print automatically after every sale', testPrint: 'Test print',
     btInfo: 'Switch the printer on, then tap "Connect printer" and choose it from the list. Works in Chrome on Android.',
-    receiptLang: 'Receipt language',
+    receiptLang: 'Receipt language', noBuyN: 'products without purchase price', tapToSee: 'Tap to see them — profit is not right for these', showAll: 'Tap to show all products again',
     useRawbt: 'This printer cannot be connected directly (normal Bluetooth). Print with the free RawBT app from now on?\n\nFirst time: install RawBT from the Play Store, pair the printer in the Android Bluetooth settings (code 0000 or 1234) and choose it in RawBT.',
     rawbtInfo: 'For printers that do not show up with Bluetooth: install the free "RawBT" app from the Play Store, pair the printer in RawBT, then print from here.',
     printFail: 'Printing failed. Is the printer on and close by?', noBtBrowser: 'This browser cannot use Bluetooth (for example on iPhone). Use Chrome on Android, or choose "Phone print".',
@@ -467,7 +467,7 @@ const T = {
     connected: 'جڑا ہوا', notConnected: 'ابھی کوئی پرنٹر نہیں جڑا', lastPrinter: 'پرنٹر', paper: 'کاغذ کی چوڑائی',
     autoPrint: 'ہر فروخت کے بعد خود بخود پرنٹ کریں', testPrint: 'ٹیسٹ پرنٹ',
     btInfo: 'پرنٹر آن کریں، پھر "پرنٹر جوڑیں" دبائیں اور فہرست سے منتخب کریں۔ اینڈرائیڈ پر کروم میں چلتا ہے۔',
-    receiptLang: 'رسید کی زبان',
+    receiptLang: 'رسید کی زبان', noBuyN: 'چیزوں کی خرید قیمت نہیں لکھی', tapToSee: 'دیکھنے کے لیے دبائیں — ان کا منافع درست نہیں', showAll: 'سب چیزیں دوبارہ دکھانے کے لیے دبائیں',
     useRawbt: 'یہ پرنٹر سیدھا نہیں جڑتا (عام بلوٹوتھ)۔ آگے سے مفت RawBT ایپ سے پرنٹ کریں؟\n\nپہلی بار: پلے اسٹور سے RawBT انسٹال کریں، اینڈرائیڈ بلوٹوتھ سیٹنگ میں پرنٹر جوڑیں (کوڈ 0000 یا 1234) اور RawBT میں چنیں۔',
     rawbtInfo: 'اگر پرنٹر بلوٹوتھ فہرست میں نظر نہ آئے: پلے اسٹور سے مفت "RawBT" ایپ انسٹال کریں، اس میں پرنٹر جوڑیں، پھر یہاں سے پرنٹ کریں۔',
     printFail: 'پرنٹ نہیں ہوا۔ کیا پرنٹر آن اور قریب ہے؟', noBtBrowser: 'یہ براؤزر بلوٹوتھ استعمال نہیں کر سکتا (مثلاً آئی فون)۔ اینڈرائیڈ پر کروم استعمال کریں یا "فون پرنٹ" منتخب کریں۔',
@@ -475,7 +475,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.16.0';
+const VERSION = '3.16.1';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1651,12 +1651,15 @@ function viewStock() {
     <div id="stockExtra">${adviceCard()}</div>`;
   renderStockList();
 }
+let stockNoBuy = false;
 function renderStockList() {
   const q = stockQ.trim();
-  const ex = $('#stockExtra'); if (ex) ex.style.display = q ? 'none' : '';
-  const list = products.filter(p => matchQ(p, q))
+  const ex = $('#stockExtra'); if (ex) ex.style.display = q || stockNoBuy ? 'none' : '';
+  const nb = products.filter(p => !(p.buy > 0)).length; if (!nb) stockNoBuy = false;
+  const list = products.filter(p => matchQ(p, q) && (!stockNoBuy || !(p.buy > 0)))
     .sort((a, b) => ((a.stock <= (a.min || 0)) === (b.stock <= (b.min || 0)) ? pname(a).localeCompare(pname(b)) : (a.stock <= (a.min || 0) ? -1 : 1)));
-  $('#stockList').innerHTML = list.map(p => {
+  const nbBar = nb ? `<div class="it" style="background:${stockNoBuy ? '#fff3d6' : '#fffaf0'};cursor:pointer" onclick="stockNoBuy=!stockNoBuy;renderStockList()"><div class="grow"><b class="warn">⚠ ${nb} ${t('noBuyN')}</b><small>${stockNoBuy ? t('showAll') : t('tapToSee')}</small></div><b>${stockNoBuy ? '✕' : '›'}</b></div>` : '';
+  $('#stockList').innerHTML = nbBar + list.map(p => {
     const low = p.stock <= (p.min || 0);
     const mg = p.sell > 0 && p.buy > 0 ? p.sell - p.buy : null;
     return `<div class="it">${p.ph ? `<img class="pth" data-pid="${p.id}" alt="">` : ''}<div class="grow"><b>${esc(pname(p))}</b>

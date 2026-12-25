@@ -395,6 +395,7 @@ const T = {
     connected: 'Connected', notConnected: 'No printer connected yet', lastPrinter: 'Printer', paper: 'Paper width',
     autoPrint: 'Print automatically after every sale', testPrint: 'Test print',
     btInfo: 'Switch the printer on, then tap "Connect printer" and choose it from the list. Works in Chrome on Android.',
+    receiptLang: 'Receipt language',
     useRawbt: 'This printer cannot be connected directly (normal Bluetooth). Print with the free RawBT app from now on?\n\nFirst time: install RawBT from the Play Store, pair the printer in the Android Bluetooth settings (code 0000 or 1234) and choose it in RawBT.',
     rawbtInfo: 'For printers that do not show up with Bluetooth: install the free "RawBT" app from the Play Store, pair the printer in RawBT, then print from here.',
     printFail: 'Printing failed. Is the printer on and close by?', noBtBrowser: 'This browser cannot use Bluetooth (for example on iPhone). Use Chrome on Android, or choose "Phone print".',
@@ -466,6 +467,7 @@ const T = {
     connected: 'جڑا ہوا', notConnected: 'ابھی کوئی پرنٹر نہیں جڑا', lastPrinter: 'پرنٹر', paper: 'کاغذ کی چوڑائی',
     autoPrint: 'ہر فروخت کے بعد خود بخود پرنٹ کریں', testPrint: 'ٹیسٹ پرنٹ',
     btInfo: 'پرنٹر آن کریں، پھر "پرنٹر جوڑیں" دبائیں اور فہرست سے منتخب کریں۔ اینڈرائیڈ پر کروم میں چلتا ہے۔',
+    receiptLang: 'رسید کی زبان',
     useRawbt: 'یہ پرنٹر سیدھا نہیں جڑتا (عام بلوٹوتھ)۔ آگے سے مفت RawBT ایپ سے پرنٹ کریں؟\n\nپہلی بار: پلے اسٹور سے RawBT انسٹال کریں، اینڈرائیڈ بلوٹوتھ سیٹنگ میں پرنٹر جوڑیں (کوڈ 0000 یا 1234) اور RawBT میں چنیں۔',
     rawbtInfo: 'اگر پرنٹر بلوٹوتھ فہرست میں نظر نہ آئے: پلے اسٹور سے مفت "RawBT" ایپ انسٹال کریں، اس میں پرنٹر جوڑیں، پھر یہاں سے پرنٹ کریں۔',
     printFail: 'پرنٹ نہیں ہوا۔ کیا پرنٹر آن اور قریب ہے؟', noBtBrowser: 'یہ براؤزر بلوٹوتھ استعمال نہیں کر سکتا (مثلاً آئی فون)۔ اینڈرائیڈ پر کروم استعمال کریں یا "فون پرنٹ" منتخب کریں۔',
@@ -473,7 +475,7 @@ const T = {
   }
 };
 const t = k => (T[settings.lang] && T[settings.lang][k]) || T.en[k] || k;
-const VERSION = '3.15.0';
+const VERSION = '3.16.0';
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -1027,25 +1029,106 @@ function receiptText(s, noHeader) {
   if (settings.footer) out.push(center(settings.footer));
   return out.join('\n');
 }
+
+/* ---- Urdu receipt: printers have no Urdu letters, so the whole bill is drawn as a picture ---- */
+const UR_SHOP = 'بلوچستان ڈرائی فروٹ';
+const urUnits = x => String(x || '').replace(/(\d)\s*kg\b/g, '$1 کلو').replace(/\bkg\b/g, 'کلو').replace(/(\d)\s*g\b/g, '$1 گرام').replace(/\bpao\b/g, 'پاؤ').replace(/\bseer\b/g, 'سیر').replace(/\bpcs?\b/g, 'عدد');
+const urMoney = v => 'Rs ' + Math.round(v).toLocaleString('en-US');
+function receiptRowsUr(s) {
+  const R = [], c = s.custId ? cust(s.custId) : null;
+  R.push({ line: 1 }, { r: 'بل نمبر ' + '\u2066#' + s.no + '\u2069', l: fmtDate(s.date) });
+  if (c) R.push({ r: 'گاہک: ' + c.name });
+  R.push({ line: 1 });
+  s.items.forEach(i => {
+    const p = prod(i.pid);
+    R.push({ r: i.nameUr || (p && p.nameUr) || i.name, bold: 1 });
+    R.push({ r: urUnits(i.labelEn || i.label) + ' × ' + (i.rate ? urUnits(String(i.rate).replace('/pao', '/pao')) : rnd(i.price)), l: urMoney(i.total), small: 1 });
+  });
+  R.push({ line: 1 });
+  if (s.discount) { R.push({ r: 'رقم', l: urMoney(s.sub) }, { r: 'رعایت', l: '-' + urMoney(s.discount) }); }
+  R.push({ r: 'کل رقم', l: urMoney(s.total), big: 1 });
+  if (s.method === 'cash') { if (s.received > 0) R.push({ r: 'نقد', l: urMoney(s.received) }, { r: 'واپسی', l: urMoney(Math.max(s.received - s.total, 0)) }); }
+  else { R.push({ r: 'ادا کیا', l: urMoney(s.paid) }, { r: 'ادھار', l: urMoney(s.udhaar) }); if (c) R.push({ r: 'کھاتے کا بقایا', l: urMoney(custBalance(c.id)) }); }
+  R.push({ line: 1 }, { center: settings.footerUr || 'تشریف آوری کا شکریہ!' });
+  return R;
+}
+// draws the Urdu bill; returns a canvas exactly as wide as the paper
+async function receiptCanvasUr(s) {
+  try { await Promise.all([document.fonts.load('400 24px "BDF Nastaliq"', 'ب'), document.fonts.load('700 24px "BDF Nastaliq"', 'ب')]); } catch (e) { }
+  const W = settings.cols === 48 ? 576 : 384, k = W / 384, pad = 6;
+  const rows = receiptRowsUr(s), logo = settings.printLogo !== false;
+  const hdr = [{ center: settings.shopNameUr || UR_SHOP, big: 1 }];
+  if (settings.address) hdr.push({ center: settings.address, latin: 1 });
+  if (settings.phone) hdr.push({ center: 'Tel: ' + settings.phone, latin: 1 });
+  const all = hdr.concat(rows);
+  const hOf = r => r.line ? 14 * k : (r.big ? 54 : r.latin ? 30 : r.small ? 40 : 44) * k;
+  const logoH = logo ? Math.round(W * 0.5 * (+LOGO_VB.split(' ')[3] / +LOGO_VB.split(' ')[2])) + 10 * k : 0;
+  const H = Math.ceil(logoH + all.reduce((a, r) => a + hOf(r), 0) + 20 * k);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.fillStyle = '#000'; g.strokeStyle = '#000';
+  let y = 0;
+  if (logo) {
+    const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${LOGO_VB}"><path fill="#000" fill-rule="evenodd" d="${LOGO_D}"/></svg>`);
+    try { await img.decode(); const lw = W * 0.5; g.drawImage(img, (W - lw) / 2, 0, lw, logoH - 10 * k); } catch (e) { }
+    y = logoH;
+  }
+  const ur = (sz, b) => `${b ? 700 : 400} ${Math.round(sz * k)}px "BDF Nastaliq", sans-serif`, la = (sz, b) => `${b ? 700 : 400} ${Math.round(sz * k)}px "Courier New", monospace`;
+  const fit = (txt, font, max) => { let f = font; g.font = f; let sz = parseInt(f.match(/(\d+)px/)[1]); while (g.measureText(txt).width > max && sz > 10) { sz -= 1; f = f.replace(/\d+px/, sz + 'px'); g.font = f; } };
+  g.textBaseline = 'middle';
+  all.forEach(r => {
+    const h = hOf(r), mid = y + h * 0.5;
+    if (r.line) { g.setLineDash([6 * k, 4 * k]); g.lineWidth = 1.5 * k; g.beginPath(); g.moveTo(pad, mid); g.lineTo(W - pad, mid); g.stroke(); g.setLineDash([]); }
+    else if (r.center !== undefined) { g.direction = r.latin ? 'ltr' : 'rtl'; g.textAlign = 'center'; fit(r.center, r.latin ? la(18) : ur(r.big ? 30 : 22, r.big), W - 2 * pad); g.fillText(r.center, W / 2, mid); }
+    else {
+      let lw = 0;
+      if (r.l) { g.direction = 'ltr'; g.textAlign = 'left'; g.font = la(r.big ? 24 : 19, true); lw = g.measureText(r.l).width + 12 * k; g.fillText(r.l, pad, mid); }
+      g.direction = 'rtl'; g.textAlign = 'right'; fit(r.r, ur(r.big ? 28 : r.small ? 19 : 22, r.bold || r.big), W - 2 * pad - lw); g.fillText(r.r, W - pad, mid);
+    }
+    y += h;
+  });
+  return c;
+}
+function canvasRaster(c) {
+  const W = c.width, H = c.height, g = c.getContext('2d'), p = g.getImageData(0, 0, W, H).data, bw = W / 8, out = [];
+  for (let y0 = 0; y0 < H; y0 += 128) {          // in strips, so small printers do not run out of memory
+    const h = Math.min(128, H - y0); out.push(0x1D, 0x76, 0x30, 0, bw & 255, bw >> 8, h & 255, h >> 8);
+    for (let y = y0; y < y0 + h; y++) for (let b = 0; b < bw; b++) { let v = 0; for (let q = 0; q < 8; q++) if (p[(y * W + b * 8 + q) * 4] < 150) v |= 0x80 >> q; out.push(v); }
+  }
+  return out;
+}
+async function escposReceiptUr(s) {
+  const b = [0x1B, 0x40, 0x1B, 0x61, 0x01, ...canvasRaster(await receiptCanvasUr(s)), 0x0A, 0x0A, 0x0A, 0x0A, 0x1D, 0x56, 0x42, 0x00];
+  return new Uint8Array(b);
+}
+function receiptTextUr(s) {   // for WhatsApp
+  const name = settings.shopNameUr || UR_SHOP;
+  return [name, settings.phone ? 'Tel: ' + settings.phone : ''].concat(receiptRowsUr(s).map(r => r.line ? '────────────' : r.center !== undefined ? r.center : r.r + (r.l ? ': \u2066' + r.l + '\u2069' : ''))).filter(Boolean).join('\n');
+}
+const rcptUr = () => settings.receiptLang === 'ur';
 function showReceipt(id) {
   const s = sales.find(x => x.id === id); if (!s) return;
   const c = s.custId ? cust(s.custId) : null;
   openModal(mHead(t('receipt') + ' #' + s.no) + `
-    <div class="receipt">${settings.printLogo !== false ? `<div class="rlogo">${logoSvg('#000')}</div>` : ''}${esc(receiptText(s))}</div>
+    <div class="seg" style="margin-bottom:8px"><button class="${rcptUr() ? '' : 'on'}" onclick="setRcptLang('en','${s.id}')">English</button><button class="${rcptUr() ? 'on' : ''}" onclick="setRcptLang('ur','${s.id}')">اردو</button></div>
+    ${rcptUr() ? `<div class="receipt" id="rcUr" style="padding:6px;text-align:center"><span class="muted">…</span></div>` : `<div class="receipt">${settings.printLogo !== false ? `<div class="rlogo">${logoSvg('#000')}</div>` : ''}${esc(receiptText(s))}</div>`}
     <div class="actions">
-      <button class="btn wa" onclick="openWA('${c ? esc(c.phone) : ''}', receiptText(sales.find(x=>x.id==='${s.id}')))">${t('whatsapp')}</button>
+      <button class="btn wa" onclick="openWA('${c ? esc(c.phone) : ''}', (rcptUr() ? receiptTextUr : receiptText)(sales.find(x=>x.id==='${s.id}')))">${t('whatsapp')}</button>
       <button class="btn sec" onclick="printReceipt('${s.id}')">🖨 ${t('print')}</button>
     </div>
     <div class="actions"><button class="btn sec" onclick="closeModal()">${t('close')}</button></div>
     <div class="actions"><button class="btn red sm" onclick="deleteSale('${s.id}')">${t('deleteSale')}</button></div>`);
+  if (rcptUr()) receiptCanvasUr(s).then(cv => { const el = $('#rcUr'); if (el) { cv.style.width = '100%'; cv.style.maxWidth = '320px'; el.innerHTML = ''; el.appendChild(cv); } });
 }
+function setRcptLang(l, id) { settings.receiptLang = l; saveAll(); if (id) showReceipt(id); else render(); }
 async function printReceipt(id) {
   const s = sales.find(x => x.id === id); if (!s) return;
   const mode = settings.printMode || 'system';
   try {
-    lastPrint = () => escposReceipt(s);
-    if (mode === 'bt') { toast('🖨 …'); await btSend(escposReceipt(s)); toast('✓ ' + t('print')); }
-    else if (mode === 'rawbt') rawbtSend(escposReceipt(s));
+    const bytes = rcptUr() && mode !== 'system' ? await escposReceiptUr(s) : null;
+    lastPrint = () => bytes || escposReceipt(s);
+    if (mode === 'bt') { toast('🖨 …'); await btSend(bytes || escposReceipt(s)); toast('✓ ' + t('print')); }
+    else if (mode === 'rawbt') rawbtSend(bytes || escposReceipt(s));
+    else if (rcptUr()) { const cv = await receiptCanvasUr(s), a = $('#printArea'); a.innerHTML = `<img src="${cv.toDataURL()}" style="width:100%">`; a.style.width = settings.cols === 48 ? '80mm' : '58mm'; window.print(); }
     else { $('#printArea').textContent = receiptText(s); window.print(); }
   } catch (e) { printError(e); }
 }
@@ -1184,6 +1267,8 @@ function printerCard() {
     ${mode === 'rawbt' ? `<p class="muted" style="font-size:14px">${t('rawbtInfo')}</p>` : ''}
     <label>${t('paper')}</label>
     <div class="seg"><button class="${(settings.cols || 32) === 32 ? 'on' : ''}" onclick="setPrint('cols',32)">58 mm</button><button class="${settings.cols === 48 ? 'on' : ''}" onclick="setPrint('cols',48)">80 mm</button></div>
+    <label>${t('receiptLang')}</label>
+    <div class="seg"><button class="${rcptUr() ? '' : 'on'}" onclick="setRcptLang('en')">English</button><button class="${rcptUr() ? 'on' : ''}" onclick="setRcptLang('ur')">اردو</button></div>
     <label style="display:flex;gap:10px;align-items:center;color:inherit;font-size:16px"><input type="checkbox" style="width:22px;height:22px" ${settings.printLogo !== false ? 'checked' : ''} onchange="setPrint('printLogo',this.checked)"> ${t('printLogo')}</label>
     ${mode !== 'system' ? `<label style="display:flex;gap:10px;align-items:center;color:inherit;font-size:16px"><input type="checkbox" style="width:22px;height:22px" ${settings.autoPrint ? 'checked' : ''} onchange="setPrint('autoPrint',this.checked)"> ${t('autoPrint')}</label>` : ''}
     <button class="btn sec block" style="margin-top:10px" onclick="printerTest()">${t('testPrint')}</button></div>`;
@@ -2839,7 +2924,7 @@ const FB_VER = '10.14.1';
 const COLS = ['products', 'customers', 'ledger', 'sales', 'purchases', 'expenses', 'closings', 'orders', 'suppliers', 'supLedger'];
 const HIST_COLS = ['sales', 'purchases', 'expenses', 'closings', 'orders'];
 const HISTORY_DAYS = 400;
-const SHARED_KEYS = ['shopName', 'address', 'phone', 'footer', 'paoG', 'seerG', 'ownerPhone', 'coverDays', 'warnDays', 'ownerHash', 'fixedCosts', 'workDays', 'targetNet', 'oosOnline', 'onlineOpen', 'cats'];
+const SHARED_KEYS = ['receiptLang', 'shopNameUr', 'footerUr', 'shopName', 'address', 'phone', 'footer', 'paoG', 'seerG', 'ownerPhone', 'coverDays', 'warnDays', 'ownerHash', 'fixedCosts', 'workDays', 'targetNet', 'oosOnline', 'onlineOpen', 'cats'];
 const CLOUD = { ready: false, on: false, user: null, auth: null, fs: null, m: null, unsubs: [], pendingMap: {}, pending: false, error: null };
 
 function arrOf(col) { return { products, customers, ledger, sales, purchases, expenses, closings, orders, suppliers, supLedger }[col]; }
